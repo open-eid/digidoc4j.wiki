@@ -23,14 +23,14 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - Same arguments as with `getDataFile(int index)`
 - Signature reference would be much better parameter to use. Signature reference could be for example `S0` or `id-d41d8cd98f00b2` which are string values
 
-#### `container.addDataFile(File file, String mimeType)`
-- Method for adding data files with `java.io.File`
-- MimeType could be an `Enum`
-
 #### Improvements to `container.prepareSigning(signerCertificate)`
 - Input parameter should be `Signer` object where it's possible to change the profile and other signature parameters.
 - Should return `Signature` object where it's possible to get digest and hash that is going be signed.
 - `Signature` object should have `setSignatureValue` method and `extendTo` method
+
+#### `container.addDataFile(File file, String mimeType)`
+- Method for adding data files with `java.io.File`
+- MimeType could be an `Enum`
 
 #### Better support for having programmable configuration in addition of `digidoc4j.yaml`
 - Everything that is configurable in the YAML file could be configurable in the Configuration class as well
