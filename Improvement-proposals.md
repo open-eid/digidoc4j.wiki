@@ -12,13 +12,46 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - Maven enforces a clean & clear project structure (e.g. `src/main/java`, `src/test/resources` directory structure)
 - The alternative would be using Gradle with both Maven and Ant benefits.
 
-#### Replace container.getDataFile(int index) with container.getDataFile(String filePath)
+#### Replace `container.getDataFile(int index)` with `getDataFile(String filePath)`
 - Index of a data file does not have any meaning. This is implementation details how data files are stored.
 - File names are much better way of accessing files without knowing about underlying implementation details.
 - BDoc uses Map to store files and indices don't have any meaning
 - Use `getDataFiles()` to iterate through all the data files
 
-#### container.getSignature(int index) and removeSignature(int id)
+#### `container.getSignature(int index)` and `removeSignature(int id)`
 - Use reference string instead of index
 - Same arguments as with `getDataFile(int index)`
 - Signature reference would be much better parameter to use. Signature reference could be for example `S0` or `id-d41d8cd98f00b2` which are string values
+
+#### `container.addDataFile(File file, String mimeType)`
+- Method for adding data files with `java.io.File`
+- MimeType could be an `Enum`
+
+#### Better support for having programmable configuration in addition of `digidoc4j.yaml`
+- Everything that is configurable in the YAML file could be configurable in the Configuration class as well
+- YAML file could be optional
+
+#### API similar to Builder Pattern
+- See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
+- The problem is that the developer who is using DigiDoc4j library must know too many DigiDoc4j implementation details and must learn too many details about digital signature process
+- Builder Pattern would make it explicit and obvious for DigiDoc4j users how to use it. The API would be easily understandable.
+- The sequence of calling API methods in a signing process would be easily understandable
+
+#### Clearly expressed naming
+- The API method names should be obvious, straightforward, clearly expressed and easily understandable
+- Many method names are confusing
+- Bad examples of method names that are not clear without reading documentation or going into source code details
+  - `prepareSigning` - Prepare what?
+  - `addRawSignature` - What does RAW mean?
+  - `signRaw` - Raw? How is it different from plain `sign`?
+  - `extendTo` - Extend what?
+
+#### Exceptions
+- Exceptions should be common for BDoc (DigiDoc4j and DSS) and jDigiDoc. Different libraries throw different exceptions for the same problems. DigiDoc4j should catch logical exceptions from underlying libraries and throw common exceptions.
+- Exceptions coming from DSS are too general. Throwing only `DSSException` everywhere makes it very difficult to handle different error flows. Introduce specific exceptions instead of general `DSSException`.
+
+#### Extendability without forking
+- The architecture of DigiDoc4j and DSS should be extendable with custom functionality without maintaining a separate fork of the source code
+- The library should be more universal and meet with everyone's needs
+- Difficult to maintain a fork
+- Risk of security vulnerabilities
