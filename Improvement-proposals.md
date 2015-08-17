@@ -11,6 +11,7 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - European DSS library is using Maven as well.
 - Maven enforces a clean & clear project structure (e.g. `src/main/java`, `src/test/resources` directory structure)
 - The alternative would be using Gradle with both Maven and Ant benefits.
+- https://www.pivotaltracker.com/story/show/101127396
 
 #### Replace `container.getDataFile(int index)` with `getDataFile(String filePath)`
 - Index of a data file does not have any meaning. This is implementation details how data files are stored.
