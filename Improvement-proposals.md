@@ -17,6 +17,7 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - File names are much better way of accessing files without knowing about underlying implementation details.
 - BDoc uses Map to store files and indices don't have any meaning
 - Use `getDataFiles()` to iterate through all the data files
+- https://www.pivotaltracker.com/story/show/73959816
 
 #### `container.getSignature(int index)` and `removeSignature(int id)`
 - Use reference string instead of index
@@ -60,3 +61,15 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - The library should be more universal and meet with everyone's needs
 - Difficult to maintain a fork
 - Risk of security vulnerabilities
+
+#### Possible to add new container implementations in easy way
+- Adding implementation with `Container.addContainerImplementation(Class impl)`
+- Similar to `Security.addProvider()`
+- Could be configurable, possibly via `Property`
+- `Container.listImplementations()`
+- Enum is not extendable, so using `Container.create(String format)`
+- https://www.pivotaltracker.com/story/show/81182256
+- https://www.pivotaltracker.com/story/show/78116592
+
+#### Change API so that you can extend signature not whole container
+- https://www.pivotaltracker.com/story/show/81174196
