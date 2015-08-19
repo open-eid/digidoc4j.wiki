@@ -69,8 +69,6 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 #### Use a [Factory](http://www.tutorialspoint.com/design_pattern/factory_pattern.htm) for creating container instances
 - There is a bidirectional relationship between Container superclass and BDocContainer and DDocContainer sub-classes
 - Container abstract class should be split between a Container interface and ContainerFactory
-- The current solution violates [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle)
-
 
 #### Change API so that you can extend signature not whole container
 - https://www.pivotaltracker.com/story/show/81174196
