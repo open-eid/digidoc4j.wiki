@@ -119,6 +119,7 @@ container.saveAsFile("prototype.bdoc");
 Container container = ContainerBuilder.
     aContainer().
     withDataFile("testFiles/test.txt", "text/plain").
+    withDataFile(inputStream, "streamedFile.txt", "text/plain").
     build();
 
 X509Certificate signerCert = getSignerCertSomewhere(); //Select the certificate with a browser plugin, for example
@@ -133,9 +134,9 @@ Signature lucySignature = SignatureBuilder.
     build();
 
 byte[] dataToSign = lucySignature.getDataToSign();  //Digest to be signed
-byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, DigestAlgorithm.SHA256); //Sign the digest with a browser plugin, for example
+byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, lucySignature.getDigestAlgorithm()); //Sign the digest with a browser plugin, for example
 lucySignature.setSignatureValue(signatureValue);
 container.addSignature(lucySignature);
 
-container.saveAsFile("prototype.bdoc");
+OutputStream outputStream = container.saveAsStream();
 ```
