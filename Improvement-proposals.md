@@ -131,12 +131,12 @@ Signature lucySignature = SignatureBuilder.
     withProfile(SignatureProfile.LT).
     withContainer(container).
     withSignerCertificate(signerCert).
-    build();
+    buildDataToSign();
 
 byte[] dataToSign = lucySignature.getDataToSign();  //Digest to be signed
 byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, lucySignature.getDigestAlgorithm()); //Sign the digest with a browser plugin, for example
 lucySignature.setSignatureValue(signatureValue);
 container.addSignature(lucySignature);
 
-OutputStream outputStream = container.saveAsStream();
+OutputStream outputStream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
 ```
