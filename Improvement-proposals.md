@@ -38,12 +38,6 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - Everything that is configurable in the YAML file could be configurable in the Configuration class as well
 - YAML file could be optional
 
-#### API similar to Builder Pattern
-- See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
-- The problem is that the developer who is using DigiDoc4j library must know too many DigiDoc4j implementation details and must learn too many details about digital signature process
-- Builder Pattern would make it explicit and obvious for DigiDoc4j users how to use it. The API would be easily understandable.
-- The sequence of calling API methods in a signing process would be easily understandable
-
 #### Clearly expressed naming
 - The API method names should be obvious, straightforward, clearly expressed and easily understandable
 - Many method names are confusing
@@ -80,3 +74,68 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 
 #### Change API so that you can extend signature not whole container
 - https://www.pivotaltracker.com/story/show/81174196
+
+#### API similar to Builder Pattern
+- See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
+- The problem is that the developer who is using DigiDoc4j library must know too many DigiDoc4j implementation details and must learn too many details about digital signature process
+- Builder Pattern would make it explicit and obvious for DigiDoc4j users how to use it. The API would be easily understandable.
+- The sequence of calling API methods in a signing process would be easily understandable
+
+##### Builder Pattern example
+```java
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+//Build a container to be signed
+Container container = ContainerBuilder.
+    aContainer().
+    withConfiguration(configuration).
+    withDataFile("testFiles/test.txt", "text/plain").
+    withDataFile("testFiles/document.pdf", "application/pdf").
+    build();
+
+//Build a signature
+Signature johnSignature = SignatureBuilder.
+    aSignature().
+    withProductionPlace(SignatureProductionPlaceBuilder.
+        aPlace().
+        withCity("Tallinn").
+        withStateOrProvince("Harjumaa").
+        withPostalCode("13456").
+        withCountry("Estonia").
+        build()).
+    withRoles("Manager", "Suspicious Fisherman").   //Java varargs can accept multiple strings
+    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withProfile(SignatureProfile.LT_TM).
+    withSignatureToken(new PKCS12SignatureToken("testFiles/signout.p12", "password".toCharArray())).
+    withContainer(container).
+    invokeSigning();
+
+container.addSignature(johnSignature);
+container.saveAsFile("prototype.bdoc");
+```
+
+##### Builder Pattern example with external signing
+```java
+Container container = ContainerBuilder.
+    aContainer().
+    withDataFile("testFiles/test.txt", "text/plain").
+    build();
+
+X509Certificate signerCert = getSignerCertSomewhere(); //Select the certificate with a browser plugin, for example
+
+Signature lucySignature = SignatureBuilder.
+    aSignature().
+    withRoles("Head of Potatoes").
+    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withProfile(SignatureProfile.LT).
+    withContainer(container).
+    withSignerCertificate(signerCert).
+    build();
+
+byte[] dataToSign = lucySignature.getDataToSign();  //Digest to be signed
+byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, DigestAlgorithm.SHA256); //Sign the digest with a browser plugin, for example
+lucySignature.setSignatureValue(signatureValue);
+container.addSignature(lucySignature);
+
+container.saveAsFile("prototype.bdoc");
+```
