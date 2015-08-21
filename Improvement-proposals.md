@@ -162,6 +162,22 @@ container.addSignature(lucySignature);
 InputStream stream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
 ```
 
+##### Building a container with a custom container implementation
+- Adding new container types in runtime
+- [The problem](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#possible-to-add-new-container-implementations-in-easy-way)
+```java
+ContainerBuilder.addContainerImplementation(PDFContainer.class, "PDF");
+
+Container container = ContainerBuilder.
+    aContainer().
+    withType("PDF").
+    withDataFile("testFiles/test.txt", "text/plain").
+    build();
+
+// Returns "PDF"
+String containerType = container.getType();
+```
+
 ## The new API
 Here are the main API interfaces and classes.
 This is simplified Java code example to for better overview - all methods are public and all instance variables are private with getters and setters.
