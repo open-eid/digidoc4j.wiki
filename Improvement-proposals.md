@@ -167,6 +167,14 @@ Here are the main API interfaces and classes.
 This is simplified Java code example to for better overview - all methods are public and all instance variables are private with getters and setters.
 ### Container
 ```java
+public class ContainerBuilder {
+    static ContainerBuilder aContainer();
+    ContainerBuilder withConfiguration(Configuration configuration);
+    ContainerBuilder withDataFile(String path, String mimeType);
+    ContainerBuilder withDataFile(InputStream is, String fileName, String mimeType);
+    Container build();
+}
+
 public interface Container {
     DataFile addDataFile(String path, String mimeType);
     DataFile addDataFile(InputStream is, String fileName, String mimeType);
@@ -186,6 +194,22 @@ public interface Container {
 
 ### Signature
 ```java
+public class SignatureBuilder {
+    static SignatureBuilder aSignature();
+    SignatureBuilder withCity(String city);
+    SignatureBuilder withStateOrProvince(String state);
+    SignatureBuilder withPostalCode(String postalCode);
+    SignatureBuilder withCountry(String country);
+    SignatureBuilder withRoles(String... roles);
+    SignatureBuilder withDigestAlgorithm(DigestAlgorithm digestAlgorithm);
+    SignatureBuilder withSignatureProfile(SignatureProfile signatureProfile);
+    SignatureBuilder withSignatureToken(SignatureToken signatureToken);
+    SignatureBuilder withSignerCertificate(X509Certificate signerCert);
+    SignatureBuilder withContainer(Container container);
+    Signature buildDataToSign();
+    Signature invokeSigning();
+}
+
 public interface Signature {
     SignatureParameters getSignatureParameters();
     void setSignatureParameters(SignatureParameters parameters);
