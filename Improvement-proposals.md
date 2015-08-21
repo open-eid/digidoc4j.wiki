@@ -138,3 +138,64 @@ container.addSignature(lucySignature);
 
 InputStream stream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
 ```
+
+## The new API
+Here are the main API interfaces and classes
+### Container
+```java
+public interface Container {
+    DataFile addDataFile(String path, String mimeType);
+    DataFile addDataFile(InputStream is, String fileName, String mimeType);
+    void addSignature(Signature signature);
+    void setConfiguration(Configuration configuration);
+    List<DataFile> getDataFiles();
+    DocumentType getType(); //Returns container type ASiC or DDOC
+    List<Signature> getSignatures();
+    void removeDataFile(DataFile file);
+    void removeSignature(Signature signature);
+    File saveAsFile(String fileName);
+    InputStream saveAsStream();
+    ValidationResult validate();
+    void extendSignatureProfile(SignatureProfile profile)
+}
+```
+
+### Signature
+```java
+public interface Signature {
+    SignatureParameters getSignatureParameters();
+    void setSignatureParameters(SignatureParameters parameters);
+    byte[] getSignatureValue();
+    void setSignatureValue(byte[] value);
+    Date getSigningTime();
+    String getSignatureMethod();
+    OCSPResponse getOcspResponse();
+    TimeStamp getTimeStamp();
+    SignatureValidationResult validate();
+    SignatureValidationResult validate(Validate validationType);
+}
+
+public class SignatureParameters {
+    String signatureId;
+    String city;
+    String stateOrProvince;
+    String postalCode;
+    String country;
+    List<String> signerRoles;
+    DigestAlgorithm digestAlgorithm;
+    EncryptionAlgorithm encryptionAlgorithm;
+    SignatureProfile signatureProfile;
+    X509Certificate signingCertificate;
+}
+
+public class OCSPResponse {
+    X509Cert ocspCertificate;
+    byte[] nonce;
+    Date producedAt;
+}
+
+public class TimeStamp {
+    X509Cert certificate;
+    Date creationTime;
+}
+```
