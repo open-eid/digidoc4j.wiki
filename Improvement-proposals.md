@@ -63,6 +63,7 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - Could be configurable, possibly via `Property`
 - `Container.listImplementations()`
 - Enum is not extendable, so using `Container.create(String format)`
+- See the [solution with Builder Pattern](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#building-a-container-with-a-custom-container-implementation)
 - https://www.pivotaltracker.com/story/show/81182256
 - https://www.pivotaltracker.com/story/show/78116592
 
@@ -184,9 +185,12 @@ This is simplified Java code example to for better overview - all methods are pu
 ### Container
 ```java
 public class ContainerBuilder {
+    static void addContainerImplementation(Class impl, String containerType);
     static ContainerBuilder aContainer();
+    ContainerBuilder withType(String containerType);
     ContainerBuilder withConfiguration(Configuration configuration);
     ContainerBuilder withDataFile(String path, String mimeType);
+    ContainerBuilder withDataFile(File file, String mimeType);
     ContainerBuilder withDataFile(InputStream is, String fileName, String mimeType);
     Container build();
 }
@@ -194,10 +198,11 @@ public class ContainerBuilder {
 public interface Container {
     DataFile addDataFile(String path, String mimeType);
     DataFile addDataFile(InputStream is, String fileName, String mimeType);
+    DataFile addDataFile(File file, String mimeType);
     void addSignature(Signature signature);
     void setConfiguration(Configuration configuration);
     List<DataFile> getDataFiles();
-    DocumentType getType(); //Returns container type ASiC or DDOC
+    String getType(); //Returns container type "ASiC" or "DDOC"
     List<Signature> getSignatures();
     void removeDataFile(DataFile file);
     void removeSignature(Signature signature);
