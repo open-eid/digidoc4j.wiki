@@ -140,7 +140,8 @@ InputStream stream = container.saveAsStream();  //Container stream can be saved 
 ```
 
 ## The new API
-Here are the main API interfaces and classes
+Here are the main API interfaces and classes.
+This is simplified Java code example to for better overview - all methods are public and all instance variables are private with getters and setters.
 ### Container
 ```java
 public interface Container {
@@ -153,10 +154,10 @@ public interface Container {
     List<Signature> getSignatures();
     void removeDataFile(DataFile file);
     void removeSignature(Signature signature);
+    void extendSignatureProfile(SignatureProfile profile);
     File saveAsFile(String fileName);
     InputStream saveAsStream();
     ValidationResult validate();
-    void extendSignatureProfile(SignatureProfile profile)
 }
 ```
 
@@ -186,16 +187,19 @@ public class SignatureParameters {
     EncryptionAlgorithm encryptionAlgorithm;
     SignatureProfile signatureProfile;
     X509Certificate signingCertificate;
+    //Getters and setters
 }
 
 public class OCSPResponse {
     X509Cert ocspCertificate;
     byte[] nonce;
     Date producedAt;
+    //Getters and setters
 }
 
 public class TimeStamp {
     X509Cert certificate;
     Date creationTime;
+    //Getters and setters
 }
 ```
