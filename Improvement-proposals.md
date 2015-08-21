@@ -156,7 +156,7 @@ Signature lucySignature = SignatureBuilder.
 
 byte[] dataToSign = lucySignature.getDataToSign();  //Digest to be signed
 byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, lucySignature.getDigestAlgorithm()); //Sign the digest with a browser plugin, for example
-lucySignature.setSignatureValue(signatureValue);
+lucySignature.finalize(signatureValue);
 container.addSignature(lucySignature);
 
 OutputStream outputStream = container.saveAsStream(); //Container stream can be saved to database, downloaded by user etc
@@ -233,8 +233,9 @@ public class SignatureBuilder {
 public interface Signature {
     SignatureParameters getSignatureParameters();
     void setSignatureParameters(SignatureParameters parameters);
-    byte[] getSignatureValue();
-    void setSignatureValue(byte[] value);
+    DigestAlgorithm getDigestAlgorithm();
+    byte[] getDataToSign();
+    void finalize(byte[] signatureValue);
     Date getSigningTime();
     String getSignatureMethod();
     OCSPResponse getOcspResponse();
