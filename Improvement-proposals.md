@@ -110,7 +110,7 @@ Configuration configuration = new Configuration(Configuration.Mode.TEST);
 //Build a container to be signed
 Container container = ContainerBuilder.
     aContainer().
-    withType("BDoc").
+    withType("BDOC").
     withConfiguration(configuration).
     withDataFile("testFiles/test.txt", "text/plain").
     withDataFile("testFiles/document.pdf", "application/pdf").
@@ -138,7 +138,7 @@ container.saveAsFile("prototype.bdoc");
 ```java
 Container container = ContainerBuilder.
     aContainer().
-    withType("BDoc").
+    withType("BDOC").
     withDataFile("testFiles/test.txt", "text/plain").
     withDataFile(inputStream, "streamedFile.txt", "text/plain").
     build();
@@ -201,7 +201,7 @@ public interface Container {
     void addSignature(Signature signature);
     void setConfiguration(Configuration configuration);
     List<DataFile> getDataFiles();
-    String getType(); //Returns container type "ASiC" or "DDOC"
+    String getType(); //Returns container type "BDOC" or "DDOC"
     List<Signature> getSignatures();
     void removeDataFile(DataFile file);
     void removeSignature(Signature signature);
