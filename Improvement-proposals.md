@@ -166,6 +166,7 @@ OutputStream outputStream = container.saveAsStream(); //Container stream can be 
 - Adding new container types in runtime
 - [The problem](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#possible-to-add-new-container-implementations-in-easy-way)
 ```java
+//PDFContainer.class implements Container interface
 ContainerBuilder.addContainerImplementation(PDFContainer.class, "PDF");
 
 Container container = ContainerBuilder.
