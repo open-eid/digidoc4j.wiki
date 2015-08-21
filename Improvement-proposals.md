@@ -136,5 +136,5 @@ byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, lucySignature.ge
 lucySignature.setSignatureValue(signatureValue);
 container.addSignature(lucySignature);
 
-OutputStream outputStream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
+InputStream stream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
 ```
