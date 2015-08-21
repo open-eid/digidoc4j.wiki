@@ -110,6 +110,7 @@ Configuration configuration = new Configuration(Configuration.Mode.TEST);
 //Build a container to be signed
 Container container = ContainerBuilder.
     aContainer().
+    withType("BDoc").
     withConfiguration(configuration).
     withDataFile("testFiles/test.txt", "text/plain").
     withDataFile("testFiles/document.pdf", "application/pdf").
@@ -118,16 +119,13 @@ Container container = ContainerBuilder.
 //Build a signature
 Signature johnSignature = SignatureBuilder.
     aSignature().
-    withProductionPlace(SignatureProductionPlaceBuilder.
-        aPlace().
-        withCity("Tallinn").
-        withStateOrProvince("Harjumaa").
-        withPostalCode("13456").
-        withCountry("Estonia").
-        build()).
+    withCity("Tallinn").
+    withStateOrProvince("Harjumaa").
+    withPostalCode("13456").
+    withCountry("Estonia").
     withRoles("Manager", "Suspicious Fisherman").   //Java varargs can accept multiple strings
     withDigestAlgorithm(DigestAlgorithm.SHA256).
-    withProfile(SignatureProfile.LT_TM).
+    withSignatureProfile(SignatureProfile.LT_TM).
     withSignatureToken(new PKCS12SignatureToken("testFiles/signout.p12", "password".toCharArray())).
     withContainer(container).
     invokeSigning();
@@ -140,6 +138,7 @@ container.saveAsFile("prototype.bdoc");
 ```java
 Container container = ContainerBuilder.
     aContainer().
+    withType("BDoc").
     withDataFile("testFiles/test.txt", "text/plain").
     withDataFile(inputStream, "streamedFile.txt", "text/plain").
     build();
@@ -160,7 +159,7 @@ byte[] signatureValue = signDigestSomewhereRemotely(dataToSign, lucySignature.ge
 lucySignature.setSignatureValue(signatureValue);
 container.addSignature(lucySignature);
 
-InputStream stream = container.saveAsStream();  //Container stream can be saved to database, downloaded by user etc
+OutputStream outputStream = container.saveAsStream(); //Container stream can be saved to database, downloaded by user etc
 ```
 
 ##### Building a container with a custom container implementation
