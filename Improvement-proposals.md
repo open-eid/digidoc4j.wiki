@@ -1,6 +1,14 @@
 # Library improvement proposals
 Here is the list of improvements that have been proposed to make the library and the API easier to use.
 
+### Summary
+- Make the API more user friendly by introducing [Builder Pattern](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#api-similar-to-builder-pattern)
+- Move the methods to classes [where they should be](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#methods-related-to-signing-should-be-moved-to-the-signature-class)
+- Improve the naming so the understanding methods would be more intuitive
+- Support for adding and extending container implementations [in an easy way](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#possible-to-add-new-container-implementations-in-easy-way)
+- Adding [Maven support](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#maven-support)
+- See the [new API interface](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#the-new-api)
+
 #### Maven support
 The problem: [Dependency Hell](https://en.wikipedia.org/wiki/Dependency_hell).
 DigiDoc4j should support Maven packaging management so it would be easy for the library users and integrators to manage Java dependencies that DigiDoc4j shares.
