@@ -1,13 +1,17 @@
 # Library improvement proposals
 Here is the list of improvements that have been proposed to make the library and the API easier to use.
 
-### Summary
+## Summary
 - Make the API more user friendly by introducing [Builder Pattern](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#api-similar-to-builder-pattern)
 - Move the methods to classes [where they should be](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#methods-related-to-signing-should-be-moved-to-the-signature-class)
 - Improve the naming so the understanding methods would be more intuitive
 - Support for adding and extending container implementations [in an easy way](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#possible-to-add-new-container-implementations-in-easy-way)
 - Adding [Maven support](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#maven-support)
 - See the [new API interface](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#the-new-api)
+
+## Ideas and Proposals
+
+Here is a list of proposals that may or may not be included to the new API.
 
 #### Maven support
 The problem: [Dependency Hell](https://en.wikipedia.org/wiki/Dependency_hell).
@@ -21,17 +25,19 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - The alternative would be using Gradle with both Maven and Ant benefits.
 - https://www.pivotaltracker.com/story/show/101127396
 
-#### Replace `container.getDataFile(int index)` with `getDataFile(String filePath)`
+#### Remove `container.getDataFile(int index)`
 - Index of a data file does not have any meaning. This is implementation details how data files are stored.
-- File names are much better way of accessing files without knowing about underlying implementation details.
 - BDoc uses Map to store files and indices don't have any meaning
+- File name and path is also not good, because they are not unique in DDoc container. It can have multiple files with the same path.
+- Different container implementations could have a different way of handling data files.
 - Use `getDataFiles()` to iterate through all the data files
 - https://www.pivotaltracker.com/story/show/73959816
 
-#### `container.getSignature(int index)` and `removeSignature(int id)`
-- Use reference string instead of index
+#### Remove `container.getSignature(int index)` and `removeSignature(int id)`
 - Same arguments as with `getDataFile(int index)`
-- Signature reference would be much better parameter to use. Signature reference could be for example `S0` or `id-d41d8cd98f00b2` which are string values
+- Use signature object instead: `removeSignature(Signature signature)`
+- Signature reference would be much better parameter to use so it would not depend on underlying implementation.
+- Different container implementations could have a different way of handling signatures. 
 
 #### Improvements to `container.prepareSigning(signerCertificate)`
 - Input parameter should be `Signer` object where it's possible to change the profile and other signature parameters.
@@ -40,7 +46,6 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 
 #### `container.addDataFile(File file, String mimeType)`
 - Method for adding data files with `java.io.File`
-- MimeType could be an `Enum`
 
 #### Better support for having programmable configuration in addition of `digidoc4j.yaml`
 - Everything that is configurable in the YAML file could be configurable in the Configuration class as well
@@ -50,10 +55,10 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - The API method names should be obvious, straightforward, clearly expressed and easily understandable
 - Many method names are confusing
 - Bad examples of method names that are not clear without reading documentation or going into source code details
-  - `prepareSigning` - Prepare what?
-  - `addRawSignature` - What does RAW mean?
-  - `signRaw` - Raw? How is it different from plain `sign`?
-  - `extendTo` - Extend what?
+  - `prepareSigning` - Prepare what? Prepares signature for signing. Could be `prepareSignatureForSigning`
+  - `addRawSignature` - What does RAW mean? Adds signature XML (XADES for BDoc). Could be `addSignatureXml(string)`
+  - `signRaw` - Raw? How is it different from plain `sign`? Adds RSA signature value to the signature object after external signing and fetches OCSP response/timestamp. Could be `finalizeSignature()`.
+  - `extendTo` - Extend what? Extends signature profile, could be `extendSignatureProfile`.
 
 #### Exceptions
 - Exceptions should be common for BDoc (DigiDoc4j and DSS) and jDigiDoc. Different libraries throw different exceptions for the same problems. DigiDoc4j should catch logical exceptions from underlying libraries and throw common exceptions.
@@ -104,6 +109,13 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 #### Remove unused `signature.getPolicy()` and `getSignaturePolicyURI()`
 - If the container is DDOC then it returns an empty string. For a BDOC Signature it throws a NotYetImplementedException.
 - Seems to be a BDoc implementation specific feature, should be moved to BDocContainer if those methods are necessary.
+
+#### Remove `container.addRawSignature(byte)`
+- This method adds full XML signature (XADES in case of BDoc) to the container
+- This is very implementation specific as it depends on container type. You must already know the container type before you can add the XML signature. BDoc and DDoc have different formats.
+- It is something that should belong to `BDocContainer` class or `DDocContainer` class. It should not be part of `Container` interface.
+- What's the use case? Why would anyone want to add their own XADES signatures if the library already does it?
+- If someone has a very specific need, then they can extend the current container implementation and use it [like this](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#building-a-container-with-a-custom-container-implementation)
 
 #### API similar to Builder Pattern
 - See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
