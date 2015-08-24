@@ -122,6 +122,7 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - It would be nice to have a helper class for detecting digest algorithm for Estonian cards
 - Something like `String digestAlgorithm = CardDetector.detectDigestAlgorithmForEstonianCard(X509Certificate)` which would return `"SHA256"` for example.
 - Should not be part of the main API, because we want to keep the library more universal and without Estonian specifics.
+- https://www.pivotaltracker.com/n/projects/1110130/stories/101576478
 
 #### API similar to Builder Pattern
 - See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
