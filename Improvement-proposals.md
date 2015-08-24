@@ -118,6 +118,11 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - What's the use case? Why would anyone want to add their own XADES signatures if the library already does it?
 - If someone has a very specific need, then they can extend the current container implementation and use it [like this](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#building-a-container-with-a-custom-container-implementation)
 
+#### Util class for detecting digest algorithm for Estonian cards
+- It would be nice to have a helper class for detecting digest algorithm for Estonian cards
+- Something like `String digestAlgorithm = CardDetector.detectDigestAlgorithmForEstonianCard(X509Certificate)` which would return `"SHA256"` for example.
+- Should not be part of the main API, because we want to keep the library more universal and without Estonian specifics.
+
 #### API similar to Builder Pattern
 - See what [Builder Pattern](http://www.tutorialspoint.com/design_pattern/builder_pattern.htm) is
 - The problem is that the developer who is using DigiDoc4j library must know too many DigiDoc4j implementation details and must learn too many details about digital signature process
