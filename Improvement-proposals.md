@@ -114,6 +114,7 @@ DigiDoc4j should support Maven packaging management so it would be easy for the 
 - This method adds full XML signature (XADES in case of BDoc) to the container
 - This is very implementation specific as it depends on container type. You must already know the container type before you can add the XML signature. BDoc and DDoc have different formats.
 - It is something that should belong to `BDocContainer` class or `DDocContainer` class. It should not be part of `Container` interface.
+- Currently BDoc container throws NotYetImplementedException
 - What's the use case? Why would anyone want to add their own XADES signatures if the library already does it?
 - If someone has a very specific need, then they can extend the current container implementation and use it [like this](https://github.com/open-eid/digidoc4j/wiki/Improvement-proposals#building-a-container-with-a-custom-container-implementation)
 
