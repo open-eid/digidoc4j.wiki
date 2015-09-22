@@ -169,4 +169,60 @@ SignatureBuilder builder = SignatureBuilder.
     withSignatureProfile(SignatureProfile.LT_TM).
     withSignatureId("S0").
     withSigningCertificate(signerCert);
+
+//Add the signature to the container
+container.addSignature(signature);
+```
+
+### Invoking signing with signature token
+```java
+//Using the private key stored in the "signout.p12" file with password "test"
+String privateKeyPath = "testFiles/signout.p12";
+char[] password = "test".toCharArray();
+PKCS12SignatureToken testSignatureToken = new PKCS12SignatureToken(privateKeyPath, password);
+
+//Create a signature
+Signature signature = SignatureBuilder.
+  aSignature(container).
+  withDigestAlgorithm(DigestAlgorithm.SHA256). // Digest algorithm is SHA-256
+  withSignatureProfile(SignatureProfile.LT_TM). // Signature profile is Time-Mark
+  withSignatureToken(signatureToken). // Use signature token to sign with private key
+  invokeSigning(); // Creates a signature with the private key
+
+//Add the signature to the container
+container.addSignature(signature);
+```
+
+### Using custom container implementation
+It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
+
+```java
+// Set TestContainer class to be used for TEST-FORMAT container types
+ContainerBuilder.setContainerImplementation("TEST-FORMAT", TestContainer.class);
+Container container = ContainerBuilder.
+    aContainer("TEST-FORMAT").
+    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
+    build();
+
+//Get the certificate (with a browser plugin, for example)
+X509Certificate signingCert = getSignerCertSomewhere();
+
+// Set TestSignatureBuilder class to be used for TEST-FORMAT container types
+SignatureBuilder.setSignatureBuilderForContainerType("TEST-FORMAT", TestSignatureBuilder.class);
+//Get the data to be signed by the user
+DataToSign dataToSign = SignatureBuilder.
+    aSignature(container).
+    withSigningCertificate(signingCert).
+    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    buildDataToSign();
+
+//Data to sign contains the digest that should be signed
+byte[] digestToSign = dataToSign.getDigestToSign();
+byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorithm.SHA256);
+
+//Finalize the signature
+Signature signature = dataToSign.finalize(signatureValue);
+
+//Add signature to the container
+container.addSignature(signature);
 ```
