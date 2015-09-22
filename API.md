@@ -1,0 +1,105 @@
+## Container builder
+```java
+public class ContainerBuilder {
+  static ContainerBuilder aContainer();
+  static ContainerBuilder aContainer(String containerType);
+  Container build();
+  ContainerBuilder withConfiguration(Configuration configuration);
+  ContainerBuilder withDataFile(String filePath, String mimeType) throws InvalidDataFileException;
+  ContainerBuilder withDataFile(InputStream inputStream, String fileName, String mimeType) throws InvalidDataFileException;
+  ContainerBuilder withDataFile(File file, String mimeType) throws InvalidDataFileException;
+  ContainerBuilder withDataFile(DataFile dataFile);
+  ContainerBuilder fromExistingFile(String filePath);
+  ContainerBuilder fromStream(InputStream containerInputStream);
+  static void setContainerImplementation(String containerType, Class containerClass);
+  static void removeCustomContainerImplementations();
+}
+```
+
+## Container
+Is created by `ContainerBuilder.build()` method.
+```java
+public interface Container {
+  DataFile addDataFile(String path, String mimeType);
+  DataFile addDataFile(InputStream is, String fileName, String mimeType);
+  DataFile addDataFile(File file, String mimeType);
+  void addDataFile(DataFile dataFile);
+  void addSignature(Signature signature);
+  List<DataFile> getDataFiles();
+  String getType();
+  List<Signature> getSignatures();
+  void removeDataFile(DataFile file);
+  void removeSignature(Signature signature);
+  void extendSignatureProfile(SignatureProfile profile);
+  File saveAsFile(String filePath);
+  InputStream saveAsStream();
+  ValidationResult validate();
+}
+```
+
+## Signature builder
+```java
+public class SignatureBuilder {
+  static SignatureBuilder aSignature(Container container);
+  SignatureBuilder withCity(String cityName);
+  SignatureBuilder withStateOrProvince(String stateOrProvince);
+  SignatureBuilder withPostalCode(String postalCode);
+  SignatureBuilder withCountry(String country);
+  SignatureBuilder withRoles(String... roles);
+  SignatureBuilder withDigestAlgorithm(DigestAlgorithm digestAlgorithm);
+  SignatureBuilder withSignatureProfile(SignatureProfile signatureProfile);
+  SignatureBuilder withSigningCertificate(X509Certificate certificate);
+  SignatureBuilder withSignatureId(String signatureId);
+  SignatureBuilder withSignatureToken(SignatureToken signatureToken);
+  static void setSignatureBuilderForContainerType(String containerType, Class signatureBuilderClass);
+  static void removeCustomSignatureBuilders();
+  Signature invokeSigning() throws SignatureTokenMissingException;
+  abstract DataToSign buildDataToSign() throws SignerCertificateRequiredException, ContainerWithoutFilesException;
+}
+```
+
+## Signature
+Is created by `SignatureBuilder.invokeSigning()` method, if `SignatureToken` is used, or by `DataToSign.finalize(byte[] signatureValue)` if external signing is used.
+```java
+public interface Signature {
+  void setCertificate(X509Cert cert);
+  String getCity();
+  String getCountryName();
+  String getPostalCode();
+  String getStateOrProvince();
+  String getId();
+  byte[] getOcspNonce(); // For a BDOC Signature it throws a NotYetImplementedException
+  X509Cert getOCSPCertificate();
+  Date getOCSPResponseCreationTime();
+  Date getTimeStampCreationTime();
+  SignatureProfile getProfile();
+  String getSignatureMethod();
+  List<String> getSignerRoles();
+  X509Cert getSigningCertificate();
+  X509Cert getTimeStampTokenCertificate(); // For a DDOC Signature it throws a NotYetImplementedException
+  Date getSigningTime();
+  List<DigiDoc4JException> validate(Validate validationType);
+  List<DigiDoc4JException> validate();
+}
+```
+
+## Data to sign
+Is created by `SignatureBuilder.buildDataToSign()` method and used when external signing is needed (e.g. in the Web)
+```java
+public class DataToSign {
+  SignatureParameters getSignatureParameters();
+  DigestAlgorithm getDigestAlgorithm();
+  byte[] getDigestToSign();
+  Signature finalize(byte[] signatureValue);
+}
+```
+
+## Signature token providing signing interface
+Is used when `SignatureBuilder.invokeSigning()` is called.
+```java
+public interface SignatureToken {
+  X509Certificate getCertificate(); // signer certificate
+  PrivateKey getPrivateKey();
+  byte[] sign(DigestAlgorithm digestAlgorithm, byte[] dataToSign);
+}
+```
