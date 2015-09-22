@@ -1,3 +1,5 @@
+Here are the main API interfaces and classes. This is simplified Java code example to for better overview. All methods are public unless stated otherwise.
+
 ## Container builder
 ```java
 public class ContainerBuilder {
