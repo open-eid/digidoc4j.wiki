@@ -1,16 +1,42 @@
 # How to use it
+Here is a simple example of creating and signing a container with a private key and a password.
 
 ## Simple signing example
-Here is a simple example of creating and signing a container. 
-
-This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. 
-
 ```java
 //Create a container with two text files to be signed
 Container container = ContainerBuilder.
     aContainer().
     withDataFile("testFiles/legal_contract_1.txt", "text/plain").
     withDataFile("testFiles/legal_contract_2.txt", "text/plain").
+    build();
+
+//Using the private key stored in the "signout.p12" file with password "test"
+String privateKeyPath = "testFiles/signout.p12";
+char[] password = "test".toCharArray();
+PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
+
+//Create a signature
+Signature signature = SignatureBuilder.
+    aSignature(container).
+    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureToken(signatureToken).
+    invokeSigning();
+
+//Add the signature to the container
+container.addSignature(signature);
+
+//Save the container as a .bdoc file
+container.saveAsFile("test-container.bdoc");
+```
+
+## Simple external signing example (e.g. signing in Web)
+This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. 
+
+```java
+//Create a container with a text file to be signed
+Container container = ContainerBuilder.
+    aContainer().
+    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
     build();
 
 //Get the certificate (with a browser plugin, for example)
@@ -35,23 +61,68 @@ Signature signature = dataToSign.finalize(signatureValue);
 //Add signature to the container
 container.addSignature(signature);
 
-//Save the container on a (hard) disk
+//Save the container as a .bdoc file
 container.saveAsFile("test-container.bdoc");
 ```
 
+## More detailed examples
 ### Creating a new container
 Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers (and opening existing ones). We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container.
 
 ```java
+// We can provide configuration. "Configuration.Mode.TEST" should be used for testing.
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+// Creating a BDOC container
 Container container = ContainerBuilder.
-    aContainer("BDOC").
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    withDataFile("testFiles/legal_contract_2.txt", "text/plain").
+    aContainer("BDOC").  // Specifying container type: "BDOC" or "DDOC". Default is BDOC.
+    withConfiguration(configuration).  // Using our configuration
+    withDataFile("testFiles/legal_contract_1.txt", "text/plain").  // Adding a document from a hard drive
+    withDataFile(inputStream, "legal_contract_2.txt", "text/plain").  // Adding a document from a stream
+    build();
+```
+
+### Opening an existing container
+Open a container located in `testFiles/test-container.bdoc`
+```java
+Container container = ContainerBuilder.
+    aContainer().  //Default is BDOC
+    fromExistingFile("testFiles/test-container.bdoc").
+    build();
+```
+
+### Opening a container with more parameters
+Open a DDoc container located in `testFiles/test-container.ddoc` using our configuration
+```java
+// Testing configuration
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+// Open container from a file
+Container container = ContainerBuilder.
+    aContainer("DDOC").  // Container type is DDoc
+    withConfiguration(configuration).  // Using our configuration
+    fromExistingFile("testFiles/test-container.ddoc").
+    build();
+```
+
+### Opening container from an input stream
+```java
+// Reading a file to a stream
+InputStream inputStream = FileUtils.openInputStream(new File("test-container.bdoc"));
+
+// Open container from a stream
+Container container = ContainerBuilder.
+    aContainer("BDOC").  // Container type is BDoc
+    fromStream(inputStream).
     build();
 ```
 
 ### Getting data to sign
+When we need to sign a container externally (in the Web for example) then we need to get the digest of the container to be signed.
+
 First we need to get the certificate that is used in signing the document. That certificate is used in calculating the data (digest) of the container to be signed.
+
+We also have to specify which digest algorithm is used (SHA-1, SHA-256 etc). Default is SHA-256 for BDoc containers and DDoc containers allow only SHA-1.
 
 ```java
 //Select the certificate with a browser plugin, for example
@@ -59,5 +130,43 @@ X509Certificate signingCert = getSignerCertSomewhere();
 DataToSign dataToSign = SignatureBuilder.
     aSignature(container).
     withSigningCertificate(signingCert).
+    withDigestAlgorithm(DigestAlgorithm.SHA256). 
     buildDataToSign();
+
+// Use that data for providing the signature
+byte[] digestToSign = dataToSign.getDigestToSign();
+DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm(); // Will return SHA256 in this example
+```
+
+### Adding signature role
+Here we are creating a signature that is signed on the city of San Pedro, in the state of Puerto Vallarta, with postal code 13456 and in the country of [Val Verde](https://en.wikipedia.org/wiki/Val_Verde_(fictional_country)). The signer has two roles: Manager and Suspicious Fisherman.
+```java
+SignatureBuilder builder = SignatureBuilder.
+    aSignature(container).
+    withCity("San Pedro").
+    withStateOrProvince("Puerto Vallarta").
+    withPostalCode("13456").
+    withCountry("Val Verde").
+    withRoles("Manager", "Suspicious Fisherman");
+```
+
+### Adding technical parameters for a signature
+Here we specify the digest algorithm to be SHA-256, signature profile to be LT_TM (Time-Mark), signature ID to be S0 and X509 certificate used in the signing process.
+
+The possible signature profiles are
+* LT - Time-stamp and OCSP confirmation
+* LT_TM - Time-mark, similar to LT
+* LTA - Archive timestamp, same as XAdES LTA (Long Term Archive time-stamp)
+* B_BES - no profile
+
+```java
+// Signature certificate used in the signing process
+X509Certificate signerCert = getSigningCert();
+
+SignatureBuilder builder = SignatureBuilder.
+    aSignature(container).
+    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureProfile(SignatureProfile.LT_TM).
+    withSignatureId("S0").
+    withSigningCertificate(signerCert);
 ```
