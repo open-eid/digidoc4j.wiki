@@ -196,6 +196,56 @@ container.addSignature(signature);
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
 
+Let's say we have our own container implementation in `TestContainer.class` for container types `TEST-FORMAT`
+
+```java
+public class TestContainer implements Container {
+
+  // Required constructors
+  public TestContainer() { ... } // Creating an empty container
+  public TestContainer(Configuration configuration) { ... } // Creating an empty container with configuration
+  public TestContainer(String filePath) { ... } // Opening existing container from file
+  public TestContainer(String filePath, Configuration configuration) { ... } // Opening existing container from file and with configuration
+  public TestContainer(InputStream openFromStream) { ... } // Opening existing container from stream
+  public TestContainer(InputStream openFromStream, Configuration configuration) { ... } // Opening existing container from stream and with configuration
+
+  // Get type must return the correct type
+  public String getType() {
+    return "TEST-FORMAT";
+  }
+
+  // Other container methods implemented below
+  ...
+}
+```
+Then we have to register the new container type
+
+```java
+// Register TestContainer.class to be opened with TEST-FORMAT container types
+ContainerBuilder.setContainerImplementation("TEST-FORMAT", TestContainer.class);
+```
+We have to create a signature builder class for creating signatures for that type of containers.
+
+```java
+public class TestSignatureBuilder extends SignatureBuilder {
+
+  // Calculate the digest to be signed of a container
+  public DataToSign buildDataToSign() throws SignerCertificateRequiredException, ContainerWithoutFilesException { ... }
+
+  // This method is called when invokeSigning() method is called for signing with a signature token.
+  // It should create a new signature using a SignatureToken object that is provided.
+  protected Signature invokeSigningProcess() { ... }
+}
+```
+
+Then we have to register the new signature builder
+
+```java
+SignatureBuilder.setSignatureBuilderForContainerType("TEST-FORMAT", TestSignatureBuilder.class);
+```
+
+Here is an example of using the custom container implementation.
+
 ```java
 // Set TestContainer class to be used for TEST-FORMAT container types
 ContainerBuilder.setContainerImplementation("TEST-FORMAT", TestContainer.class);
