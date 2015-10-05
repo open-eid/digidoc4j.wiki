@@ -48,7 +48,7 @@ public class SignatureBuilder {
   SignatureBuilder withPostalCode(String postalCode);
   SignatureBuilder withCountry(String country);
   SignatureBuilder withRoles(String... roles);
-  SignatureBuilder withDigestAlgorithm(DigestAlgorithm digestAlgorithm);
+  SignatureBuilder withSignatureDigestAlgorithm(DigestAlgorithm digestAlgorithm);
   SignatureBuilder withSignatureProfile(SignatureProfile signatureProfile);
   SignatureBuilder withSigningCertificate(X509Certificate certificate);
   SignatureBuilder withSignatureId(String signatureId);
@@ -64,13 +64,12 @@ public class SignatureBuilder {
 Is created by `SignatureBuilder.invokeSigning()` method, if `SignatureToken` is used, or by `DataToSign.finalize(byte[] signatureValue)` if external signing is used.
 ```java
 public interface Signature {
-  void setCertificate(X509Cert cert);
   String getCity();
   String getCountryName();
   String getPostalCode();
   String getStateOrProvince();
   String getId();
-  byte[] getOcspNonce(); // For a BDOC Signature it throws a NotYetImplementedException
+  byte[] getOCSPNonce(); // For a BDOC Signature it throws a NotYetImplementedException
   X509Cert getOCSPCertificate();
   Date getOCSPResponseCreationTime();
   Date getTimeStampCreationTime();
@@ -79,8 +78,9 @@ public interface Signature {
   List<String> getSignerRoles();
   X509Cert getSigningCertificate();
   X509Cert getTimeStampTokenCertificate(); // For a DDOC Signature it throws a NotYetImplementedException
-  Date getSigningTime();
-  List<DigiDoc4JException> validate(Validate validationType);
+  Date getClaimedSigningTime();
+  Date getTrustedSigningTime();
+  byte[] getAdESSignature();
   List<DigiDoc4JException> validate();
 }
 ```
@@ -101,7 +101,6 @@ Is used when `SignatureBuilder.invokeSigning()` is called.
 ```java
 public interface SignatureToken {
   X509Certificate getCertificate(); // signer certificate
-  PrivateKey getPrivateKey();
   byte[] sign(DigestAlgorithm digestAlgorithm, byte[] dataToSign);
 }
 ```
