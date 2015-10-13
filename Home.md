@@ -1,5 +1,5 @@
 # DigiDoc4j
-DigiDoc4j is a Java library for digitally signing documents and creating digital signature containers of signed documents. ==
+DigiDoc4j is a Java library for digitally signing documents and creating digital signature containers of signed documents.
 
 # Features
 * Creating BDOC and DDOC containers
