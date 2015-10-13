@@ -2,8 +2,9 @@
 DigiDoc4j is a Java library for digitally signing documents and creating digital signature containers of signed documents.
 
 # Features
-* Creating and validating BDOC containers 
-* Creating and validating DDOC containers
+* Creating BDOC and DDOC containers
+* Digitally signing containers in XAdES format
+* Validating BDOC and DDOC containers
 
 # How to use it
 * Take a look at the [examples](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it)
@@ -33,6 +34,13 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 * The DigiDoc container includes the source files (the files that were signed) as well as the signatures that are related to the signed file(s)
 * Every signature contains the certificate, validity confirmation and the validity confirmation service certificate.
 * See the [DigiDoc format description](http://www.id.ee/public/DigiDoc_format_1.3.pdf)
+
+# Requirements
+* Java 1.7
+* Internet access to external verification services
+ * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
+ * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml
+ * TSA (Time Stamping Authority) - http://tsa.sk.ee
 
 # Licence
 * LGPL (GNU Library General Public License, see LICENSE.LGPL)
