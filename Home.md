@@ -43,6 +43,9 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
  * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml
  * TSA (Time Stamping Authority) - http://tsa.sk.ee
 
+# Known issues
+The list of user stories and issues are tracked in [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/1110130)
+
 # Licence
 * LGPL (GNU Library General Public License, see LICENSE.LGPL)
 * © Estonian Information System Authority
