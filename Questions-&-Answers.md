@@ -1,4 +1,4 @@
-# A question & an answer
+# Questions & Answers
 
 ## How to sign with Estonian Mobile ID
 It is possible to sign BDOC and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
@@ -8,3 +8,8 @@ It is possible to sign BDOC and DDOC containers with Mobile ID DigiDoc Service b
 * Digest can be signed using DigiDocService MobileSignHashRequest request
 * The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC containers. Do not use it
 * See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf)
+
+## Using DDoc containers in multi-threaded environment
+Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
+* Use `ContainerBuilder.usingTempDirectory(String path)` to specify a temporary directory for opening existing DDoc containers. The path should be unique for each container.
+* It is possible to initialize jDigidoc's `ConfigManager` manually (if you really need to) by calling `ConfigManagerInitializer.forceInitConfigManager`. Note that this is not a thread-safe operation, i.e. if multiple threads are handling DDoc containers at the same time, then calling this operation can cause weird side-effects. Use it wisely. Also note that it is not necessary to call this operation in normal circumstances, because DigiDoc4j already handles it by calling it only once and during initialization of the first DDoc container.
