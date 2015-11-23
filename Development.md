@@ -48,3 +48,13 @@ Finally setup CheckStyle rules like so:
 Now You should be ready to run tests within IDEA.
 
 __Note:__ ClearTSLCache takes long time so please be patient
+
+# Releasing
+1. Update the [release notes](https://github.com/open-eid/digidoc4j/blob/master/RELEASE-NOTES.txt)
+2. Update the `publish.version` number in the [build.properties](https://github.com/open-eid/digidoc4j/blob/master/build.properties) file
+3. Add a tag to the last commit (`public-*`) you want to release
+4. Run `ant` to build the artifacts to the `dist` directory
+5. Push the changes
+6. [Draft a new release in Github](https://github.com/open-eid/digidoc4j/releases)
+7. Choose the correct tag for the release, write something useful and upload the built artifacts
+8. Publish the release
