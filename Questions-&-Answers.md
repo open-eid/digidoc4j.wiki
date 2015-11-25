@@ -26,3 +26,9 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 <logger name="eu.europa.ec.markt.dss.validation102853.SignedDocumentValidator" level="WARN"/>
 <logger name="eu.europa.ec.markt.dss.signature.validation.xades.XAdESCertificateSource" level="WARN"/>
 ```
+
+## Getting an error while trying to test
+* If you get an error like this `java.io.FileNotFoundException: test-tsl/trusted-test-mp.sha2` (or `trusted-test-mp.xml`)
+* Then take a look at [this](https://github.com/open-eid/digidoc4j/wiki/Using-test-TSL-lists)
+* We do not include test certificates in DigiDoc4j jar file so it must be configured separately.
+* Great Harm may happen if someone uses test certificates in production.
