@@ -18,7 +18,7 @@ PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, p
 //Create a signature
 Signature signature = SignatureBuilder.
     aSignature(container).
-    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     withSignatureToken(signatureToken).
     invokeSigning();
 
@@ -46,7 +46,7 @@ X509Certificate signingCert = getSignerCertSomewhere();
 DataToSign dataToSign = SignatureBuilder.
     aSignature(container).
     withSigningCertificate(signingCert).
-    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
 //Data to sign contains the digest that should be signed
@@ -130,7 +130,7 @@ X509Certificate signingCert = getSignerCertSomewhere();
 DataToSign dataToSign = SignatureBuilder.
     aSignature(container).
     withSigningCertificate(signingCert).
-    withDigestAlgorithm(DigestAlgorithm.SHA256). 
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256). 
     buildDataToSign();
 
 // Use that data for providing the signature
@@ -165,7 +165,7 @@ X509Certificate signerCert = getSigningCert();
 
 SignatureBuilder builder = SignatureBuilder.
     aSignature(container).
-    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     withSignatureProfile(SignatureProfile.LT_TM).
     withSignatureId("S0").
     withSigningCertificate(signerCert);
@@ -184,7 +184,7 @@ PKCS12SignatureToken testSignatureToken = new PKCS12SignatureToken(privateKeyPat
 //Create a signature
 Signature signature = SignatureBuilder.
   aSignature(container).
-  withDigestAlgorithm(DigestAlgorithm.SHA256). // Digest algorithm is SHA-256
+  withSignatureDigestAlgorithm(DigestAlgorithm.SHA256). // Digest algorithm is SHA-256
   withSignatureProfile(SignatureProfile.LT_TM). // Signature profile is Time-Mark
   withSignatureToken(signatureToken). // Use signature token to sign with private key
   invokeSigning(); // Creates a signature with the private key
@@ -263,7 +263,7 @@ SignatureBuilder.setSignatureBuilderForContainerType("TEST-FORMAT", TestSignatur
 DataToSign dataToSign = SignatureBuilder.
     aSignature(container).
     withSigningCertificate(signingCert).
-    withDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
 //Data to sign contains the digest that should be signed
