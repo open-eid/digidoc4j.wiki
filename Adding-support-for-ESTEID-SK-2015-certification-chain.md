@@ -9,6 +9,7 @@ Supporting ESTEID-SK 2015 depends on the following TSL usage settings:
 
 ### DDOC (DIGIDOC-XML 1.3) format
 In case of DDOC (DIGIDOC-XML 1.3) format, DigiDoc4j uses **JDigiDoc library** as a base library. The certificates trust management is done by JDigiDoc library but configuration settings must be defined in DigiDoc4j library's **digidoc4j.yaml** file. 
+
 In order to add ESTEID-SK 2015 support, specify the location of the ESTEID-SK 2015 certificate file in digidoc4j.yaml, for example:
 ```
 DIGIDOC_CAS:
