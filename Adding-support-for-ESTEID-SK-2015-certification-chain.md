@@ -23,5 +23,5 @@ DIGIDOC_CAS:
 * In the sample above, the configuration entry must refer to the location of the ESTEID-SK 2015 file that can be accessed by the library. 
   * For example, the value `jar://certs/ESTEID-SK 2015.crt` means that the certificate is named `ESTEID-SK 2015.crt` and the file is placed in a .jar archive's `certs` folder. In this case, the jar archive must be included in classpath for the library to access it.  
   * The certificate file may also be placed outside a jar archive, to an arbitrary location in the file system. In this case, the parameter value must specify path and file name of the certificate. 
-  * Note that in case of JDigiDoc library's version 3.12 and above, the certificate is already included in the jdigidoc-*.jar archive. 
+  * Note that in case of JDigiDoc library's version 3.12 and above, the certificate is already included in the jdigidoc-*.jar archive, with path `certs/ESTEID-SK 2015.crt`. 
 * The ESTEID-SK 2015 certificate file must be in **PEM** format. 
