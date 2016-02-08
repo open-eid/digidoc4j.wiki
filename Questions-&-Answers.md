@@ -1,5 +1,16 @@
 # Questions & Answers
 
+## Handling error message "Not ETSI compliant signature" in DigiDoc4j v1.0
+Since January 25th 2016, error message `Not ETSI compliant signature. The signature is not valid` is produced when using DigiDoc4j library for signature creation or validation. 
+
+The error message is caused due to European Commission's TSL signature validation error, as since January 2016 and TSL version 130, European Commission started using new certificates for signing its TSL list (see [Official Journal of the European Union](http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2015.435.01.0001.01.ENG&toc=OJ:C:2015:435:TOC)).
+
+The new EU TSL signing certificates need to be added among trusted TSL signing certificates in order for DigiDoc4j to be able to successfully validate the TSL. For that, do as follows: 
+* Copy the new EU TSL signing certificates (4) from [Official Journal of the European Union](http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2015.435.01.0001.01.ENG&toc=OJ:C:2015:435:TOC)
+* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
+* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location is [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/keystore/keystore.jks). You can change the default location and password with [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/Configuration.java#L846) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/Configuration.java#L865) methods.         
+
+
 ## How to sign with Estonian Mobile ID
 It is possible to sign BDOC and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
 
