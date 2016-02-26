@@ -71,6 +71,7 @@ Let's create a new container with some data files. We use `ContainerBuilder` for
 
 ```java
 // We can provide configuration. "Configuration.Mode.TEST" should be used for testing.
+// Use only a single configuration object for all the containers so operation times would be faster.
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Creating a BDOC container
@@ -95,6 +96,7 @@ Container container = ContainerBuilder.
 Open a DDoc container located in `testFiles/test-container.ddoc` using our configuration
 ```java
 // Testing configuration
+// Use only a single configuration object for all the containers so operation times would be faster.
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Open container from a file
@@ -191,6 +193,49 @@ Signature signature = SignatureBuilder.
 
 //Add the signature to the container
 container.addSignature(signature);
+```
+
+### Using configuration
+It is possible to specify configuration parameters using a Configuration object. 
+
+It is a good idea to use only a single configuration object for all the containers so the operation times would be faster. For example, TSL is cached with configuration and TSL loading is a time consuming operation.
+
+```java
+// Getting the singelton configuration object
+// This is the default configuration object used in all containers
+Configuration configuration = Configuration.getInstance();
+```
+
+It is possible to use a testing configuration by setting the system environment variable `digidoc4j.mode` with the value `TEST` (`digidoc4j.mode=TEST`). This will instantiate the default configuration with the test values (using test OCSP and Timestamp server URLs, test TSL URL etc) and will make it possible to sign and validate containers with test certificates.
+
+```java
+// Set the environment to the test mode
+System.setProperty("digidoc4j.mode", "TEST");
+// The default configuration is instantiated in the test mode
+Configuration configuration = Configuration.getInstance();
+```
+
+It is also possible to create the test (or production) configuration directly without setting the `digidoc4j.mode` environment variable. Make sure to use only one configuration object for all the containers for better performance.
+
+```java
+// Testing configuration
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+```
+```java
+// Production configuration
+Configuration configuration = new Configuration(Configuration.Mode.PROD);
+```
+
+If you prefer to create a configuration object yourself, then make sure to pass it on to the `ContainerBuilder` with the `withConfiguration` method when creating and opening containers.
+
+```java
+// Test configuration. Use only a single configuration object for all the containers so operation times would be faster.
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+// Creating a BDOC container with the test configuration
+Container container = ContainerBuilder.
+    withConfiguration(configuration).  // Using our configuration
+    build();
 ```
 
 ### Using custom container implementation
