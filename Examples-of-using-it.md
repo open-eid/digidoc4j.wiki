@@ -1,6 +1,16 @@
 # How to use it
 Here is a simple example of creating and signing a container with a private key and a password.
 
+## Maven
+You can use the library as a Maven dependency from the Maven Central (http://mvnrepository.com/artifact/org.digidoc4j/digidoc4j)
+
+```xml
+<dependency>
+	<groupId>org.digidoc4j</groupId>
+	<artifactId>digidoc4j</artifactId>
+	<version>1.x.x</version>
+</dependency>
+```
 ## Simple signing example
 ```java
 //Create a container with two text files to be signed
