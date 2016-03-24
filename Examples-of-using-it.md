@@ -11,33 +11,6 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 	<version>1.x.x</version>
 </dependency>
 ```
-## Simple signing example
-```java
-//Create a container with two text files to be signed
-Container container = ContainerBuilder.
-    aContainer().
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    withDataFile("testFiles/legal_contract_2.txt", "text/plain").
-    build();
-
-//Using the private key stored in the "signout.p12" file with password "test"
-String privateKeyPath = "testFiles/signout.p12";
-char[] password = "test".toCharArray();
-PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
-
-//Create a signature
-Signature signature = SignatureBuilder.
-    aSignature(container).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
-    withSignatureToken(signatureToken).
-    invokeSigning();
-
-//Add the signature to the container
-container.addSignature(signature);
-
-//Save the container as a .bdoc file
-container.saveAsFile("test-container.bdoc");
-```
 
 ## Simple external signing example (e.g. signing in Web)
 This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. 
@@ -69,6 +42,38 @@ byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorith
 Signature signature = dataToSign.finalize(signatureValue);
 
 //Add signature to the container
+container.addSignature(signature);
+
+//Save the container as a .bdoc file
+container.saveAsFile("test-container.bdoc");
+```
+
+So what are `getSignerCertSomewhere` and `signDigestSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDigestSomewhereRemotely` method must be implemented to get a signature of the digest (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
+
+## Simple signing example with a signature token
+This example uses a private key stored on a disk to sign two text files.
+
+The private key is stored in the file called "signout.p12" which is protected with password "test".
+```java
+//Create a container with two text files to be signed
+Container container = ContainerBuilder.
+    aContainer().
+    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
+    withDataFile("testFiles/legal_contract_2.txt", "text/plain").
+    build();
+
+//Using the private key stored in the "signout.p12" file with password "test"
+String privateKeyPath = "testFiles/signout.p12";
+char[] password = "test".toCharArray();
+PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
+
+//Create a signature
+Signature signature = SignatureBuilder.
+    aSignature(container).
+    withSignatureToken(signatureToken).
+    invokeSigning();
+
+//Add the signature to the container
 container.addSignature(signature);
 
 //Save the container as a .bdoc file
