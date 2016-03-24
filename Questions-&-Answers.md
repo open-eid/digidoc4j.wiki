@@ -1,5 +1,14 @@
 # Questions & Answers
 
+## Integrating with Web browsers
+It is possible to use DigiDoc4j when signing documents using a Web Browser (Chrome, Firefox, IE, Safari). A JavaScript framework called [hwcrypto.js](https://github.com/open-eid/hwcrypto.js) can be used to integrate digital signing functionality on a Web page. Take a look at [hwcrypto.js API description](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI). Note that the old `idCard.js` cannot be used anymore by Chrome and the new `hwcrypto.js` is asynchronous demanding a dynamic page with Ajax. Note also that `hwcrypto.js` works properly only over `HTTPS`.
+
+In the [external signing example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web), the `getSignerCertSomewhere` method should return the certificate fetched by `hwcrypto.js` [getCertificate](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#getcertificate) call. This returns a [certificate](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#certificate) object. This is a hex string that can be turned into a byte array by using `DatatypeConverter.parseHexBinary(certificateInHex);` [for example](https://github.com/open-eid/dss-hwcrypto-demo/blob/master/src/main/java/ee/sk/hwcrypto/demo/signature/FileSigner.java#L74). You could then rename this method to `getSignerCertFromBrowser` instead.
+
+In the same [external signing example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web), the `signDigestSomewhereRemotely` method should call the `hwcrypto.js` [sign method](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#sign) that returns a [signature](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#signature) object (in hex) that must be turned into a byte array. This can also be done by using `DatatypeConverter.parseHexBinary(signatureInHex);` [for example](https://github.com/open-eid/dss-hwcrypto-demo/blob/master/src/main/java/ee/sk/hwcrypto/demo/signature/FileSigner.java#L47). You could then rename the `signDigestSomewhereRemotely` method to `signDigestInBrowser` instead.
+
+The Web signing front-end (JavaScript) functionality can be tested on the [hwcrypto.js demo page](https://open-eid.github.io/hwcrypto.js/sign.html). Take a look at an [example of signing with JavaScript](https://github.com/open-eid/dss-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L120).
+
 ## Handling error message "Not ETSI compliant signature" in DigiDoc4j v1.0
 Since January 25th 2016, error message `Not ETSI compliant signature. The signature is not valid` is produced when using DigiDoc4j library for signature creation or validation. 
 
