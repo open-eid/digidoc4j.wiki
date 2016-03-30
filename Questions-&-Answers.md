@@ -9,6 +9,16 @@ In the same [external signing example](https://github.com/open-eid/digidoc4j/wik
 
 The Web signing front-end (JavaScript) functionality can be tested on the [hwcrypto.js demo page](https://open-eid.github.io/hwcrypto.js/sign.html). Take a look at an [example of signing with JavaScript](https://github.com/open-eid/dss-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L120).
 
+## If OCSP request has failed
+If you get an error "Signature does not contain OCSP response" (OCSPRequestFailedException), then most likely your OCSP requests are not configured properly.
+* If you are using DigiDoc4j in production mode (configuration is in PROD mode), then either
+ * You must have an IP based access to the OCSP service (http://ocsp.sk.ee/)
+ * Or your OCSP requests must be signed by an OCSP Access Certificate (juurdepääsutõend)
+ * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`
+* It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
+ * If you are using test mode, then it is possible to properly sign only with test ID cards.
+ * It is possible to upload your production ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your production ID card and the OCSP service would return a valid response. The signature would not be valid though. The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode.
+
 ## Handling error message "Not ETSI compliant signature" in DigiDoc4j v1.0
 Since January 25th 2016, error message `Not ETSI compliant signature. The signature is not valid` is produced when using DigiDoc4j library for signature creation or validation. 
 
