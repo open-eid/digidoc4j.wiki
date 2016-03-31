@@ -82,3 +82,8 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you are using only BDoc containers (creation and validation), then there are no mandatory parameters
 * If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
+
+
+# Which file extension to use
+* If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
+* If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
