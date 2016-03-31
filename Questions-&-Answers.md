@@ -85,8 +85,8 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 
 ## Which file extension to use
-* If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 * If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
+* If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 
 
 ## Is BDoc-TS format compatible with the old jDigidoc library
