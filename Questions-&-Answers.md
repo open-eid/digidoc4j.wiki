@@ -84,6 +84,11 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
 
-# Which file extension to use
+## Which file extension to use
 * If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 * If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
+
+
+## Is BDoc-TS format compatible with the old jDigidoc library
+* No, [jDigidoc](https://github.com/open-eid/jdigidoc) is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
+* If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
