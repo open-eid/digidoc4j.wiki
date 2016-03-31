@@ -15,6 +15,7 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * You must have an IP based access to the OCSP service (http://ocsp.sk.ee/)
  * Or your OCSP requests must be signed by an OCSP Access Certificate (juurdepääsutõend)
  * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`
+ * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
 * It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
  * If you are using test mode, then it is possible to properly sign only with test ID cards.
  * It is possible to upload your production ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your production ID card and the OCSP service would return a valid response. The signature would not be valid though. The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode.
@@ -74,3 +75,10 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * Then take a look at [this](https://github.com/open-eid/digidoc4j/wiki/Using-test-TSL-lists)
 * We do not include test certificates in DigiDoc4j jar file so it must be configured separately.
 * Great Harm may happen if someone uses test certificates in production.
+
+
+## Using a YAML file for configuration
+* It is possible to configure DigiDoc4j using digidoc4.yaml file (in addition to setting parameters in the Configuration class)
+* If you are using only BDoc containers (creation and validation), then there are no mandatory parameters
+* If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
+* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
