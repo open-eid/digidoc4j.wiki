@@ -1,0 +1,14 @@
+# Performance tests results
+
+| Test                               | 1.0.3                 | 1.0.2              | 1.0.0                | 0.3.0 Beta 2         | jDigidoc            |
+|------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
+| Validate BDoc-TM                   | 42 ms (max 381 ms)    | 44 ms (max 388 ms) | 544 ms (max 5040 ms) | 342 ms (max 2270 ms) | 10ms (max 17 ms)    |
+| Validate large BDoc                | 75 ms (max 93 ms)     |                    |                      |                      | 147 ms (max 164 ms) |
+| Validate 3 BDocs in 20 threads     | 729 ms (max 957 ms)   | 687 ms (995 ms)    |                      |                      | 365 ms (max 669 ms) |
+| Validate BDoc with 1000 signatures | 47 749 ms             |                    |                      |                      | 2127 ms             |
+| Validate BDoc with EU TSL          | 140 ms (max 473 ms)   | 51 ms (2349 ms)    |                      |                      | 10 ms (max 17 ms)   |
+| Open BDoc details                  | 2 ms (max 12 ms)      | 4 ms (14 ms)       | 260 ms (max 937 ms)  | 256 ms (max 1907 ms) | 10 ms (max 22 ms)   |
+| Save BDoc on Disk                  | 2 ms (max 88 ms)      | 3 ms (max 48 ms)   | 1 ms (max 3 ms)      | 2 ms (max 7 ms)      | 6 ms (max 170 ms)   |
+| Create TM signature                | 258 ms (max 1362 ms)  |                    |                      |                      | -                   |
+| Create TS signature                | 280 ms (max 363 ms)   |                    |                      |                      | -                   |
+| TSL loading                        | 5883 ms (max 8207 ms) |                    |                      |                      | -                   |
