@@ -6,4 +6,6 @@
  * What to do with EU-TSL in private sector? "Strange faraway countries" -> No specific suggestions from RIA
  * Discussion of [[performance testing|Performance]]
  * PKCS#11 - should be split into two sections: smooth integration with DD4J + most of actual cross-platform, country-specific hacks and knowhow in separate minilibrary.
- * Proxy - for starters OCSP + TSP
+ * Proxy - for starters OCSP + TSP, later authentication and TSL
+ * Need for a huge table with country-specific gotchas
+ * Need to document TSL loading on first start.
