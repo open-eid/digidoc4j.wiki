@@ -5,3 +5,5 @@
  * v.next shall include the generated OCSP/TS type in the user agent.
  * What to do with EU-TSL in private sector? "Strange faraway countries" -> No specific suggestions from RIA
  * Discussion of [[performance testing|Performance]]
+ * PKCS#11 - should be split into two sections: smooth integration with DD4J + most of actual cross-platform, country-specific hacks and knowhow in separate minilibrary.
+ * Proxy - for starters OCSP + TSP
