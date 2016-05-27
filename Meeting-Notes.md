@@ -11,3 +11,5 @@
  * Need to document TSL loading on first start.
  * libdigidocpp is the only implementation that does strict schema validation, where SignatureProductionPlaceType order is important. It makes sense to relax parsing requirements (but still produce strict)
  * [[Roadmap|Roadmap-2016]] for 2016
+
+* Next meeting 28.06.2016 12:00-13:30 @RIA
