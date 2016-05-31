@@ -22,6 +22,16 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * If you are using test mode, then it is possible to properly sign only with test ID cards.
  * It is possible to upload your production ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your production ID card and the OCSP service would return a valid response. The signature would not be valid though. The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode.
 
+## Why is the library that slow?
+DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Trusted Lists of Certificates). TSL is refreshed once a day (by default) and it takes time to download (between 5-15 seconds).
+* Only the fist operation is slow when the TSL is being loaded.
+* Additional operations are faster when the TSL is already in memory.
+* TSL is loaded lazily - only when necessary. Looking at container and signature details does not trigger TSL download.
+* It is possible to load TSL separately (e.g. in application startup) by calling `configuration.getTSL().refresh();`. This triggers TSL download and later operations (validations, signature creations) would not need to download TSL.
+* TSL is downloaded once a day by default. It takes about 5-15 seconds to load.
+* Make sure to use only one instance of the `Configuration` object. TSL is stored within the Configuration object memory.
+* See the [performance tests results](https://github.com/open-eid/digidoc4j/wiki/Performance) of the library's operation times.
+
 ## Handling error message "Not ETSI compliant signature" in DigiDoc4j v1.0
 Since January 25th 2016, error message `Not ETSI compliant signature. The signature is not valid` is produced when using DigiDoc4j library for signature creation or validation. 
 
