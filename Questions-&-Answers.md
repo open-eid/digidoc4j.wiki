@@ -44,12 +44,12 @@ The new EU TSL signing certificates need to be added among trusted TSL signing c
 
 
 ## How to sign with Estonian Mobile ID
-It is possible to sign BDOC and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
+It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
 
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
 * Signer's certificate can be retrieved by using DigiDocService GetMobileCertificate request
 * Digest can be signed using DigiDocService MobileSignHashRequest request
-* The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC containers. Do not use it
+* The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC/ASIC-E containers. Do not use it
 * See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf)
 
 ## Using DDoc containers in multi-threaded environment
@@ -91,7 +91,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 ## Using a YAML file for configuration
 * It is possible to configure DigiDoc4j using digidoc4.yaml file (in addition to setting parameters in the Configuration class)
-* If you are using only BDoc containers (creation and validation), then there are no mandatory parameters
+* If you are using only BDoc/ASIC containers (creation and validation), then there are no mandatory parameters
 * If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
@@ -101,6 +101,12 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 
 
-## Is BDoc-TS format compatible with the old jDigidoc library
+## Is BDoc-TS (ASIC-E) format compatible with the old jDigidoc library
 * No, [jDigidoc](https://github.com/open-eid/jdigidoc) is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
 * If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
+
+## Does it support all European signatures?
+Yes, DigiDoc4j supports all the signatures in the European Union that conform with the ASIC-E standard.
+* Trust is based on EU TSL (Trust List). TSL contains CA certificates of all the EU countries.
+* E.g. an ASIC-E container signed with a Belgian ID card would be perfectly valid.
+* Right now, it is not possible to accept signatures only from a single country. Country filtering functionality will be added later [#109348844](https://www.pivotaltracker.com/story/show/109348844).
