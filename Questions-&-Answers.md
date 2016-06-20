@@ -115,3 +115,13 @@ Yes, DigiDoc4j supports all the signatures in the European Union that conform wi
 * Trust is based on EU TSL (Trust List). TSL contains CA certificates of all the EU countries.
 * E.g. an ASIC-E container signed with a Belgian ID card would be perfectly valid.
 * Right now, it is not possible to accept signatures only from a single country. Country filtering functionality will be added later [#109348844](https://www.pivotaltracker.com/story/show/109348844).
+
+## Determining signature encryption algorithm
+If you are using elliptic curve cryptography (ECC), then you have to set the signature encryption algorithm to be `ECDSA`.
+* You can set the signature encryption algorithm by calling `SignatureBuilder.withEncryptionAlgorithm(EncryptionAlgorithm.ECDSA)`.
+* The default signature encryption algorithm is `RSA`.
+* Estonian Mobile ID uses ECC a lot.
+* You can determine the token signature encryption algorithm by calling `certificate.getPublicKey().getAlgorithm()`.
+ * It's either `RSA` or `EC` (meaning Elliptic Curve). 
+ * If the certificate algorithm is `EC` then you have to set the signature encryption algorithm to `ECDSA`.
+* In the future, this will be done automatically by the library, check [the ticket](https://www.pivotaltracker.com/story/show/121839585)
