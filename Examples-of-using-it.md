@@ -280,7 +280,7 @@ Container container = ContainerBuilder.
 ```
 
 ### Pre-loading TSL
-TSL takes a long time to load (5-15 seconds, depending on the weather). It is possible to load TSL separately (e.g. in application startup) by calling 
+TSL takes a long time to load (5-15 seconds, depending on the weather). EU TSL is the EU Trusted Lists of Certificates. It is possible to load TSL separately (e.g. in application startup) by calling 
 ```java
 configuration.getTSL().refresh();. 
 ```
