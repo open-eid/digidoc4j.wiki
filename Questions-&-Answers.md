@@ -51,6 +51,7 @@ It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc S
 * Digest can be signed using DigiDocService MobileSignHashRequest request
 * The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC/ASIC-E containers. Do not use it
 * See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf)
+* You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the `GetMobileCertificate` and `MobileSignHashRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
 
 ## Using DDoc containers in multi-threaded environment
 Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
@@ -124,4 +125,5 @@ If you are using elliptic curve cryptography (ECC), then you have to set the sig
 * You can determine the token signature encryption algorithm by calling `certificate.getPublicKey().getAlgorithm()`.
  * It's either `RSA` or `EC` (meaning Elliptic Curve). 
  * If the certificate algorithm is `EC` then you have to set the signature encryption algorithm to `ECDSA`.
+* If you use `RSA` encryption algorithm instead of `ECDSA`, then you get the following exception: `eu.europa.esig.dss.DSSException: Cryptographic signature verification has failed / Supplied key (org.bouncycastle.jcajce.provider.asymmetric.ec.BCECPublicKey) is not a RSAPublicKey instance`
 * In the future, this will be done automatically by the library, check [the ticket](https://www.pivotaltracker.com/story/show/121839585)
