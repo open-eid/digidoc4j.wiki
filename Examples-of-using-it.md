@@ -191,6 +191,17 @@ SignatureBuilder builder = SignatureBuilder.
 container.addSignature(signature);
 ```
 
+### Determining signature algorithm
+The default signature digest algorithm is SHA-256 which is a pretty good and secure option.
+
+Older Estonian ID cards support only SHA-224 and would fail with SHA-256. If you are using an Estonian ID card, then it is helpful to determine digest algorithm supported by the card.
+
+A handy method to use for determining the digest algorithm supported by the ID card is `TokenAlgorithmSupport.determineSignatureDigestAlgorithm`. This method looks for the certificate and returns SHA-224 if it belongs to an older Estonian ID card, otherwise it returns SHA-256.
+```java
+X509Certificate certificate = testSignatureToken.getCertificate();
+DigestAlgorithm digestAlgorithm = TokenAlgorithmSupport.determineSignatureDigestAlgorithm(certificate);
+```
+
 ### Invoking signing with signature token
 ```java
 //Using the private key stored in the "signout.p12" file with password "test"
@@ -208,6 +219,21 @@ Signature signature = SignatureBuilder.
 
 //Add the signature to the container
 container.addSignature(signature);
+```
+
+### Signing with a smart card or other hardware module (using PKCS#11)
+It is possible to sign directly with a smart card, USB token, HSM or other hardware module using PKCS#11 interface.
+```java
+// Using PKCS#11 module from /usr/local/lib/opensc-pkcs11.so (depends on your installed smart card or hardware token library)
+// Using 22975 as pin/password
+// Using slot index 2 (depends on the hardware token). E.g. Estonian Smart Card uses 2, USB eToken uses 0.
+PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 2);
+
+// Create a signature
+Signature signature = SignatureBuilder.
+  aSignature(container).
+  withSignatureToken(signatureToken).
+  invokeSigning();
 ```
 
 ### Using configuration
