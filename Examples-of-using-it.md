@@ -279,6 +279,15 @@ Container container = ContainerBuilder.
     build();
 ```
 
+### Pre-loading TSL
+TSL takes a long time to load (5-15 seconds, depending on the weather). It is possible to load TSL separately (e.g. in application startup) by calling 
+```java
+configuration.getTSL().refresh();. 
+```
+This triggers TSL download and later operations (validations, signature creations) would not need to download TSL.
+
+TSL is loaded lazily by default - only when necessary. Looking at container and signature details does not trigger TSL download. TSL is downloaded once a day by default. Make sure to use only one instance of the Configuration object. TSL is stored within the Configuration object memory.
+
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
 
