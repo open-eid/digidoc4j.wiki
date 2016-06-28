@@ -1,4 +1,17 @@
-## 24.05.2016
+## 2016-06-28
+* Overview of the upcoming 1.0.4 release and what has already been published in the beta releases.
+* DSS 4.7 integration is planned to be completed by the end of June.
+* TSL loading by country might make it into 1.0.4 if time allows.
+* 1.0.5 release is planned for 03.10.2016
+* Discussed the need for hashcode-like ASIC-E (containers without data files, only the hash and a signature), should be possible through DSS.
+* Discussion on how to handle situations where the card is temporarily suspended and reactivated, how to treat the time period when the card was suspended?
+  * Lithuania for example makes the assumption that if the card has been reactivated then it can be treated as if it has always been active and valid…
+* Where possible methods should return an empty container instead of returning null to reduce the need for null pointer checks by the integrators.
+
+
+* Next meeting 16.08.2016 12:00-13:30 @RIA
+
+## 2016-05-24
  * Lets keep a public memo of F2F meetings (here)
  * Discussion of what was in [release:1.0.3] and planned in current 1.0.4beta
  * Suggestion: verify the integrity of the container (or even signature validity) and notify the difference in naming (addSignature -> checks, addUnverifiedSignatur -> does not check)
