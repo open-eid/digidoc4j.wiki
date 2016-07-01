@@ -32,16 +32,17 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 * Make sure to use only one instance of the `Configuration` object. TSL is stored within the Configuration object memory.
 * See the [performance tests results](https://github.com/open-eid/digidoc4j/wiki/Performance) of the library's operation times.
 
-## Handling error message "Not ETSI compliant signature" in DigiDoc4j v1.0
-Since January 25th 2016, error message `Not ETSI compliant signature. The signature is not valid` is produced when using DigiDoc4j library for signature creation or validation. 
+## How to add trust for new EU TSL signing certificates
+Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://ec.europa.eu/information_society/policy/esignature/trusted-list/) published by the European Commission. 
 
-The error message is caused due to European Commission's TSL signature validation error, as since January 2016 and TSL version 130, European Commission started using new certificates for signing its TSL list (see [Official Journal of the European Union](http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2015.435.01.0001.01.ENG&toc=OJ:C:2015:435:TOC)).
+DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/keystore/keystore.jks).
 
-The new EU TSL signing certificates need to be added among trusted TSL signing certificates in order for DigiDoc4j to be able to successfully validate the TSL. For that, do as follows: 
-* Copy the new EU TSL signing certificates (4) from [Official Journal of the European Union](http://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2015.435.01.0001.01.ENG&toc=OJ:C:2015:435:TOC)
-* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
-* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location is [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/keystore/keystore.jks). You can change the default location and password with [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/Configuration.java#L846) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/public-1.0.0/src/org/digidoc4j/Configuration.java#L865) methods.         
-
+In order to update the TSL keystore, do as follows:   
+* Copy the trusted EU TSL signing certificates from Official Journal of the European Union. As of July 1st 2016, the latest trusted EU TSL signing certificates are published [here](http://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52016XC0628(01)&from=EN)
+* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
+* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/keystore/keystore.jks) and password can be modified: 
+  * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java)
+  * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
 
 ## How to sign with Estonian Mobile ID
 It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
