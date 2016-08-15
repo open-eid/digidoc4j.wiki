@@ -282,11 +282,29 @@ Container container = ContainerBuilder.
 ### Pre-loading TSL
 TSL takes a long time to load (5-15 seconds, depending on the weather). EU TSL is the EU Trusted Lists of Certificates. It is possible to load TSL separately (e.g. in application startup) by calling 
 ```java
-configuration.getTSL().refresh();. 
+configuration.getTSL().refresh();
 ```
 This triggers TSL download and later operations (validations, signature creations) would not need to download TSL.
 
 TSL is loaded lazily by default - only when necessary. Looking at container and signature details does not trigger TSL download. TSL is downloaded once a day by default. Make sure to use only one instance of the Configuration object. TSL is stored within the Configuration object memory.
+
+
+### Filtering trusted countries
+It is possible accept signatures (and certificates) only from particular countries by filtering trusted territories. Only the TSL (and certificates) from those countries are then downloaded and others are skipped.
+
+For example, it is possible to trust signatures only from these three countries: Estonia, Latvia and France, and skip all other countries. The filtering can be done in Java code or in YAML configuration.
+
+```java
+// Filtering trusted territories in Java
+configuration.setTrustedTerritories(“EE”, “LV”, “FR"); 
+```
+
+or 
+
+```yaml
+# Filtering trusted territories in YAML configuration file
+TRUSTED_TERRITORIES: EE, LV, FR 
+```
 
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
