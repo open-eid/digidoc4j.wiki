@@ -308,7 +308,7 @@ TRUSTED_TERRITORIES: EE, LV, FR
 
 
 ### Saving Container and DataToSign objects during signature creation
-In some applications it may be necessary to save the state of the objects (Container and DataToSign objects) when creating a signature in multiple steps. If you need such functionality, then it is possible to save the objects on a disk or in a serialized form during the signature creation process. This functionality is optional and should be used only when necessary.
+In some applications it may be necessary to save the state of the objects (Container and DataToSign objects) when creating a signature in multiple steps. If you need such functionality, then it is possible to save the objects on a disk or in a serialized form during the signature creation process before finalizing the signature. This functionality is optional and should be used only when necessary.
 
 ```java
 // Let's say you have a container with a legal_contract_1.txt data file you would like to sign
@@ -338,7 +338,8 @@ byte[] digestToSign = dataToSign.getDigestToSign();
 container.saveAsFile("test-container.bdoc");
 
 // You can save the DataToSign object on disk for later usage. Or you could just serialize it.
-Helper.serialize(dataToSign, “data-to-sign.bin");
+// You can use Apache Commons SerializationUtils for serialization or use the built-in Helper class.
+Helper.serialize(dataToSign, "data-to-sign.bin");
 
 // Here finally the user (signer) has signed the digest and has provided the signature value
 byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorithm.SHA256);
@@ -346,7 +347,7 @@ byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorith
 // In this point you would like to continue the signature creation process to finalize the signature
 
 // You can open the DataToSign object from the disk again
-dataToSign = Helper.deserializer(“data-to-sign.bin");
+dataToSign = Helper.deserializer("data-to-sign.bin");
 
 // You can open the container from the disk
 container = ContainerBuilder.
@@ -361,6 +362,17 @@ container.addSignature(signature);
 // And save the container with the signature on the disk
 container.saveAsFile("test-container.bdoc");
 ```
+The example above demonstrates how to save Container and DataToSign objects on a disk before signature is finalized and how to restore the objects later for finalizing the signature.
+
+In the example above
+
+1. A Container and DataToSign objects are created.
+2. A digest to be signed is calculated.
+3. The container and dataToSign objects are saved on disk (or just serialized).
+4. The digest is signed by the user.
+5. The container and dataToSign objects state is restored from the disk (or deserialized).
+6. The signature creation is finalized.
+
 
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
