@@ -1,3 +1,15 @@
+## 2016-08-16
+* Version [[1.0.4 | https://github.com/open-eid/digidoc4j/releases/tag/public-1.0.4]] was released 07.07.2016.
+ * Uses DSS version 4.7.RC1
+ * Supports country based TSL loading.
+ * German, Norwegian and Croatian TSL are being ignored for not being compliant.
+* Overview of new backlog items raised by integrators.
+* Discussed on how to handle JDigidoc issues rising from security updates to underlying dependencies.
+* Dissed validation compatibility with Latvia and Lithuania (How to handle situations where the card is temporarily suspended and then reactivated).
+
+
+* Next meeting 04.10.2016 12:00-13:30 @RIA
+
 ## 2016-06-28
 * Overview of the upcoming 1.0.4 release and what has already been published in the beta releases.
 * DSS 4.7 integration is planned to be completed by the end of June.
