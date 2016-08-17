@@ -4,7 +4,7 @@
  * Supports country based TSL loading.
  * German, Norwegian and Croatian TSL are being ignored for not being compliant.
 * Overview of new backlog items raised by integrators.
-* Discussed how to handle JDigiDoc issues rising from security updates to underlying dependencies. The position remains the same, JDigiDoc is no longer officially supported and no support should be expected.
+* Discussed how to handle JDigiDoc issues rising from security updates to underlying dependencies. The position remains the same, JDigiDoc is no longer officially supported and no further updares should be expected.
 * Discussed validation compatibility with Latvia and Lithuania (How to handle situations where the card is temporarily suspended and then reactivated).
 
 
