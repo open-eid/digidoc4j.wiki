@@ -1,6 +1,6 @@
 **The following information applies only for DigiDoc4j versions earlier than v1.0.2!**
 
-Since version 1.0.2 of the library, ESTEID-SK 2015 support has been added to the library in case of all signature formats. 
+Since version 1.0.2 of the library, ESTEID-SK 2015 support has been added to the library in case of all signature formats, no additional configuration is needed.  
 
 DigiDoc4j library uses different trusted certification chain management mechanisms in case of different file formats. Adding support for ESTEID-SK 2015 depends on the supported file formats and the chosen trusted certificates management implementation.
 
