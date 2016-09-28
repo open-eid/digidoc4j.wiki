@@ -1,7 +1,7 @@
 # Libraries
 Here is an overview of the libraries and their licenses used by DigiDoc4j. DigiDoc4j is licensed under LGPL 2.1.
 
-Not all of the libraries are being distributed with the library package. The libraries used in testing are not distributed in the release package and are used only in testing DigiDoc4j.
+Not all of the libraries are being distributed with the library package. The libraries used in testing are not distributed in the release package and are used only in testing DigiDoc4j, therefore restrictive licenses like Eclipse Public License and CPL are not being violated.
 
 * [MIT License](https://opensource.org/licenses/MIT)
  * Bouncy Castle Java cryptography API - [Bouncy Castle License](http://www.bouncycastle.org/licence.html), similar to MIT
