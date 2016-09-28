@@ -1,4 +1,8 @@
 # Libraries
+Here is an overview of the libraries and their licenses used by DigiDoc4j. DigiDoc4j is licensed under LGPL 2.1.
+
+Not all of the libraries are being distributed with the library package. The libraries used in testing are not distributed in the release package and are used only in testing DigiDoc4j.
+
 * [MIT License](https://opensource.org/licenses/MIT)
  * Bouncy Castle Java cryptography API - [Bouncy Castle License](http://www.bouncycastle.org/licence.html), similar to MIT
  * SLF4J
@@ -27,7 +31,7 @@
  * DSS: Digital Signature Service
  * jDigidoc
 * [BSD License](https://opensource.org/licenses/BSD-3-Clause)
- * JaCoCo (code coverage)
+ * JaCoCo (code coverage, not distributed)
  * Hamcrest (testing)
 * [Eclipse Public License v 1.0](https://www.eclipse.org/legal/epl-v10.html)
  * JUnit (testing)
