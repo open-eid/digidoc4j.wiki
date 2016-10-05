@@ -1,3 +1,18 @@
+## 2016-10-04
+* Overview of the work done since last meeting:
+ * Hashcode support PR has been merged to the underlying Apache Santuario library, waiting for 2.0.8 to be released and inclunded in DSS 4.8
+ * Added support for extending EPES signature to LT_TM profile
+ * Added support for automatically determining if ECC signature algorithm
+ * Updated to DSS 4.7.RC2
+* Work on parallel signature validation is in process
+* 1.0.5 is expected to be released by the end of October
+* Discussed ending support for creating new DDOC containers
+ * Technical means to enforce it
+ * Planning and scheduling
+
+
+* Next meeting 25.10.2016 12:00-13:30 @RIA
+
 ## 2016-08-16
 * Version [[1.0.4 | https://github.com/open-eid/digidoc4j/releases/tag/public-1.0.4]] was released 07.07.2016.
  * Uses DSS version 4.7.RC1
