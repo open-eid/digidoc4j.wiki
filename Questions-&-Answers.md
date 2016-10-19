@@ -66,7 +66,7 @@ It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc S
  5. Finalize the signature (`dataToSign.finalize(signatureValue)`)
  6. Add the signature to the container (`container.addSignature(signature)`)
 * The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC/ASIC-E containers. Do not use it
-* See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf)
+* See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf) and [WSDL](https://digidocservice.sk.ee/v2/mid.wsdl)
 * You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the `GetMobileCertificate` and `MobileSignHashRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
 
 ## Using DDoc containers in multi-threaded environment
