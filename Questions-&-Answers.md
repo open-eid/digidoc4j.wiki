@@ -19,8 +19,16 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`
  * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
 * It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
- * If you are using test mode, then it is possible to properly sign only with test ID cards.
- * It is possible to upload your production ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your production ID card and the OCSP service would return a valid response. The signature would not be valid though. The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode.
+ * If you are using test mode, then it is not possible to sign with production ID cards. Only test ID cards can be used in test mode.
+ * You have to upload your test ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
+ * The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode
+
+## How to test with ID card
+* If you want to test with your production ID card then you have to test in the production (PROD) mode.
+* If you want to test in the TEST mode, then you have to use test ID cards.
+* It is not possible to test in the test mode using production ID cards.
+* The test TSL does not contain production certificates so it is not possible to create a signature with production ID card in the test mode.
+* [Here's an example of accessing smart card](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#signing-with-a-smart-card-or-other-hardware-module-using-pkcs11) on your device to sign with a physical ID card.
 
 ## Why is the library that slow?
 DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Trusted Lists of Certificates). TSL is refreshed once a day (by default) and it takes time to download (between 5-15 seconds).
