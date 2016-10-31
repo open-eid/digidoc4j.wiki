@@ -13,7 +13,10 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 ```
 
 ## Simple external signing example (e.g. signing in Web)
-This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. 
+This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process:
+
+1. A digest is generated (`DataToSign` object) from the signature parameters and container content and the digest is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
+2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method)
 
 ```java
 //Create a container with a text file to be signed
