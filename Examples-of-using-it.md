@@ -373,7 +373,7 @@ For example, it is possible to trust signatures only from these three countries:
 
 ```java
 // Filtering trusted territories in Java
-configuration.setTrustedTerritories(“EE”, “LV”, “FR"); 
+configuration.setTrustedTerritories("EE", "LV", "FR"); 
 ```
 
 or 
@@ -383,6 +383,17 @@ or
 TRUSTED_TERRITORIES: EE, LV, FR 
 ```
 
+### Signing with Finnish, Latvian or Lithuanian cards
+If you would like to create signatures with Finnish, Latvian or Lithuanian tokens, then you have to change the OCSP responder URL. Certification Centre (Sertifitseerimiskeskus) provides a proxy OCSP responder service which proxies Finnish, Latvian and Lithuanian OCSP responders and allows creation of signatures with tokens from those countries. The proxy OCSP responder URL is `http://ocsp.sk.ee/_proxy`.
+
+Estonian OCSP responder is used by default.
+
+```java
+// Use the proxy OCSP responder
+configuration.setOcspSource("http://ocsp.sk.ee/_proxy");
+```
+
+You can create multiple configuration objects for different OCSP responders: one configuration object instance for Estonian OCSP responder (default) and one configuration instance for proxy OCSP responder.
 
 ### Saving Container and DataToSign objects during signature creation
 In some applications it may be necessary to save the state of the objects (Container and DataToSign objects) when creating a signature in multiple steps. If you need such functionality, then it is possible to save the objects on a disk or in a serialized form during the signature creation process before finalizing the signature. This functionality is optional and should be used only when necessary.
