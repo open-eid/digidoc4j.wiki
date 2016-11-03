@@ -84,10 +84,10 @@ container.saveAsFile("test-container.bdoc");
 ```
 
 ## Validating a container
-It is possible to validate a container to see if the signatures are valid and the container is intact.
+It is possible to validate a container to see if the signatures are valid and the container is intact. Full container validation starts validating signatures in multiple threads so it's much faster than validating signatures one after another.
 
 ```java
-// Open existing container from 
+// Open an existing container from the file "test-container.asice"
 Container container = ContainerBuilder.
   aContainer().
   fromExistingFile("test-container.asice").
@@ -263,6 +263,25 @@ Signature signature = SignatureBuilder.
   withSignatureToken(signatureToken).
   invokeSigning();
 ```
+
+### Validation details of a single signature
+It is possible to see validation details of a single signature in a container. It is best to do a full container validation before accessing signature validation details for better performance by invoking `container.validate()`. Full container validation starts validating signatures in multiple threads so it's much faster than validating signatures one after another.
+
+```java
+// Get a signature from a container
+Signature signature = container.getSignatures().get(0);
+
+// Get the signature validation result. If the container has already been validated, then an existing validation result is returned, otherwise a full validation is done on the signature.
+SignatureValidationResult result = signature.validateSignature();
+
+// Check if the signature is valid
+boolean isSignatureValid = result.isValid();
+
+// See the signature validation errors and warnings
+List<DigiDoc4JException> validationErrors = result.getErrors();
+List<DigiDoc4JException> validationWarnings = result.getWarnings();
+```
+
 
 ### Using configuration
 It is possible to specify configuration parameters using a Configuration object. 
