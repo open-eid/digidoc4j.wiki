@@ -83,6 +83,31 @@ container.addSignature(signature);
 container.saveAsFile("test-container.bdoc");
 ```
 
+## Validating a container
+It is possible to validate a container to see if the signatures are valid and the container is intact.
+
+```java
+// Open existing container from 
+Container container = ContainerBuilder.
+  aContainer().
+  fromExistingFile("test-container.asice").
+  build();
+
+// Validate the container
+ValidationResult result = container.validate();
+
+//Check if the container is valid
+boolean isContainerValid = result.isValid();
+
+//Get the validation errors and warnings
+List<DigiDoc4JException> validationErrors = result.getErrors();
+List<DigiDoc4JException> validationWarnings = result.getWarnings();
+List<DigiDoc4JException> containerErrors = result.getContainerErrors(); //Container format errors
+
+//See the validation report in XML (for debugging only - DO NOT USE YOUR APPLICATION LOGIC ON IT)
+String validationReport = result.getReport();
+```
+
 ## More detailed examples
 ### Creating a new container
 Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers (and opening existing ones). We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container.
