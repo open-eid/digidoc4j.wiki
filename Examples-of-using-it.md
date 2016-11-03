@@ -282,6 +282,36 @@ List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
 ```
 
+### Signature details
+It is possible to see signature details and information about the signer.
+
+```java
+// Signature creation time confirmed by OCSP or TimeStamp authority.
+Date trustedSigningTime = signature.getTrustedSigningTime();
+
+// Signature creation time in the signer's computer (unofficial signing time)
+Date claimedSigningTime = signature.getClaimedSigningTime();
+
+// Signer info: city, state, postal code, country and signer roles
+String city = signature.getCity();
+String stateOrProvince = signature.getStateOrProvince();
+String postalCode = signature.getPostalCode();
+String country = signature.getCountryName();
+List<String> signerRoles = signature.getSignerRoles();
+
+// Signature profile: LT (ASIC-E), LT_TM (BDOC) etc.
+SignatureProfile signatureProfile = signature.getProfile();
+
+// The full (XAdES) signature in bytes containing OCSP, TimeStamp etc
+byte[] adESSignature = signature.getAdESSignature();
+
+// Signer's certificate information: ID Code, first name, last name, country code etc.
+X509Cert certificate = signature.getSigningCertificate();
+String signerIdCode = certificate.getSubjectName(SERIALNUMBER);
+String signerFirstName = certificate.getSubjectName(GIVENNAME);
+String signerLastName = certificate.getSubjectName(SURNAME);
+String signerCountryCode = certificate.getSubjectName(C);
+```
 
 ### Using configuration
 It is possible to specify configuration parameters using a Configuration object. 
