@@ -395,6 +395,15 @@ configuration.setOcspSource("http://ocsp.sk.ee/_proxy");
 
 You can create multiple configuration objects for different OCSP responders: one configuration object instance for Estonian OCSP responder (default) and one configuration instance for proxy OCSP responder.
 
+You can determine the country of the person who is signing by looking at the signer certificate.
+```java
+//Get the country code of the signer
+X509Certificate signerCert;
+X509Cert cert = new X509Cert(signerCert);
+String countryCode = cert.getSubjectName(X509Cert.SubjectName.C);
+```
+
+
 ### Saving Container and DataToSign objects during signature creation
 In some applications it may be necessary to save the state of the objects (Container and DataToSign objects) when creating a signature in multiple steps. If you need such functionality, then it is possible to save the objects on a disk or in a serialized form during the signature creation process before finalizing the signature. This functionality is optional and should be used only when necessary.
 
