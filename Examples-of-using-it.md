@@ -12,6 +12,11 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 </dependency>
 ```
 
+### Library dependencies
+You can download the library (`digidoc4j.jar`) and all its dependencies at [Releases](https://github.com/open-eid/digidoc4j/releases) page. 
+- `digidoc4j-library.zip` contains all the library dependencies.
+- `digidoc4j-util.zip` contains the [Command Line Utility Tool](https://github.com/open-eid/digidoc4j/wiki/Command-line-utility-tool). It is a separate application for handling signatures from a command line. Do NOT add `digidoc4j-util.jar` to your application classpath.
+
 ## Simple external signing example (e.g. signing in Web)
 This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process:
 
