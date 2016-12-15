@@ -32,6 +32,8 @@ To create signatures of all the files within a directory, you need to specify th
 
 `java -jar digidoc4j-util.jar -inputDir "<input_directory_path>" -mimeType "<mime_type (optional)>" -outputDir "<output_directory_path>" -pkcs11 "<pkcs11_module_path>" "<pkcs11_token_pin_password>" "<pkcs11_slot_index>"`
 
+e-tokens which are bought from SK are initialized in FIPS 140-2 or EAL4+ CC v3.1 rez mode. Thanks to that PIN-code cannot be cached without adding PIN-caching to script. This means that you cannot use `-inputDir`, but can use only `-in` parameter with those tokens.
+
 ## Validation
 
 The utility performs validation when specifying the `-verify` or `-v` option. The output shows all signatures and their statuses as well as all errors:
