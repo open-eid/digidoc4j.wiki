@@ -6,6 +6,9 @@
 * Early beta release next week
 * ASIC-S **_validation_** support is planned to be added in 1.0.7
 
+
+* Next meeting 26.06.2017 14:00-16:00 @RIA
+
 ## 2016-10-04
 * Overview of the work done since last meeting:
  * Hashcode support PR has been merged to the underlying Apache Santuario library, waiting for 2.0.8 to be released and inclunded in DSS 4.8
