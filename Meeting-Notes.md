@@ -4,6 +4,7 @@
 * Discussed DSS 5.0 integration (the effort needed and the affect on end-users)
 * Ivy vs Maven, the plan is to migrate away from Ivy and start using Maven
 * Early beta release next week
+* ASIC-S **_validation_** support is planned to be added in 1.0.7
 
 ## 2016-10-04
 * Overview of the work done since last meeting:
