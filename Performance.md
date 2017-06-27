@@ -12,3 +12,6 @@
 | Create TM signature                | 378 ms (max 547 ms)   | 258 ms (max 1362 ms)  | 211 ms (max 1265 ms) | 5978 ms (max 15861 ms) | 6444 ms (max 51845 ms) | -                   |
 | Create TS signature                | 554 ms (max 687 ms)   | 280 ms (max 363 ms)   | 281 ms (max 766 ms) | 1355 ms (max 3553 ms) | 1299 ms (max 3418 ms) | -                   |
 | TSL loading                        | 7867 ms (max 10039 ms)    | 5883 ms (max 8207 ms) | 6242 ms            | -                    | 29102 ms (max 48222 ms) | -                   |
+
+Version 1.0.6 performance tests were run in an environment with the following parameters:
+Intel(R) Core(TM) i5-4310M CPU @ 2.70GHz with 16GB RAM and SSD drive.
