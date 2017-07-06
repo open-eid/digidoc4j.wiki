@@ -1,7 +1,7 @@
 ## 2017-06-26
 * Next release (1.0.6) planned on 30.06.2017
 * Discussed logging on issues with (missing) certificates
-* Discussed the future of CDOC and support for it in Java (other than JDigiDoc)
+* Discussed the future of the CDOC format and support for it in Java (other than JDigiDoc)
 * Moving to DSS 5.0 is expected to be finished by the end of the summer
 
 
