@@ -1,60 +1,51 @@
 # How to start digidoc4j development
 
+Since release 1.0.6 the building system for digidoc4j is [Maven](http://maven.apache.org/).
+
 ```bash
 git clone https://github.com/open-eid/digidoc4j.git
 
 cd digidoc4j
-ant
+mvn clean package
 ```
 
 User stories are described in 
-[Pivotal tracker](https://www.pivotaltracker.com/s/projects/1110130)
+[Pivotal tracker](https://www.pivotaltracker.com/s/projects/1110130).
 
-To load libraries (including new and updated libraries) without 
-performing a complete build: ant load.dependencies
-
-API is available via [JavaDoc](http://open-eid.github.io/digidoc4j/)
+API is available via [JavaDoc](http://open-eid.github.io/digidoc4j/).
 
 To run tests:
 
 ```bash
-ant tests
+mvn test
 ```
 
 ### To build and run tests inside IDEA
 
-When using IDEA You only need to install IvyIDEA plugin.
-
-Steps to install IvyIDEA plugin:
-
-1. Preferences -> Plugins
-2. Click Browse repositories
-3. Search for IvyIDEA
-4. Click green Install Plugin button 
-5. Repeat steps 3 and 4 to install CheckStyle-IDEA plugin
-6. Restart IDEA
-
-Now You need to update Ivy dependencies:
-
-1. Right click on __digidoc4j__
-2. Choose __IvyIDEA -> Resolve for 'digidoc4j' module__
+There are no special concerns for building and running tests under IDEA when using Maven.
 
 Finally setup CheckStyle rules like so:
 
 1. Open __CheckStyle tool window__ 
-2. Change rules to: __RIA__
+2. Change rules to: __RIA__ (define and activate ruleset with `checkstyle.xml`)
 3. Now press run and check that CheckStyle did not find any problems
 
-Now You should be ready to run tests within IDEA.
-
-__Note:__ ClearTSLCache takes long time so please be patient
-
-# Releasing
+# Releasing in Github
 1. Update the [release notes](https://github.com/open-eid/digidoc4j/blob/master/RELEASE-NOTES.txt)
-2. Update the `publish.version` number in the [build.properties](https://github.com/open-eid/digidoc4j/blob/master/build.properties) file
+2. Update the `project.version` number in the [pom.xml](https://github.com/open-eid/digidoc4j/blob/master/pom.xml) file
 3. Add a tag to the last commit (`public-*`) you want to release
-4. Run `ant` to build the artifacts to the `dist` directory
+4. Run `mvn clean package -P delivery` to build the artifacts to the `target` directory
 5. Push the changes
 6. [Draft a new release in Github](https://github.com/open-eid/digidoc4j/releases)
 7. Choose the correct tag for the release, write something useful and upload the built artifacts
 8. Publish the release
+
+# Releasing in Maven Central Repository
+1. Make sure that you have account for Sonatype OSSRH (OSS Repository Hosting)
+    * If not, then 
+        - read http://central.sonatype.org/pages/ossrh-guide.html
+        - create [Jira](https://issues.sonatype.org/secure/Signup!default.jspa) account - the same account is used to access [Nexus Repository Manager](https://oss.sonatype.org)
+        - create Jira ticket and ask for permissions to upload artifacts
+2. Make sure that you have [GPG installed and keys generated](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
+3. Make sure that [your public key is published](https://futureboy.us/pgp.html#Publishing) in [MIT PGP Public Key Server](http://pgp.mit.edu:11371/) (it is one option)
+4. [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html)
