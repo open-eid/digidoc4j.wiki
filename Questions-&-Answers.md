@@ -121,7 +121,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * It is possible to configure DigiDoc4j using digidoc4.yaml file (in addition to setting parameters in the Configuration class)
 * If you are using only BDoc/ASIC containers (creation and validation), then there are no mandatory parameters
 * If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
-* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
+* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
 
 ## Which file extension to use
