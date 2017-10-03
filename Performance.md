@@ -1,3 +1,6 @@
+Tests are written as unit tests by using Contiperf2 and JUnit libraries and are located under the PerformanceTest class.
+Performance tests are run as Jenkins jobs in a Linux based environment and the latest digidoc4j release is compared against three earlier versions. 
+
 # Performance tests results
 
 | Test                               | 1.0.6                 | 1.0.3                 | 1.0.2              | 1.0.0                | 0.3.0 Beta 2         | jDigidoc            |
