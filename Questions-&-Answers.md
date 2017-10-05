@@ -57,17 +57,16 @@ It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc S
 
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
 * Signer's certificate can be retrieved by using DigiDocService GetMobileCertificate request
-* Digest can be signed using DigiDocService MobileSignHashRequest request
+* Digest can be signed using MobileIdService MobileSignHash and GetMobileSignHashStatusRequest requests
 * DigiDocService can be used with the following steps:
  1. Get the Mobile ID user's signer certificate (`GetMobileCertificate` request in DigiDocService)
  2. Create a container to be signed (using `ContainerBuilder`)
  3. Calculate digest to be signed (`dataToSign.getDigestToSign()`)
- 4. Sign the digest with Mobile ID (using `MobileSignHash` request in DigiDocService)
+ 4. Sign the digest with Mobile ID (using MobileSignHash and GetMobileSignHashStatusRequest requests in MobileIdService)
  5. Finalize the signature (`dataToSign.finalize(signatureValue)`)
  6. Add the signature to the container (`container.addSignature(signature)`)
-* The use of DigiDocService MobileCreateSignature is deprecated and the signature response as a full XAdES signature cannot be added to BDOC/ASIC-E containers. Do not use it
-* See the full [DigiDocService specification](https://www.sk.ee/upload/files/DigiDocService_spec_est.pdf) and [WSDL](https://digidocservice.sk.ee/v2/mid.wsdl)
-* You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the `GetMobileCertificate` and `MobileSignHashRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
+* See the full [DigiDocService specification](http://sk-eid.github.io/dds-documentation/api/api_docs/#digital-signature-api), [DigiDocService WSDL](https://tsp.demo.sk.ee/dds_literal.wsdl) and [MobileIdService WSDL](https://digidocservice.sk.ee/v2/mid.wsdl)
+* You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the GetMobileCertificate `MobileSignHash` and `GetMobileSignHashStatusRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
 
 ## Using DDoc containers in multi-threaded environment
 Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
