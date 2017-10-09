@@ -33,7 +33,7 @@ When the client computer has only one smartcard reader then there are two slots 
 * slot 0 - for authentication (PIN1)
 * slot 1 - for signing (PIN2)
 
-In case where computer has multiple smartcard readers the slot numbers are usable with pairs:
+In case where computer has multiple smartcard readers the slot numbers are usable in pairs:
 
 * slot 0 - reader 0, PIN1
 * slot 1 - reader 0, PIN2
