@@ -24,7 +24,28 @@ To sign a container using the time-mark protocol you need to specify the signatu
 
 `java -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -profile LT_TM -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>"`
 
-Example: `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in test.bdoc -add dds_acrobat.pdf application/pdf -pkcs11 /usr/local/lib/opensc-pkcs11.so 22975 2`
+### Using the ID-card
+
+`java -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -profile LT_TM -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
+
+When the client computer has only one smartcard reader then there are two slots available:
+
+* slot 0 - for authentication (PIN1)
+* slot 1 - for signing (PIN2)
+
+In case where computer has multiple smartcard readers the slot numbers are usable with pairs:
+
+* slot 0 - reader 0, PIN1
+* slot 1 - reader 0, PIN2
+* slot 2 - reader 1, PIN1
+* slot 3 - reader 1, PIN2
+* etc
+
+In order to investigate possibilities one can use OpenSC tools, for example:
+
+`pkcs11-tool -L --module /usr/local/lib/opensc-pkcs11.so`
+
+Example: `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in test.bdoc -add dds_acrobat.pdf application/pdf -pkcs11 /usr/local/lib/opensc-pkcs11.so 22975 1`
 
 ### Creating multiple signed containers
 
