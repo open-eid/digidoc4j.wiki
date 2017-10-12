@@ -16,5 +16,5 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 | Create TS signature                | 554 ms (max 687 ms)   | 280 ms (max 363 ms)   | 281 ms (max 766 ms) | 1355 ms (max 3553 ms) | 1299 ms (max 3418 ms) | -                   |
 | TSL loading                        | 7867 ms (max 10039 ms)    | 5883 ms (max 8207 ms) | 6242 ms            | -                    | 29102 ms (max 48222 ms) | -                   |
 
-Version 1.0.6 performance tests were run in an environment with the following parameters:
-Intel(R) Core(TM) i5-4310M CPU @ 2.70GHz with 16GB RAM and SSD drive.
+Performance tests are run in an Jenkins Linux VM environment with the following parameters:
+Intel(R) Core(TM) i7-4930K CPU @ 3.40GHz with 4GB RAM.
