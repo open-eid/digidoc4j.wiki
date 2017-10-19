@@ -19,6 +19,22 @@ Contiperf2 will create a HTML-report under target/contiperf-report. Results are 
 | Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 428 ms (Max 1365 ms)|Average 412 ms (Max 638 ms)|Average 403 ms (Max 530 ms| -                   |
 | TSL loading (loadingTSL)|10 samples in 1 thread|Average 991 ms (Max 2277 ms)|Average 991 ms (Max 2277 ms)|2465 ms| -                   |
 
+**Test 19.10.2017**
+Changed VM config, upgraded from 2 to 8 virtual cores.
+
+| Test (Test in Code)|Conditions| Master              | 1.0.6                | 1.0.5         | jDigidoc            |
+|------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
+| Validate BDoc-TM ( validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 55 ms (Max 721 ms)| Average 70 ms (Max 751 ms)| Average 69 ms (Max 500 ms)| 6ms (max 26 ms)|
+| Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 709 ms (Max 1910 ms)     | Average 125 ms (Max 218 ms) | Average 126 ms (Max 215 ms) | 147 ms (max 164 ms) |
+| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 881 ms (Max 1380 ms)    | -                    | -                    | 92 ms (max 374 ms) |
+| Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15859 ms|15222 ms|26871 ms| 5782 ms|
+| Validate BDoc with EU TSL (N/A)|N/A|N/A|N/A|N/A|N/A|
+| Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 5 ms (Max 20 ms)|Average 11 ms (Max 36 ms)|Average 10 ms (Max 71 ms)| 8 ms (max 35 ms)   |
+| Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 22 ms (Max 81 ms)|Average 31 ms (Max 137 ms)|Average 35 ms (Max 53 ms)| 5 ms (max 65 ms)   |
+| Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 326 ms (Max 580 ms)|Average 475 ms (Max 1408 ms)|Average 391 ms (Max 678 ms)| -                   |
+| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 419 ms (Max 722 ms)|Average 779 ms (Max 3713 ms)|Average 506 ms (Max 3424 ms| -                   |
+| TSL loading (loadingTSL)|10 samples in 1 thread|Average 655 ms (Max 2300 ms)|Average 823 ms (Max 2290 ms)|Average 476 ms (Max 914)| -                   |
+
 Values in the test results are in milliseconds:
 1: Average: Average response time for 1 sample
 2: Max: Maximum response time for 1 sample
@@ -26,4 +42,4 @@ Values in the test results are in milliseconds:
 As there is no SLA for digidoc4j response times are evaluated against jDigidoc where applicable.
 
 Performance tests are run in an Jenkins Linux VM environment with the following parameters:
-Intel(R) Core(TM) i7-4930K CPU @ 3.40GHz with 4GB RAM.
+Intel(R) Core(TM) i7-4930K CPU @ 3.40GHz 8 virtual cores with 4GB RAM.
