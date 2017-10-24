@@ -1,18 +1,18 @@
+# How the performance tests are done
+In order to produce comparable test results all performance tests are done in the same server and with same methods.
 Tests are written as unit tests by using Contiperf2 and JUnit libraries and are located under the PerformanceTest class.
-Performance tests are run as Jenkins jobs in a Linux based environment and the latest digidoc4j release is compared against three earlier versions. After running the performance test job in Jenkins. 
-Contiperf2 will create a HTML-report under target/contiperf-report. Results are exported manually and results are combined in the table below.
+Performance tests are run as Jenkins jobs in a Linux based environment and the latest digidoc4j release is compared against three earlier versions. After running the performance test job in Jenkins, Contiperf2 created a HTML-report under target/contiperf-report. Results are exported manually and combined in the table below.
 
 # Performance tests results
 
 **Test 17.10.2017**
 
-| Test (Test in Code)|Conditions| Master              | 1.0.6                | 1.0.5         | jDigidoc            |
+| Test (Test in Code)|Conditions| 1.0.7              | 1.0.6                | 1.0.5         | jDigidoc            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
-| Validate BDoc-TM ( validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 51 ms (Max 581 ms)| Average 68 ms (Max 911 ms)| Average 68 ms (Max 644 ms)| 10ms (max 17 ms)|
+| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 51 ms (Max 581 ms)| Average 68 ms (Max 911 ms)| Average 68 ms (Max 644 ms)| 10ms (max 17 ms)|
 | Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 920 ms (Max 2622 ms)     | Average 111 ms (Max 198 ms) | Average 68 ms (Max 644 ms) | 147 ms (max 164 ms) |
 | Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 879 ms (Max 1557 ms)    | -                    | -                    | 365 ms (max 669 ms) |
 | Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|17764 ms|21446 ms|19585 ms| 2127 ms|
-| Validate BDoc with EU TSL (N/A)|N/A|N/A|N/A|N/A|N/A|
 | Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 7 ms (Max 21 ms)|Average 10 ms (Max 52 ms)|Average 14 ms (Max 205 ms)| 10 ms (max 22 ms)   |
 | Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 13 ms (Max 71 ms)|Average 21 ms (Max 146 ms)|Average 40 ms (Max 164 ms)| 6 ms (max 170 ms)   |
 | Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 366 ms (Max 651 ms)|Average 359 ms (Max 655 ms)|Average 358 ms (Max 499 ms)| -                   |
@@ -22,13 +22,12 @@ Contiperf2 will create a HTML-report under target/contiperf-report. Results are 
 **Test 19.10.2017**
 Changed VM config, upgraded from 2 to 8 virtual cores.
 
-| Test (Test in Code)|Conditions| Master              | 1.0.6                | 1.0.5         | jDigidoc            |
+| Test (Test in Code)|Conditions| 1.0.7              | 1.0.6                | 1.0.5         | jDigidoc            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
-| Validate BDoc-TM ( validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 55 ms (Max 721 ms)| Average 70 ms (Max 751 ms)| Average 69 ms (Max 500 ms)| 6ms (max 26 ms)|
+| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 55 ms (Max 721 ms)| Average 70 ms (Max 751 ms)| Average 69 ms (Max 500 ms)| 6ms (max 26 ms)|
 | Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 709 ms (Max 1910 ms)     | Average 125 ms (Max 218 ms) | Average 126 ms (Max 215 ms) | 147 ms (max 164 ms) |
 | Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 881 ms (Max 1380 ms)    | -                    | -                    | 92 ms (max 374 ms) |
 | Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15859 ms|15222 ms|26871 ms| 5782 ms|
-| Validate BDoc with EU TSL (N/A)|N/A|N/A|N/A|N/A|N/A|
 | Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 5 ms (Max 20 ms)|Average 11 ms (Max 36 ms)|Average 10 ms (Max 71 ms)| 8 ms (max 35 ms)   |
 | Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 22 ms (Max 81 ms)|Average 31 ms (Max 137 ms)|Average 35 ms (Max 53 ms)| 5 ms (max 65 ms)   |
 | Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 326 ms (Max 580 ms)|Average 475 ms (Max 1408 ms)|Average 391 ms (Max 678 ms)| -                   |
