@@ -42,3 +42,15 @@ As there is no SLA for digidoc4j response times are evaluated against jDigidoc w
 
 Performance tests are run in an Jenkins Linux VM environment with the following parameters:
 Intel(R) Core(TM) i7-4930K CPU @ 3.40GHz 8 virtual cores with 4GB RAM.
+
+## Descriptions of tests
+
+* Validate BDoc-TM : Validation of one small BDOC container with one LT_TM signature.
+* Validate large BDoc : Validation of one large BDOC container (size is 2.8MB) with one LT_TM signature.
+* Validate 3 BDocs in 20 threads : Validation of two valid BDOC containers and one non-valid BDOC container.
+* Validate BDoc with 1000 signatures : Validation of one BDOC container with 1000 LT_TM signature.
+* Open BDoc details : Opening of one BDOC container and checking name of the datafile and content of the signature.
+* Save BDoc on Disk : Saving of one BDOC container to test folder and checking the existence of the file on disk.
+* Create TM signature : Signing of one existing BDOC container with PKCS12 token, creating a signature with LT_TM profile.
+* Create TS signature : Signing of one existing BDOC container with PKCS12 token, creating a signature with LT profile.
+* TSL loading : Refreshing TSL data in context of PROD-environment.
