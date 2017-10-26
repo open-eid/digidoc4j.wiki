@@ -26,7 +26,7 @@ Changed VM config, upgraded from 2 to 8 virtual cores.
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
 | Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 55 ms (Max 721 ms)| Average 70 ms (Max 751 ms)| Average 69 ms (Max 500 ms)| 6ms (max 26 ms)|
 | Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 709 ms (Max 1910 ms)     | Average 125 ms (Max 218 ms) | Average 126 ms (Max 215 ms) | 147 ms (max 164 ms) |
-| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 881 ms (Max 1380 ms)    | -                    | -                    | 92 ms (max 374 ms) |
+| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 881 ms (Max 1380 ms)    | Average 1005 ms (Max 1976 ms)| -                    | Average 92 ms (Max 374 ms) |
 | Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15859 ms|15222 ms|26871 ms| 5782 ms|
 | Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 5 ms (Max 20 ms)|Average 11 ms (Max 36 ms)|Average 10 ms (Max 71 ms)| 8 ms (max 35 ms)   |
 | Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 22 ms (Max 81 ms)|Average 31 ms (Max 137 ms)|Average 35 ms (Max 53 ms)| 5 ms (max 65 ms)   |
