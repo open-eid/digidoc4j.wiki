@@ -30,6 +30,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
  * To ensure better compliance with international standards, it's recommended to sign documents with the **BDOC-TS time-stamp** signature profile.
  * Recommended extension is **.asice**
 * **.bdoc** or **.asice** file is in fact a ZIP container with the signed files, the signatures and the protocol control information and can basically be opened by any program that recognizes the ZIP format.
+* It is recommended not to use special characters in the data file’s name, i.e. it is suggested to use only the characters that are categorized as “unreserved” according to RFC3986 (http://tools.ietf.org/html/rfc3986).
 
 # DDOC container format
 * Has **.ddoc** extension
