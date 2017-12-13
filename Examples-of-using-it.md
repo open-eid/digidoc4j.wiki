@@ -259,8 +259,12 @@ It is possible to sign directly with a smart card, USB token, HSM or other hardw
 ```java
 // Using PKCS#11 module from /usr/local/lib/opensc-pkcs11.so (depends on your installed smart card or hardware token library)
 // Using 22975 as pin/password
-// Using slot index 2 (depends on the hardware token). E.g. Estonian Smart Card uses 2, USB eToken uses 0.
-PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 2);
+// Using slot index 1 (depends on the hardware token).
+// When the client computer has only one smartcard reader then for Estonian ID-cards 
+// there are usually two slots available: 
+// slot 0 - for authentication (PIN1); 
+// slot 1 - for signing (PIN2)
+PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 1);
 
 // Create a signature
 Signature signature = SignatureBuilder.
