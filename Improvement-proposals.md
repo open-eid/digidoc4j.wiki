@@ -9,18 +9,6 @@ Here is the list of improvements that have been proposed to make the library and
 
 Here is a list of proposals that may or may not be included to the new API.
 
-#### Maven support
-The problem: [Dependency Hell](https://en.wikipedia.org/wiki/Dependency_hell).
-DigiDoc4j should support Maven packaging management so it would be easy for the library users and integrators to manage Java dependencies that DigiDoc4j shares.
-- Maven is de facto standard how dependencies are managed in Java ecosystem no mater what build tool is used (e.g. Ant, Maven, Gradle etc). Dependencies can be published privately to Artifactory, Nexus etc. or publicly to Maven Central.
-- Clear overview of transitive dependencies (dependency tree)
-- Right now all the dependencies are included in a Zip file. This can cause conflicts between a library versions and requires manual work to manage those dependencies.
-- Right now Ivy downloads all the dependencies every time a build is started. This makes the build process very slow and causes network overhead.
-- European DSS library is using Maven as well.
-- Maven enforces a clean & clear project structure (e.g. `src/main/java`, `src/test/resources` directory structure)
-- The alternative would be using Gradle with both Maven and Ant benefits.
-- https://www.pivotaltracker.com/story/show/101127396
-
 #### Better support for having programmable configuration in addition of `digidoc4j.yaml`
 - Everything that is configurable in the YAML file could be configurable in the Configuration class as well
 - YAML file could be optional
