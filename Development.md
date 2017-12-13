@@ -49,8 +49,8 @@ Finally setup CheckStyle rules like so:
 2. Make sure that you have [GPG installed and keys generated](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
 3. Make sure that [your public key is published](https://futureboy.us/pgp.html#Publishing) in [MIT PGP Public Key Server](http://pgp.mit.edu:11371/) (it is one option)
 4. For deployment there are two possibilities:
-  * [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html) OR
-  * run `mvn clean deploy -P delivery -P ossrh` with ossrh profile defined in your `.m2/settings.xml`; usually the structure of settings.xml is following:
+    * [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html) OR
+    * run `mvn clean deploy -P delivery -P ossrh` with ossrh profile defined in your `.m2/settings.xml`; usually the structure of settings.xml is following:
 ```
 <settings>
   <servers>
