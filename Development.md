@@ -48,4 +48,29 @@ Finally setup CheckStyle rules like so:
         - create Jira ticket and ask for permissions to upload artifacts
 2. Make sure that you have [GPG installed and keys generated](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
 3. Make sure that [your public key is published](https://futureboy.us/pgp.html#Publishing) in [MIT PGP Public Key Server](http://pgp.mit.edu:11371/) (it is one option)
-4. [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html)
+4. For deployment there are two possibilities:
+  * [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html) OR
+  * run `mvn clean deploy -P delivery -P ossrh` with ossrh profile defined in your `.m2/settings.xml`; usually the structure of settings.xml is following:
+```
+<settings>
+  <servers>
+    <server>
+      <id>ossrh</id>
+      <username>your_user_name</username>
+      <password>your_password_for_ossrh</password>
+    </server>
+  </servers>
+  <profiles>
+    <profile>
+      <id>ossrh</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <gpg.executable>gpg</gpg.executable>
+        <gpg.passphrase>your_gpg_password</gpg.passphrase>
+      </properties>
+    </profile>
+  </profiles>
+</settings>
+```
