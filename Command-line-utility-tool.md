@@ -28,7 +28,7 @@ To sign a container using the time-mark protocol you need to specify the signatu
 
 `java -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -profile LT_TM -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
 
-When the client computer has only one smartcard reader then there are two slots available:
+When the client computer has only one smartcard reader then for Estonian ID-cards there are usually two slots available:
 
 * slot 0 - for authentication (PIN1)
 * slot 1 - for signing (PIN2)
@@ -45,7 +45,9 @@ In order to investigate possibilities one can use OpenSC tools, for example:
 
 `pkcs11-tool -L --module /usr/local/lib/opensc-pkcs11.so`
 
-Example: `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in test.bdoc -add dds_acrobat.pdf application/pdf -pkcs11 /usr/local/lib/opensc-pkcs11.so 22975 1`
+Example how to create and sign BDOC container in testing environment: 
+
+`java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in test.bdoc -add dds_acrobat.pdf application/pdf -pkcs11 /usr/local/lib/opensc-pkcs11.so 22975 1`
 
 ### Creating multiple signed containers
 
@@ -64,6 +66,12 @@ The utility performs validation when specifying the `-verify` or `-v` option. Th
 In order to see validation warnings in addition to the errors you must specify the `-warnings` or `-w` option:
 
 `java -jar digidoc4j-util.jar -in "<input_file_name_and_path>" -verify -warnings`
+
+In order to see more detailed report of validation process you can specify `-r <report_directory>` option:
+
+`java -jar digidoc4j-util.jar -in "<input_file_name_and_path>" -verify -r <report_directory>`
+
+Then you can find in given report directory following xml-files: `validationReport.xml`, `validationDiagnosticData*.xml`, `validationDetailReport*.xml` and `validationSimpleReport*.xml`.
 
 ## Test mode
 
