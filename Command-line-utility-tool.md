@@ -12,7 +12,7 @@ The utility is distributed as a zip file with the name `digidoc4j-util-*.zip` (w
 
 In the following subsection some examples are provided for using the utility.
 
-## Creating a container
+## Creating a BDOC container
 
 A valid BDOC container contains at least one document and is signed. To create such a container:
 
@@ -56,6 +56,14 @@ To create signatures of all the files within a directory, you need to specify th
 `java -jar digidoc4j-util.jar -inputDir "<input_directory_path>" -mimeType "<mime_type (optional)>" -outputDir "<output_directory_path>" -pkcs11 "<pkcs11_module_path>" "<pkcs11_token_pin_password>" "<pkcs11_slot_index>"`
 
 e-tokens which are bought from SK are initialized in FIPS 140-2 or EAL4+ CC v3.1 rez mode. Thanks to that PIN-code cannot be cached without adding PIN-caching to script. This means that you cannot use `-inputDir`, but can use only `-in` parameter with those tokens.
+
+## Creating a ASiCS container
+
+A valid ASiCS container contains only one document and is signed or timestamped. To create such a container the output file extention must be `.asics` or `.scs`. In order to create ASiCS container with timestamp the option `-tst` or `-timestamp` must be used:
+
+`java -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -tst`
+
+**NB!** For successful timestamping the user must have service agreement with TSA!
 
 ## Validation
 
