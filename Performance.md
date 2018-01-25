@@ -6,8 +6,6 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 # Performance tests results
 **Test 25.01.2018**
 
-Changed VM config, upgraded from 2 to 8 virtual cores.
-
 | Test (Test in Code)|Conditions| 2.0.0              | 1.0.7                | 1.0.6         | jDigidoc            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
 | Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average - ms (Max - ms)| Average - ms (Max -
