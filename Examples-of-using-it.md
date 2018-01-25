@@ -168,9 +168,9 @@ Container container = ContainerBuilder.
 ```
 
 ### Getting data to sign
-When we need to sign a container externally (in the Web for example) then we need to get the digest of the container to be signed.
+When we need to sign a container externally (in the Web for example) then we need to get the signature dataset of the container to be signed.
 
-First we need to get the certificate that is used in signing the document. That certificate is used in calculating the data (digest) of the container to be signed.
+First we need to get the certificate that is used in signing the document. That certificate is used in calculating the data (with digest of files) of the container to be signed.
 
 We also have to specify which digest algorithm is used (SHA-1, SHA-256 etc). Default is SHA-256 for BDoc containers and DDoc containers allow only SHA-1.
 
@@ -184,7 +184,7 @@ DataToSign dataToSign = SignatureBuilder.
     buildDataToSign();
 
 // Use that data for providing the signature
-byte[] digestToSign = dataToSign.getDigestToSign();
+byte[] signatureToSign = dataToSign.getDataToSign();
 DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm(); // Will return SHA256 in this example
 ```
 
@@ -432,8 +432,8 @@ DataToSign dataToSign = SignatureBuilder.
     withSigningCertificate(signingCert).
     buildDataToSign();
 
-// You get a digest to be signed
-byte[] digestToSign = dataToSign.getDigestToSign();
+// You get a signature dataset with digest of file to be signed
+byte[] signatureToSign = dataToSign.getDataToSign();
 
 // In this point you would like to save all the data
 // and finish the signature creation process later 
@@ -448,7 +448,7 @@ container.saveAsFile("test-container.bdoc");
 Helper.serialize(dataToSign, "data-to-sign.bin");
 
 // Here finally the user (signer) has signed the digest and has provided the signature value
-byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorithm.SHA256);
+byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
 
 // In this point you would like to continue the signature creation process to finalize the signature
 
@@ -473,9 +473,9 @@ The example above demonstrates how to save Container and DataToSign objects on a
 In the example above
 
 1. A Container and DataToSign objects are created.
-2. A digest to be signed is calculated.
+2. A signature dataset with digest of file to be signed is calculated.
 3. The container and dataToSign objects are saved on disk (or just serialized).
-4. The digest is signed by the user.
+4. The signature dataset is signed by the user.
 5. The container and dataToSign objects state is restored from the disk (or deserialized).
 6. The signature creation is finalized.
 
@@ -553,9 +553,9 @@ DataToSign dataToSign = SignatureBuilder.
     withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
-//Data to sign contains the digest that should be signed
-byte[] digestToSign = dataToSign.getDigestToSign();
-byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorithm.SHA256);
+//Data to sign contains the signature dataset with digest of file that should be signed
+byte[] signatureToSign = dataToSign.getDataToSign();
+byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
 
 //Finalize the signature
 Signature signature = dataToSign.finalize(signatureValue);
