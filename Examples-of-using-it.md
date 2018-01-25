@@ -18,9 +18,9 @@ You can download the library (`digidoc4j.jar`) and all its dependencies from the
 - `digidoc4j-util.zip` contains the [Command Line Utility Tool](https://github.com/open-eid/digidoc4j/wiki/Command-line-utility-tool). It is a separate application for handling signatures from a command line. Do NOT add `digidoc4j-util.jar` to your application classpath.
 
 ## Simple external signing example (e.g. signing in Web)
-This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process:
+This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process (since version 2.0.0):
 
-1. A digest is generated (`DataToSign` object) from the signature parameters and container content and the digest is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
+1. A signature dataset with digest of file is generated (`DataToSign` object) from the signature parameters and container content and the dataset is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
 2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method)
 
 ```java
@@ -40,11 +40,11 @@ DataToSign dataToSign = SignatureBuilder.
     withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
-//Data to sign contains the digest that should be signed
-byte[] digestToSign = dataToSign.getDigestToSign();
+//Data to sign contains the signature dataset with digest of file that should be signed
+byte[] signatureToSign = dataToSign.getDataToSign();
 
-//Sign the digest
-byte[] signatureValue = signDigestSomewhereRemotely(digestToSign, DigestAlgorithm.SHA256);
+//Sign the signature dataset with digest of file
+byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
 
 //Finalize the signature with OCSP response and timestamp (or timemark)
 Signature signature = dataToSign.finalize(signatureValue);
@@ -56,7 +56,7 @@ container.addSignature(signature);
 container.saveAsFile("test-container.bdoc");
 ```
 
-So what are `getSignerCertSomewhere` and `signDigestSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDigestSomewhereRemotely` method must be implemented to get a signature of the digest (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
+So what are `getSignerCertSomewhere` and `signDigestSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDigestSomewhereRemotely` method must be implemented to get a signature of the dataset with digest of file (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
 
 ## Simple signing example with a signature token
 This example uses a private key stored on a disk to sign two text files.
