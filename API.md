@@ -95,7 +95,7 @@ Is created by `SignatureBuilder.buildDataToSign()` method and used when external
 public class DataToSign {
   SignatureParameters getSignatureParameters();
   DigestAlgorithm getDigestAlgorithm();
-  byte[] getDigestToSign();
+  byte[] getDataToSign(); // NB! Method name changed since version 2.0.0
   Signature finalize(byte[] signatureValue);
 }
 ```
