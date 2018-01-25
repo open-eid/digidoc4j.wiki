@@ -8,8 +8,7 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 
 | Test (Test in Code)|Conditions| 2.0.0              | 1.0.7                | 1.0.6         | jDigidoc            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
-| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average - ms (Max - ms)| Average - ms (Max -
- ms)| Average - ms (Max - ms)| - ms (max - ms)|
+| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average - ms (Max - ms)| Average - ms (Max -ms)| Average - ms (Max - ms)| - ms (max - ms)|
 | Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average - ms (Max - ms)     | Average - ms (Max - ms) | Average - ms (Max - ms) | - ms (max - ms) |
 | Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average - ms (Max - ms)    | Average - ms (Max - ms)| -                    | Average - ms (Max - ms) |
 | Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|- ms|- ms|- ms| - ms|
