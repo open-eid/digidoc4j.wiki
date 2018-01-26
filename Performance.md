@@ -15,7 +15,7 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 | Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 7 ms (Max 19 ms)|Average 5 ms (Max 18 ms)|Average 14 ms (Max 33 ms)| 32 ms (max 85 ms)   |
 | Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 25 ms (Max 65 ms)|Average 19 ms (Max 66 ms)|Average 38 ms (Max 107 ms)| 11 ms (max 114 ms)   |
 | Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 344 ms (Max 515 ms)|Average 347 ms (Max 957 ms)|Average 356 ms (Max 653 ms)| -                   |
-| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 422 ms (Max 671 ms)|Average 0 ms (Max 0 ms)|Average 417 ms (Max 1428 ms)| -                   |
+| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 422 ms (Max 671 ms)|Average 414 ms (Max 620 ms)|Average 417 ms (Max 1428 ms)| -                   |
 | TSL loading (loadingTSL)|10 samples in 1 thread|Average 6233 ms (Max 7224 ms)|Average 620 ms (Max 770 ms)|Average 618 ms (Max 740)| -                   |
 
 **Test 19.10.2017**
