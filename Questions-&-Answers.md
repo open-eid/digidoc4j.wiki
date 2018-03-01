@@ -23,7 +23,7 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * You have to upload your test ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
  * The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode
 
-## How to test with ID card
+## How to test with ID card?
 * If you want to test with your production ID card then you have to test in the production (PROD) mode.
 * If you want to test in the TEST mode, then you have to use test ID cards.
 * It is not possible to test in the test mode using production ID cards.
@@ -40,7 +40,7 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 * Make sure to use only one instance of the `Configuration` object. TSL is stored within the Configuration object memory.
 * See the [performance tests results](https://github.com/open-eid/digidoc4j/wiki/Performance) of the library's operation times.
 
-## How to add trust for new EU TSL signing certificates
+## How to add trust for new EU TSL signing certificates?
 Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://ec.europa.eu/information_society/policy/esignature/trusted-list/) published by the European Commission. 
 
 DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/keystore/keystore.jks).
@@ -52,10 +52,11 @@ In order to update the TSL keystore, do as follows:
   * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java)
   * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
 
-## How to sign with Estonian Mobile ID
+## How to sign with Estonian Mobile ID?
 It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
 
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
+* Here's an [example project](https://github.com/open-eid/mID_DigiDoc4J_demo) of using Mobile ID DigiDoc Service
 * Signer's certificate can be retrieved by using DigiDocService GetMobileCertificate request
 * Digest can be signed using MobileIdService MobileSignHash and GetMobileSignHashStatusRequest requests
 * DigiDocService can be used with the following steps:
@@ -86,7 +87,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 <logger name="eu.europa.ec.markt.dss.signature.validation.xades.XAdESCertificateSource" level="WARN"/>
 ```
 
-## How to clear TSL cache
+## How to clear TSL cache?
 * If you discover that the trusted certificates (like root CA, Timestamp etc) are not updated, then it might help to clear TSL cache.
 * TSL is cached in two locations in the temp directory set with the `java.io.tmpdir` property:
  * `java.io.tmpdir/dss-cache-tsl`
@@ -97,7 +98,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
  * Somewhere obscure like `/var/folders/_4/8979h_s11kvbylb3d5p_fydm0000gn/T/` on **OSX**. 
 * Just delete all the files stored in the two directories
 
-## How to survive with an older DigiDoc4j version and TSL version 5
+## How to survive with an older DigiDoc4j version and TSL version 5?
 * If you are using DigiDoc4j version 1.0.3 and above, then everything works fine. TSL version 5 is supported in DigiDoc4j version 1.0.3 and above.
  * If there are any problems, then it is possible to disable the renewal of TSL and use an old copy of the TSL cache.
  * TSL renewal can be disabled by setting TSL cache renewal time for a longer period (6 month).
@@ -113,7 +114,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you get an error like this `java.io.FileNotFoundException: test-tsl/trusted-test-mp.sha2` (or `trusted-test-mp.xml`)
 * Then take a look at [this](https://github.com/open-eid/digidoc4j/wiki/Using-test-TSL-lists)
 * We do not include test certificates in DigiDoc4j jar file so it must be configured separately.
-* Great Harm may happen if someone uses test certificates in production.
+* **Great Harm** may happen if someone uses test certificates in production.
 
 
 ## Using a YAML file for configuration
@@ -122,13 +123,19 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
+## How to configure logging?
+* Following artifacts are used by Digidoc4J library for producing a log:
+  * The Simple Logging Facade for Java (SLF4J)
+  * logback-classic as the underlying logging framework
+* The configuration file logback.xml must be defined; read more [about configuring logback from here](https://logback.qos.ch/manual/configuration.html).
+* In order to drive logging of validation results, the configuration context is supplemented with a configuration parameter called "PrintValidationReport". This flag controls whether to print validation report result into dedicated log stream. By default this is inactive for "PROD" mode and active for "TEST" mode. Use configuration.setPrintValidationReport method or "PRINT_VALIDATION_REPORT" parameter in "yaml" file to change this behaviour.
 
-## Which file extension to use
+## Which file extension to use?
 * If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
 * If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 
 
-## Is BDoc-TS (ASIC-E) format compatible with the old jDigidoc library
+## Is BDoc-TS (ASIC-E) format compatible with the old jDigidoc library?
 * No, [jDigidoc](https://github.com/open-eid/jdigidoc) is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
 * If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
 
