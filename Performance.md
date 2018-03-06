@@ -8,15 +8,15 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 
 | Test (Test in Code)|Conditions| 2.1.0              | 2.0.0                | 1.0.7         | 1.0.6            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
-| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 79 ms (Max 1734 ms)| Average X ms (Max X ms)| Average 45 ms (Max 521 ms)| 60 ms (max 856 ms)|
-| Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 140 ms (Max 217 ms) | Average X ms (Max X ms) | Average 606 ms (Max 3093 ms) | 120 ms (max 209 ms) |
-| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 2544 ms (Max 5357 ms) | Average X ms (Max X ms)| Average 851 ms (Max 1415 ms)| Average 1078 ms (Max 1766 ms) |
-| Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15953 ms|X ms|16872 ms| 18267 ms|
-| Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 7 ms (Max 23 ms)|Average X ms (Max X ms)|Average 6 ms (Max 25 ms)| 11 ms (max 31 ms)   |
-| Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 55 ms (Max 396 ms)|Average X ms (Max X ms)|Average 22 ms (Max 55 ms)| 33 ms (max 93 ms) |
-| Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 318 ms (Max 504 ms)|Average X ms (Max X ms)|Average 333 ms (Max 583 ms)|Average 355 ms (Max 674 ms)|
-| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 392 ms (Max 685 ms)|Average X ms (Max X ms)|Average 404 ms (Max 1400 ms)| Average 406 ms (Max 581 ms)|
-| TSL loading (loadingTSL)|10 samples in 1 thread|Average 353 ms (Max 709 ms)|Average X ms (Max X ms)|Average 388 ms (Max 601 ms)|Average 430 ms (Max 1588 ms)|
+| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 79 ms (Max 1734 ms)| Average 48 ms (Max 581 ms)| Average 45 ms (Max 521 ms)| 60 ms (max 856 ms)|
+| Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 140 ms (Max 217 ms) | Average 112 ms (Max 180 ms) | Average 606 ms (Max 3093 ms) | 120 ms (max 209 ms) |
+| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 2544 ms (Max 5357 ms) | Average 731 ms (Max 1444 ms)| Average 851 ms (Max 1415 ms)| Average 1078 ms (Max 1766 ms) |
+| Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15953 ms|14839 ms|16872 ms| 18267 ms|
+| Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 7 ms (Max 23 ms)|Average 5 ms (Max 17 ms)|Average 6 ms (Max 25 ms)| 11 ms (max 31 ms)   |
+| Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 55 ms (Max 396 ms)|Average 25 ms (Max 127 ms)|Average 22 ms (Max 55 ms)| 33 ms (max 93 ms) |
+| Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 318 ms (Max 504 ms)|Average 324 ms (Max 586 ms)|Average 333 ms (Max 583 ms)|Average 355 ms (Max 674 ms)|
+| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 392 ms (Max 685 ms)|Average 469 ms (Max 780 ms)|Average 404 ms (Max 1400 ms)| Average 406 ms (Max 581 ms)|
+| TSL loading (loadingTSL)|10 samples in 1 thread|Average 353 ms (Max 709 ms)|Average 470 ms (Max 1852 ms)|Average 388 ms (Max 601 ms)|Average 430 ms (Max 1588 ms)|
 
 **Test 25.01.2018**
 
