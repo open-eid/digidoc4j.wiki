@@ -6,7 +6,7 @@ Performance tests are run as Jenkins jobs in a Linux based environment and the l
 # Performance tests results
 **Test 06.03.2018**
 
-| Test (Test in Code)|Conditions| 2.1.0              | 2.0.1                | 1.0.7         | 1.0.6            |
+| Test (Test in Code)|Conditions| 2.1.0              | 2.0.0.RC.2                | 1.0.7         | 1.0.6            |
 |------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
 | Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 79 ms (Max 1734 ms)| Average X ms (Max X ms)| Average X ms (Max X ms)| X ms (max X ms)|
 | Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 140 ms (Max 217 ms) | Average X ms (Max X ms) | Average X ms (Max X ms) | X ms (max X ms) |
