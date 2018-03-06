@@ -4,6 +4,20 @@ Tests are written as unit tests by using Contiperf2 and JUnit libraries and are 
 Performance tests are run as Jenkins jobs in a Linux based environment and the latest digidoc4j release is compared against three earlier versions. After running the performance test job in Jenkins, Contiperf2 created a HTML-report under target/contiperf-report. Results are exported manually and combined in the table below.
 
 # Performance tests results
+**Test 06.03.2018**
+
+| Test (Test in Code)|Conditions| 2.1.0              | 2.0.1                | 1.0.7         | 1.0.6            |
+|------------------------------------|-----------------------|--------------------|----------------------|----------------------|---------------------|
+| Validate BDoc-TM (validateTestBDocTmSignatures)| 1000 samples  in 1 thread| Average 79 ms (Max 1734 ms)| Average X ms (Max X ms)| Average X ms (Max X ms)| X ms (max X ms)|
+| Validate large BDoc (validateLargeContainer)|1000 samples in 1 thread| Average 140 ms (Max 217 ms) | Average X ms (Max X ms) | Average X ms (Max X ms) | X ms (max X ms) |
+| Validate 3 BDocs in 20 threads (validateTestBDocTmSignaturesInThreads)|1000 samples in 20 threads| Average 2544 ms (Max 5357 ms) | Average X ms (Max X ms)| Average X ms (Max X ms)| Average X ms (Max X ms) |
+| Validate BDoc with 1000 signatures (validateBDocWith1000Signatures)|1 sample in 1 thread|15953 ms|X ms|X ms| X ms|
+| Open BDoc details (openBDocTmContainerDetails)|1000 samples in 1 thread|Average 7 ms (Max 23 ms)|Average X ms (Max X ms)|Average X ms (Max X ms)| X ms (max X ms)   |
+| Save BDoc on Disk (saveExistingContainerOnDisk)|1000 samples in 20 threads|Average 55 ms (Max 396 ms)|Average X ms (Max X ms)|Average X ms (Max X ms)| X ms (max X ms)   |
+| Create TM signature (createBDocTmSignature)|50 samples in 1 thread|Average 318 ms (Max 504 ms)|Average X ms (Max X ms)|Average X ms (Max X ms)| -                   |
+| Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 392 ms (Max 685 ms)|Average X ms (Max X ms)|Average X ms (Max X ms)| -                   |
+| TSL loading (loadingTSL)|10 samples in 1 thread|Average 353 ms (Max 709 ms)|Average X ms (Max X ms)|Average X ms (Max X)| -                   |
+
 **Test 25.01.2018**
 
 | Test (Test in Code)|Conditions| 2.0.0              | 1.0.7                | 1.0.6         | jDigidoc            |
