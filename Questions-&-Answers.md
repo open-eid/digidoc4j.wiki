@@ -52,6 +52,11 @@ In order to update the TSL keystore, do as follows:
   * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java)
   * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
 
+Possible errors in log when LOTL is signed with new certificate digidoc4j is not trusting yet:
+The certificate used to sign this token is not found or not valid!
+<Indication>INDETERMINATE</Indication> <SubIndication>NO_CERTIFICATE_CHAIN_FOUND</SubIndication> The certificate chain for signature is not trusted, there is no trusted anchor.</Errors>
+
+
 ## How to sign with Estonian Mobile ID?
 It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
 
