@@ -563,3 +563,72 @@ Signature signature = dataToSign.finalize(signatureValue);
 //Add signature to the container
 container.addSignature(signature);
 ```
+
+## Detached XadES (containerless) signature handling
+
+This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify only the name, contents' digest and digest algorithm of the file and you're good to go.
+
+Here is an example of creating detached XadES signature with signature token from scratch:
+
+```java
+byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
+DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest);
+
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+Signature signature = DetachedXadesSignatureBuilder
+    .withConfiguration(configuration)
+    .withDataFile(digestDataFile)
+    .withSignatureProfile(SignatureProfile.LT)
+    .withSignatureToken(pkcs12EccSignatureToken)
+    .invokeSigning();
+```
+
+And signing externally:
+
+```java
+byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
+DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest);
+
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+X509Certificate signingCert = getSignerCertSomewhere();
+
+DataToSign dataToSign = DetachedXadesSignatureBuilder.withConfiguration(configuration)
+    .withDataFile(digestDataFile)
+    .withSigningCertificate(signingCert)
+    .buildDataToSign();
+
+// digest and sign the data
+byte[] signatureValue = signDigestSomewhereRemotely(dataToSign.getDataToSign(), dataToSign.getDigestAlgorithm());
+
+// Finalize the signature with OCSP response and timestamp (or timemark)
+Signature signature = dataToSign.finalize(signatureValue);
+```
+
+You can get the xml bytes of the signature like this:
+
+```java
+byte[] signatureXmlBytes = signature.getAdESSignature();
+```
+
+You can also read a existing signature into object from xml:
+
+```java
+// Get the existing detached XadES signature
+byte[] xadesSignature = getSignatureXmlFromSomeWhere();
+
+// Construct the digest-based data file that was signed with the above-mentioned signature
+DigestDataFile digestDataFile = new DigestDataFile(getFileName(), DigestAlgorithm.SHA256, getFileDigest());
+
+Configuration configuration = new Configuration(Configuration.Mode.TEST);
+
+Signature signature = DetachedXadesSignatureBuilder
+    .withConfiguration(configuration)
+    .withDataFile(digestDataFile)
+    .openAdESSignature(xadesSignature);
+```
+
+Once you've constructed the `signature` object, you can validate the signature like this:
+```java
+boolean valid = signature.validateSiganture().isValid();
+```
