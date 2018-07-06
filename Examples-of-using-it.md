@@ -564,7 +564,9 @@ Signature signature = dataToSign.finalize(signatureValue);
 container.addSignature(signature);
 ```
 
-## Detached XadES (containerless) signature handling
+## Detached XadES (containerless) signature handling.
+
+**NB! this feature is currently available in develop branch only!**
 
 This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify only the name, contents' digest and digest algorithm of the file and you're good to go.
 
