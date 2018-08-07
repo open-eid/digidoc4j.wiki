@@ -81,7 +81,9 @@ In order to see more detailed report of validation process you can specify `-r <
 
 Then you can find in given report directory following xml-files: `validationReport.xml`, `validationDiagnosticData*.xml`, `validationDetailReport*.xml` and `validationSimpleReport*.xml`.
 
-## Working with detached XadES Signature
+## Working with detached XadES signatures
+
+**NB! this feature is currently available in develop branch only!**
 
 ### With PKCS#12
 
