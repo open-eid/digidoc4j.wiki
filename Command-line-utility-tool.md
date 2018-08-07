@@ -65,7 +65,7 @@ A valid ASiCS container contains only one document and is signed or timestamped.
 
 **NB!** For successful timestamping the user must have service agreement with TSA!
 
-## Validation
+## Container Validation
 
 The utility performs validation when specifying the `-verify` or `-v` option. The output shows all signatures and their statuses as well as all errors:
 
@@ -80,6 +80,26 @@ In order to see more detailed report of validation process you can specify `-r <
 `java -jar digidoc4j-util.jar -in "<input_file_name_and_path>" -verify -r <report_directory>`
 
 Then you can find in given report directory following xml-files: `validationReport.xml`, `validationDiagnosticData*.xml`, `validationDetailReport*.xml` and `validationSimpleReport*.xml`.
+
+## Working with detached XadES Signature
+
+### With PKCS#12
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>" -sigOutputPath <path_of_to_be_created_signature_file>`
+
+### With PKCS#11
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
+
+### Using the time-mark signature profile
+
+To create a detached XadES signature using the time-mark protocol you need to specify the signature profile using the `-profile` option `LT_TM`:
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -profile LT_TM -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
+
+### Validation
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -sigInputPath <signature_file_path>`
 
 ## Test mode
 
