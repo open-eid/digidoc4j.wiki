@@ -632,5 +632,5 @@ Signature signature = DetachedXadesSignatureBuilder
 
 Once you've constructed the `signature` object, you can validate the signature like this:
 ```java
-boolean valid = signature.validateSiganture().isValid();
+boolean valid = signature.validateSignature().isValid();
 ```
