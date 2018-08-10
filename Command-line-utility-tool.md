@@ -85,13 +85,17 @@ Then you can find in given report directory following xml-files: `validationRepo
 
 **NB! this feature is currently available in develop branch only!**
 
-### With PKCS#12
+### Signing with PKCS#12
 
 `java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>" -sigOutputPath <path_of_to_be_created_signature_file>`
 
-### With PKCS#11
+### Signing with PKCS#11
 
 `java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
+
+### Signing with multiple digest files (either with PKCS#11 or PKCS#12)
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
 
 ### Using the time-mark signature profile
 
@@ -102,6 +106,10 @@ To create a detached XadES signature using the time-mark protocol you need to sp
 ### Validation
 
 `java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -sigInputPath <signature_file_path>`
+
+### Validation with multiple digest files
+
+`java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -digFile "<file_name>" "<base64_encoded_sha256_digest>" -sigInputPath <signature_file_path>`
 
 ## Test mode
 
