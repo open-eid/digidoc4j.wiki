@@ -165,4 +165,4 @@ If you are using elliptic curve cryptography (ECC), then you have to set the sig
 * The good: this is a known problem
 * The bad: The problem at hand is quite complicated
 
-New shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application shutdown of the JVM. Please see _org.digidoc4j.ShutdownHook_ class for indication how to act accordingly depending on the circumstances.
+A new [shutdown hook](https://github.com/open-eid/digidoc4j/blob/master/src/main/java/org/digidoc4j/ShutdownHook.java) was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application shutdown of the JVM. Please see _org.digidoc4j.ShutdownHook_ class for indication how to act accordingly depending on the circumstances.
