@@ -160,3 +160,9 @@ If you are using elliptic curve cryptography (ECC), then you have to set the sig
  * If the certificate algorithm is `EC` then you have to set the signature encryption algorithm to `ECDSA`.
 * If you use `RSA` encryption algorithm instead of `ECDSA`, then you get the following exception: `eu.europa.esig.dss.DSSException: Cryptographic signature verification has failed / Supplied key (org.bouncycastle.jcajce.provider.asymmetric.ec.BCECPublicKey) is not a RSAPublicKey instance`
 * In the future, this will be done automatically by the library, check [the ticket](https://www.pivotaltracker.com/story/show/121839585)
+
+## The application which is using DigiDoc4J library fails on clean a shutdown
+* The good: this is a known problem
+* The bad: The problem at hand is quite complicated
+
+New shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application shutdown of the JVM. Please see _org.digidoc4j.ShutdownHook_ class for indication how to act accordingly depending on the circumstances.
