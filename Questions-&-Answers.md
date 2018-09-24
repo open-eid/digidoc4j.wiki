@@ -161,7 +161,7 @@ If you are using elliptic curve cryptography (ECC), then you have to set the sig
 * If you use `RSA` encryption algorithm instead of `ECDSA`, then you get the following exception: `eu.europa.esig.dss.DSSException: Cryptographic signature verification has failed / Supplied key (org.bouncycastle.jcajce.provider.asymmetric.ec.BCECPublicKey) is not a RSAPublicKey instance`
 * In the future, this will be done automatically by the library, check [the ticket](https://www.pivotaltracker.com/story/show/121839585)
 
-## The application which is using DigiDoc4J library fails on a clean shutdown
+## The application which is using DigiDoc4J fails on a clean shutdown?
 * The good: this is a known problem
 * The bad: The problem at hand is not that simple
 
