@@ -32,7 +32,7 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
 
 ## Why is the library that slow?
 DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Trusted Lists of Certificates). TSL is refreshed once a day (by default) and it takes time to download (between 5-15 seconds).
-* Only the fist operation is slow when the TSL is being loaded.
+* Only the first operation is slow when the TSL is being loaded.
 * Additional operations are faster when the TSL is already in memory.
 * TSL is loaded lazily - only when necessary. Looking at container and signature details does not trigger TSL download.
 * It is possible to load TSL separately (e.g. in application startup) by calling `configuration.getTSL().refresh();`. This triggers TSL download and later operations (validations, signature creations) would not need to download TSL.
