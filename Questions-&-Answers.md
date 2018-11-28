@@ -163,3 +163,9 @@ If you are using elliptic curve cryptography (ECC), then you have to set the sig
 
 ## The application which is using DigiDoc4J fails on a clean shutdown?
 A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application. Please read the documentation of [ShutdownHook](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/ShutdownHook.java) for a suggestion on how to act accordingly depending on the circumstances.
+
+## Getting an IllegalArgumentException
+* If you get an exception like this `java.lang.IllegalArgumentException: Not supported: http://javax.xml.XMLConstants/property/accessExternalDTD`)
+* Be sure that your integration doesn't use Xalan or XercesImpl dependencies and uses a patched Java version (JDK7u40+, JDK8 or higher).
+* Xalan and XercesImpl were used to patch XML vulnerabilities in older java versions. They should be discarded with higher versions because they override default Java XML security.
+* If it is not possible to remove Xalan, then you can set your system property to override TransformerFactory : `System.setProperty("javax.xml.transform.TransformerFactory","com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")`
