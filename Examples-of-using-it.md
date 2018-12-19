@@ -8,7 +8,7 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 <dependency>
 	<groupId>org.digidoc4j</groupId>
 	<artifactId>digidoc4j</artifactId>
-	<version>1.x.x</version>
+	<version>3.x.x</version>
 </dependency>
 ```
 
@@ -107,10 +107,10 @@ boolean isContainerValid = result.isValid();
 //Get the validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
-List<DigiDoc4JException> containerErrors = result.getContainerErrors(); //Container format errors
+List<DigiDoc4JException> containerErrors = ((ContainerValidationResult) result).getContainerErrors();//Container format errors
 
 //See the validation report in XML (for debugging only - DO NOT USE YOUR APPLICATION LOGIC ON IT)
-String validationReport = result.getReport();
+String validationReport = ((ContainerValidationResult) result).getReport();
 ```
 
 ## More detailed examples
@@ -240,7 +240,7 @@ DigestAlgorithm digestAlgorithm = TokenAlgorithmSupport.determineSignatureDigest
 //Using the private key stored in the "signout.p12" file with password "test"
 String privateKeyPath = "testFiles/signout.p12";
 char[] password = "test".toCharArray();
-PKCS12SignatureToken testSignatureToken = new PKCS12SignatureToken(privateKeyPath, password);
+PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
 
 //Create a signature
 Signature signature = SignatureBuilder.
@@ -281,7 +281,7 @@ It is possible to see validation details of a single signature in a container. I
 Signature signature = container.getSignatures().get(0);
 
 // Get the signature validation result. If the container has already been validated, then an existing validation result is returned, otherwise a full validation is done on the signature.
-SignatureValidationResult result = signature.validateSignature();
+SignatureValidationResult result = (SignatureValidationResult) signature.validateSignature();
 
 // Check if the signature is valid
 boolean isSignatureValid = result.isValid();
@@ -565,8 +565,6 @@ container.addSignature(signature);
 ```
 
 ## Detached XadES (containerless) signature handling.
-
-**NB! this feature is currently available in develop branch only!**
 
 This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify only the name, contents' digest and digest algorithm of the file and you're good to go.
 

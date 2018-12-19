@@ -8,15 +8,19 @@ Here are the main API interfaces and classes. This is simplified Java code examp
 ```java
 public class ContainerBuilder {
   static ContainerBuilder aContainer();
-  static ContainerBuilder aContainer(String containerType);
+  static ContainerBuilder aContainer(String type);
+  static ContainerBuilder aContainer(DocumentType type);
+
   Container build();
   ContainerBuilder withConfiguration(Configuration configuration);
   ContainerBuilder withDataFile(String filePath, String mimeType) throws InvalidDataFileException;
   ContainerBuilder withDataFile(InputStream inputStream, String fileName, String mimeType) throws InvalidDataFileException;
   ContainerBuilder withDataFile(File file, String mimeType) throws InvalidDataFileException;
   ContainerBuilder withDataFile(DataFile dataFile);
+  ContainerBuilder withTimeStampToken(DigestAlgorithm digestAlgorithm);
   ContainerBuilder fromExistingFile(String filePath);
   ContainerBuilder fromStream(InputStream containerInputStream);
+  abstract ContainerBuilder usingTempDirectory(String temporaryDirectoryPath);
   static void setContainerImplementation(String containerType, Class containerClass);
   static void removeCustomContainerImplementations();
 }
@@ -31,6 +35,7 @@ public interface Container {
   DataFile addDataFile(File file, String mimeType);
   void addDataFile(DataFile dataFile);
   void addSignature(Signature signature);
+  void setTimeStampToken(DataFile timeStampToken);
   List<DataFile> getDataFiles();
   String getType();
   List<Signature> getSignatures();
@@ -40,6 +45,7 @@ public interface Container {
   File saveAsFile(String filePath);
   InputStream saveAsStream();
   ValidationResult validate();
+  Configuration getConfiguration();
 }
 ```
 
@@ -57,8 +63,11 @@ public class SignatureBuilder {
   SignatureBuilder withSigningCertificate(X509Certificate certificate);
   SignatureBuilder withSignatureId(String signatureId);
   SignatureBuilder withSignatureToken(SignatureToken signatureToken);
+  SignatureBuilder withEncryptionAlgorithm(EncryptionAlgorithm encryptionAlgorithm);
+  SignatureBuilder withOwnSignaturePolicy(Policy signaturePolicy);
   static void setSignatureBuilderForContainerType(String containerType, Class signatureBuilderClass);
   static void removeCustomSignatureBuilders();
+  abstract Signature openAdESSignature(byte[] signatureDocument);
   Signature invokeSigning() throws SignatureTokenMissingException;
   abstract DataToSign buildDataToSign() throws SignerCertificateRequiredException, ContainerWithoutFilesException;
 }
@@ -85,7 +94,7 @@ public interface Signature {
   Date getClaimedSigningTime();
   Date getTrustedSigningTime();
   byte[] getAdESSignature();
-  List<DigiDoc4JException> validate();
+  ValidationResult validateSignature();
 }
 ```
 
@@ -96,6 +105,7 @@ public class DataToSign {
   SignatureParameters getSignatureParameters();
   DigestAlgorithm getDigestAlgorithm();
   byte[] getDataToSign(); // NB! Method name changed since version 2.0.0
+  Configuration getConfiguration();
   Signature finalize(byte[] signatureValue);
 }
 ```

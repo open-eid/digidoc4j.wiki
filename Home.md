@@ -2,12 +2,10 @@
 DigiDoc4j is a Java library for digitally signing documents and creating digital signature containers of signed documents.
 
 # Features
-* Creating BDOC, ASiC-E and DDOC containers
-* Digitally signing containers in XAdES format
+* Creating BDOC, ASiC-E containers
 * Validating BDOC, ASiC-E and DDOC containers
-* Since version 1.0.8
-  - Creating, signing, timestamping and validating ASiC-S containers
-  - Validating PADES signatures in PDF files
+* Creating, signing, timestamping and validating ASiC-S containers
+* Creating and validating detached XadES
 
 # How to use it
 * Take a look at the [examples](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it)
@@ -75,7 +73,7 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 <dependency>
 	<groupId>org.digidoc4j</groupId>
 	<artifactId>digidoc4j</artifactId>
-	<version>1.x.x</version>
+	<version>3.x.x</version>
 </dependency>
 ```
 

@@ -3,7 +3,67 @@ In order to produce comparable test results all performance tests are done in th
 Tests are written as unit tests by using Contiperf2 and JUnit libraries and are located under the PerformanceTest class.
 Performance tests are run as Jenkins jobs in a Linux based environment and the latest digidoc4j release is compared against three earlier versions. After running the performance test job in Jenkins, Contiperf2 created a HTML-report under target/contiperf-report. Results are exported manually and combined in the table below.
 
+Values in the test results are in milliseconds:
+1: Average: Average response time for 1 sample
+2: Max: Maximum response time for 1 sample
+
 # Performance tests results
+**Test 28.11.2018**
+
+| Test (Test in Code)|Conditions| 3.0.0              | 2.1.1                | 2.1.0         |
+|------------------------------------|-----------------------|--------------------|----------------------|----------------------|
+| Validate Bdoc-TM (validateTestBDocTmSignatures)|  1000 samples  in 1 thread| Average 28 ms (Max 1,431 ms)| Average 31 ms (Max 55 ms)| Average 38 ms (Max 1,374 ms)|
+| Validate ASiC-E (validateTestAsiceSignatures)|  1000 samples  in 1 thread| Average 21 ms (Max 73 ms)| Average 29 ms (Max 43 ms)| Average 31 ms (Max 48 ms)|
+| Validate ASiC-S (validateTestAsicsSignatures)|  1000 samples  in 1 thread| Average 1 ms (Max 15 ms)| Average 1 ms (Max 15 ms)| Average 1 ms (Max 9 ms)|
+| Validate Ddoc (validateTestDDocSignatures)|  1000 samples  in 1 thread| Average 6 ms (Max 430 ms)| Average 5 ms (Max 16 ms)| Average 6 ms (Max 425 ms)|
+| Validate Bdoc-TM in 20 threads (validateTestBDocTmSignaturesInThreads)|  1000 samples  in 20 threads| Average 90 ms (Max 223 ms)| Average 259 ms (Max 975 ms)| Average 249 ms (Max 636 ms)|
+| Validate ASiC-E in 20 threads (validateTestAsiceSignaturesInThreads)|  1000 samples  in 20 threads| Average 103 ms (Max 264 ms)| Average 260 ms (Max 669 ms)| Average 249 ms (Max 669 ms)|
+| Validate ASiC-S in 20 threads (validateTestAsicsSignaturesInThreads)|  1000 samples  in 20 threads| Average 5 ms (Max 53 ms)| Average 4 ms (Max 61 ms)| Average 5 ms (Max 57 ms)|
+| Validate Ddoc in 20 threads (validateTestDDocSignaturesInThreads)|  1000 samples  in 20 threads| Average 19 ms (Max 99 ms)| Average 16 ms (Max 100 ms)| Average 16 ms (Max 93 ms)|
+| Validate large Bdoc-TM (validateTestBdocLargeContainer)|  1000 samples  in 1 thread| Average 102 ms (Max 152 ms)| Average 110 ms (Max 158 ms)| Average 75 ms (Max 94 ms)|
+| Validate large ASiC-E (validateTestAsiceLargeContainer)|  1000 samples  in 1 thread| Average 107 ms (Max 161 ms)| Average 110 ms (Max 125 ms)| Average 76 ms (Max 289 ms)|
+| Validate large ASiC-S (validateTestAsicsLargeContainer)|  1000 samples  in 1 thread| Average 77 ms (Max 93 ms)| Average 77 ms (Max 110 ms)| Average 76 ms (Max 98 ms)|
+| Validate large Ddoc (validateTestDdocLargeContainer)|  1000 samples  in 1 thread| Average 146 ms (Max 264 ms)| Average 166 ms (Max 398 ms)| Average 145 ms (Max 230 ms)|
+| Validate Bdoc-TM with 1000 signatures (validateBDocWith1000Signatures)|  1 sample in 1 thread| Average 9,228 ms (Max 9,228 ms)| Average 8,791 ms (Max 8,791 ms)| Average 10,454 ms (Max 10,454 ms)|
+| Validate ASiC-E with 1000 signatures (validateAsiceWith1000Signatures)|  1 sample in 1 thread| Average 11,967 ms (Max 11,967 ms)| Average 11,049 ms (Max 11,049 ms)| Average 12,947 ms (Max 12,947 ms)|
+| Validate ASiC-S with 1000 signatures (validateAsicsWith1000Signatures)|  1 sample in 1 thread| Average 154 ms (Max 154 ms)| Average 145 ms (Max 145 ms)| Average 152 ms (Max 152 ms)|
+| Validate Ddoc with 1000 signatures (validateDddocWith1000Signatures)|  1 sample in 1 thread| Average 7,691 ms (Max 7,691 ms)| Average 7,237 ms (Max 7,237 ms)| Average 7,133 ms (Max 7,133 ms)|
+| Open Bdoc-TM details (openBDocTmContainerDetails)|  1000 samples in 1 thread| Average 6 ms (Max 64 ms)| Average 6 ms (Max 19 ms)| Average 7 ms (Max 18 ms)|
+| Open ASiC-E details (openAsiceContainerDetails)|  1000 samples in 1 thread| Average 8 ms (Max 137 ms)| Average 8 ms (Max 22 ms)| Average 9 ms (Max 85 ms)|
+| Open ASiC-S details (openAsicsContainerDetails)|  1000 samples in 1 thread| Average 0 ms (Max 1 ms)| Average 0 ms (Max 7 ms)| Average 0 ms (Max 1 ms)|
+| Open Ddoc details (openDdocContainerDetails)|  1000 samples in 1 thread| Average 3 ms (Max 24 ms)| Average 3 ms (Max 19 ms)| Average 3 ms (Max 19 ms)|
+| Save container on Disk (saveExistingContainerOnDisk)|  1000 samples in 20 threads| Average 44 ms (Max 351 ms)| Average 53 ms (Max 1,119 ms)| Average 54 ms (Max 521 ms)|
+| TSL loading (loadingTSL)|  10 samples in 1 thread| Average 2,908 ms (Max 3,985 ms)| Average 2,930 ms (Max 4,115 ms)| Average 3,007 ms (Max 4,145 ms)|
+| Create TM signature (createBDocTmSignature)|  50 samples in 1 thread| Average 320 ms (Max 2,084 ms)| Average 293 ms (Max 731 ms)| Average 275 ms (Max 420 ms)|
+| Create TS signature (createAsicSignature)|  50 samples in 1 thread| Average 330 ms (Max 399 ms)| Average 321 ms (Max 461 ms)| Average 322 ms (Max 377 ms)|
+
+
+In versions 2.1.1 and prior logging level must be at least INFO, otherwise DDOC validation is much slower.
+
+Performance tests are run in an Jenkins Linux VM environment with the following parameters:
+Intel(R) Xeon(R) CPU E5-2650L v3 @ 1.80GHz 8 virtual cores with 4GB RAM.
+
+## Descriptions of tests
+
+* Validate Bdoc-TM : Validation of one small BDOC container with one LT_TM signature.
+* Validate ASiC-E : Validation of one small ASiC-E container with one LT signature.
+* Validate ASiC-S : Validation of one small ASiC-S container.
+* Validate Ddoc : Validation of one small DDOC container with one signature.
+* Validate Bdoc-TM in 20 threads : Validation of one small BDOC container with one LT_TM signature.
+* Validate ASiC-E in 20 threads : Validation of one small ASiC-E container with one LT signature.
+* Validate ASiC-S in 20 threads : Validation of one small ASiC-S container.
+* Validate Ddoc in 20 threads : Validation of one small DDOC container with one signature.
+* Validate large Bdoc-TM : Validation of one large BDOC container (size is 2.8MB) with one LT_TM signature.
+* Validate large ASiC-E : Validation of one large ASiC-E container (size is 2.8MB) with one LT signature.
+* Validate large ASiC-S : Validation of one large ASiC-S container (size is 2.8MB).
+* Validate large Ddoc : Validation of one large DDOC container (size is 2.8MB) with one signature.
+* Save container on Disk : Saving of one BDOC container to test folder and checking the existence of the file on disk.
+* TSL loading : Refreshing TSL data in context of PROD-environment.
+* Create TM signature : Signing of one existing BDOC container with PKCS12 token, creating a signature with LT_TM profile.
+* Create TS signature : Signing of one existing ASiC-E container with PKCS12 token, creating a signature with LT profile.
+
+
+# Historic performance tests results
 **Test 06.03.2018**
 
 | Test (Test in Code)|Conditions| 2.1.0              | 2.0.0                | 1.0.7         | 1.0.6            |
@@ -62,9 +122,6 @@ Changed VM config, upgraded from 2 to 8 virtual cores.
 | Create TS signature (createAsicSignature)|50 samples in 1 thread|Average 428 ms (Max 1365 ms)|Average 412 ms (Max 638 ms)|Average 403 ms (Max 530 ms| -                   |
 | TSL loading (loadingTSL)|10 samples in 1 thread|Average 991 ms (Max 2277 ms)|Average 991 ms (Max 2277 ms)|2465 ms| -                   |
 
-Values in the test results are in milliseconds:
-1: Average: Average response time for 1 sample
-2: Max: Maximum response time for 1 sample
 
 As there is no SLA for digidoc4j response times are evaluated against jDigidoc where applicable.
 

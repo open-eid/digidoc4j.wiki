@@ -19,7 +19,6 @@ Not all of the libraries are being distributed with the library package. The lib
  * Apache HttpComponents
  * Apache Santuario XmlSec
  * Jackson
- * Xalan Java Serializer
  * SnakeYAML
  * ContiPerf (testing)
  * Guava (testing)
@@ -29,7 +28,7 @@ Not all of the libraries are being distributed with the library package. The lib
  * XMLUnit (testing)
 * [GNU Lesser General Public License (LGPL) 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html)
  * DSS: Digital Signature Service
- * jDigidoc
+ * DDOC4j
 * [BSD License](https://opensource.org/licenses/BSD-3-Clause)
  * JaCoCo (code coverage, not distributed)
  * Hamcrest (testing)
