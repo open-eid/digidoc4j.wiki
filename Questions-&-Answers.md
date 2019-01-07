@@ -145,12 +145,6 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * No, [jDigidoc](https://github.com/open-eid/jdigidoc) is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
 * If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
 
-## Does it support all European signatures?
-Yes, DigiDoc4j supports all the signatures in the European Union that conform with the ASIC-E standard.
-* Trust is based on EU TSL (Trust List). TSL contains CA certificates of all the EU countries.
-* E.g. an ASIC-E container signed with a Belgian ID card would be perfectly valid.
-* Right now, it is not possible to accept signatures only from a single country. Country filtering functionality will be added later [#109348844](https://www.pivotaltracker.com/story/show/109348844).
-
 ## Determining signature encryption algorithm
 If you are using elliptic curve cryptography (ECC), then you have to set the signature encryption algorithm to be `ECDSA`.
 * You can set the signature encryption algorithm by calling `SignatureBuilder.withEncryptionAlgorithm(EncryptionAlgorithm.ECDSA)`.
