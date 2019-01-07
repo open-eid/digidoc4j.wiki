@@ -104,18 +104,6 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
  * Somewhere obscure like `/var/folders/_4/8979h_s11kvbylb3d5p_fydm0000gn/T/` on **OSX**. 
 * Just delete all the files stored in the two directories
 
-## How to survive with an older DigiDoc4j version and TSL version 5?
-* If you are using DigiDoc4j version 1.0.3 and above, then everything works fine. TSL version 5 is supported in DigiDoc4j version 1.0.3 and above.
- * If there are any problems, then it is possible to disable the renewal of TSL and use an old copy of the TSL cache.
- * TSL renewal can be disabled by setting TSL cache renewal time for a longer period (6 month).
-    * Setting cache expiration time in milliseconds programmatically: `configuration.setTslCacheExpirationTime(long cacheExpirationTimeInMilliseconds)`.
-    * Setting `TSL_CACHE_EXPIRATION_TIME: 15778476000` in the `digidoc4j.yaml` configuration time. `15778476000` is 6 months in milliseconds.
- * Replace the TSL cache dir (`digidoc4jTSLCache` in your temp directory) with the old TSL version.
- * Here's a copy of TSL v4 cache directory content [tsl_cache.zip](https://dl.dropboxusercontent.com/u/58890226/DigiDoc4j/tsl_cache.zip)
-* If you are using 1.0.2 or earlier version, then you have to keep the TSL cache on unchanged on TSL version 4.
- * TSL cache does not automatically renew in 1.0.2 and earlier versions.
- * If you delete the cache dir (`digidoc4jTSLCache`), then you have to restore it (keep a backup)
-
 ## Getting an error while trying to test
 * If you get an error like this `java.io.FileNotFoundException: test-tsl/trusted-test-mp.sha2` (or `trusted-test-mp.xml`)
 * Then take a look at [this](https://github.com/open-eid/digidoc4j/wiki/Using-test-TSL-lists)
