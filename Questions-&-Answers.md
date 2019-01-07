@@ -16,7 +16,7 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
 * If you are using DigiDoc4j in production mode (configuration is in PROD mode), then either
  * You must have an IP based access to the OCSP service (http://ocsp.sk.ee/)
  * Or your OCSP requests must be signed by an OCSP Access Certificate (juurdepääsutõend)
- * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`
+ * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`, `setOcspSource`
  * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
 * It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
  * If you are using test mode, then it is not possible to sign with production ID cards. Only test ID cards can be used in test mode.
@@ -43,14 +43,14 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 ## How to add trust for new EU TSL signing certificates?
 Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://ec.europa.eu/information_society/policy/esignature/trusted-list/) published by the European Commission. 
 
-DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/keystore/keystore.jks).
+DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
 
 In order to update the TSL keystore, do as follows:   
-* Copy the trusted EU TSL signing certificates from Official Journal of the European Union. As of July 1st 2016, the latest trusted EU TSL signing certificates are published [here](http://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52016XC0628(01)&from=EN)
-* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
-* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/keystore/keystore.jks) and password can be modified: 
-  * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/src/org/digidoc4j/Configuration.java)
-  * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
+* Copy the trusted EU TSL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU TSL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag.
+* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
+* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified: 
+  * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java)
+  * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
 
 Possible errors in log when LOTL is signed with new certificate digidoc4j is not trusting yet:
 The certificate used to sign this token is not found or not valid!
@@ -58,7 +58,7 @@ The certificate used to sign this token is not found or not valid!
 
 
 ## How to sign with Estonian Mobile ID?
-It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc Service by using two step external signing process. 
+It is possible to sign BDOC and ASIC-E containers with Mobile ID DigiDoc Service by using two step external signing process. 
 
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
 * Here's an [example project](https://github.com/open-eid/mID_DigiDoc4J_demo) of using Mobile ID DigiDoc Service
@@ -75,7 +75,7 @@ It is possible to sign BDOC, ASIC-E and DDOC containers with Mobile ID DigiDoc S
 * You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the GetMobileCertificate `MobileSignHash` and `GetMobileSignHashStatusRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
 
 ## Using DDoc containers in multi-threaded environment
-Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
+Since DigiDoc4j uses ddoc4j library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
 * Use `ContainerBuilder.usingTempDirectory(String path)` to specify a temporary directory for opening existing DDoc containers. The path should be unique for each container.
 * It is possible to initialize jDigidoc's `ConfigManager` manually (if you really need to) by calling `ConfigManagerInitializer.forceInitConfigManager`. Note that this is not a thread-safe operation, i.e. if multiple threads are handling DDoc containers at the same time, then calling this operation can cause weird side-effects. Use it wisely. Also note that it is not necessary to call this operation in normal circumstances, because DigiDoc4j already handles it by calling it only once and during initialization of the first DDoc container.
 
