@@ -47,6 +47,7 @@ DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g
 
 In order to update the TSL keystore, do as follows:   
 * Copy the trusted EU TSL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU TSL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag.
+![Certificate](https://github.com/open-eid/digidoc4j/wiki/tsl_example.png)
 * Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates. 
 * Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified: 
   * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java)
