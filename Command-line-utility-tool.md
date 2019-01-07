@@ -83,8 +83,6 @@ Then you can find in given report directory following xml-files: `validationRepo
 
 ## Working with detached XadES signatures
 
-**NB! this feature is currently available in develop branch only!**
-
 ### Signing with PKCS#12
 
 `java -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>" -sigOutputPath <path_of_to_be_created_signature_file>`
