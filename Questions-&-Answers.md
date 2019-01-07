@@ -126,8 +126,8 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 ## Using a YAML file for configuration
 * It is possible to configure DigiDoc4j using digidoc4.yaml file (in addition to setting parameters in the Configuration class)
 * If you are using only BDoc/ASIC containers (creation and validation), then there are no mandatory parameters
-* If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
-* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
+* If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
+* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
 ## How to configure logging?
 * Following artifacts are used by Digidoc4J library for producing a log:
@@ -140,21 +140,9 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
 * If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
 
-
 ## Is BDoc-TS (ASIC-E) format compatible with the old jDigidoc library?
 * No, [jDigidoc](https://github.com/open-eid/jdigidoc) is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
 * If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
-
-## Determining signature encryption algorithm
-If you are using elliptic curve cryptography (ECC), then you have to set the signature encryption algorithm to be `ECDSA`.
-* You can set the signature encryption algorithm by calling `SignatureBuilder.withEncryptionAlgorithm(EncryptionAlgorithm.ECDSA)`.
-* The default signature encryption algorithm is `RSA`.
-* Estonian Mobile ID uses ECC a lot.
-* You can determine the token signature encryption algorithm by calling `certificate.getPublicKey().getAlgorithm()`.
- * It's either `RSA` or `EC` (meaning Elliptic Curve). 
- * If the certificate algorithm is `EC` then you have to set the signature encryption algorithm to `ECDSA`.
-* If you use `RSA` encryption algorithm instead of `ECDSA`, then you get the following exception: `eu.europa.esig.dss.DSSException: Cryptographic signature verification has failed / Supplied key (org.bouncycastle.jcajce.provider.asymmetric.ec.BCECPublicKey) is not a RSAPublicKey instance`
-* In the future, this will be done automatically by the library, check [the ticket](https://www.pivotaltracker.com/story/show/121839585)
 
 ## The application which is using DigiDoc4J fails on a clean shutdown?
 A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application. Please read the documentation of [ShutdownHook](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/ShutdownHook.java) for a suggestion on how to act accordingly depending on the circumstances.
