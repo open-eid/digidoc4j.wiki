@@ -564,11 +564,11 @@ Signature signature = dataToSign.finalize(signatureValue);
 container.addSignature(signature);
 ```
 
-## Detached XadES (containerless) signature handling.
+## Detached XAdES (containerless) signature handling.
 
 This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify only the name, contents' digest and digest algorithm of the file and you're good to go.
 
-Here is an example of creating detached XadES signature with signature token from scratch:
+Here is an example of creating detached XAdES signature with signature token from scratch:
 
 ```java
 byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
@@ -614,7 +614,7 @@ byte[] signatureXmlBytes = signature.getAdESSignature();
 You can also read a existing signature into object from xml:
 
 ```java
-// Get the existing detached XadES signature
+// Get the existing detached XAdES signature
 byte[] xadesSignature = getSignatureXmlFromSomeWhere();
 
 // Construct the digest-based data file object from original file that was signed with the above-mentioned signature
