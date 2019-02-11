@@ -5,10 +5,11 @@
 * Upgrade of dependencies
 * [Error code handling for CommonsDataLoader](https://github.com/open-eid/digidoc4j/issues/57)
 * PDF validation fix
-* SignatureFinalizer optimization analysis and possibly fix
-* [deleteTmpFile analysis and possibly fix](https://github.com/open-eid/digidoc4j/issues/62)
+
 
 # 3.2.0 - end of April
+* SignatureFinalizer optimization analysis and possibly fix
+* [deleteTmpFile analysis and possibly fix](https://github.com/open-eid/digidoc4j/issues/62)
 * TLS certificate handling
 * [Use streams on digest calculation analysis and possible fix](https://github.com/open-eid/digidoc4j/issues/54)
 * [E-seal check](https://github.com/open-eid/digidoc4j/issues/49)
