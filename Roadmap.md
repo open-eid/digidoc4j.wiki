@@ -5,6 +5,7 @@
 * Upgrade of dependencies
 * [Error code handling for CommonsDataLoader](https://github.com/open-eid/digidoc4j/issues/57)
 * PDF validation fix
+* [Truststore compatibility fix for Java 7](https://github.com/open-eid/digidoc4j/issues/63)
 
 
 # 3.2.0 - end of April
