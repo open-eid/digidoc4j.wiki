@@ -10,7 +10,7 @@ Values in the test results are in milliseconds:
 # Performance tests results
 **Test 04.03.2019**
 
-| Test (Test in Code)|Conditions| 3.1.0              | 3.0.0              | 2.1.1                | 2.1.0         |
+| Test (Test in Code)|Conditions| 3.1.0<br/>04.03.2019 | 3.0.0<br/>18.11.2018 | 2.1.1<br/>18.11.2018 | 2.1.0<br/>18.11.2018 |
 |------------------------------------|-----------------------|--------------------|--------------------|----------------------|----------------------|
 | Validate Bdoc-TM (validateTestBDocTmSignatures)|  1000 samples  in 1 thread| Average 38 ms (Max 105 ms)| Average 28 ms (Max 1,431 ms)| Average 31 ms (Max 55 ms)| Average 38 ms (Max 1,374 ms)|
 | Validate ASiC-E (validateTestAsiceSignatures)|  1000 samples  in 1 thread| Average 38 ms (Max 92 ms)| Average 21 ms (Max 73 ms)| Average 29 ms (Max 43 ms)| Average 31 ms (Max 48 ms)|
