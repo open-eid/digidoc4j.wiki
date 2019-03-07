@@ -25,7 +25,7 @@ Values in the test results are in milliseconds:
 | Validate large ASiC-S (validateTestAsicsLargeContainer)|  1000 samples  in 1 thread| Average 77 ms (Max 101 ms)| Average 77 ms (Max 93 ms)| Average 77 ms (Max 110 ms)| Average 76 ms (Max 98 ms)|
 | Validate large Ddoc (validateTestDdocLargeContainer)|  1000 samples  in 1 thread| Average 138 ms (Max 269 ms)| Average 146 ms (Max 264 ms)| Average 166 ms (Max 398 ms)| Average 145 ms (Max 230 ms)|
 | Validate Bdoc-TM with 1000 signatures (validateBDocWith1000Signatures)|  1 sample in 1 thread| Average 12,176 ms (Max 12,176 ms)| Average 9,228 ms (Max 9,228 ms)| Average 8,791 ms (Max 8,791 ms)| Average 10,454 ms (Max 10,454 ms)|
-| Validate ASiC-E with 1000 signatures (validateAsiceWith1000Signatures)|  1 sample in 1 thread| Average 14,254 ms (Max 14,254 ms)Average 11,967 ms (Max 11,967 ms)| Average 11,049 ms (Max 11,049 ms)| Average 12,947 ms (Max 12,947 ms)|
+| Validate ASiC-E with 1000 signatures (validateAsiceWith1000Signatures)|  1 sample in 1 thread| Average 14,254 ms (Max 14,254 ms)| Average 11,967 ms (Max 11,967 ms)| Average 11,049 ms (Max 11,049 ms)| Average 12,947 ms (Max 12,947 ms)|
 | Validate ASiC-S with 1000 signatures (validateAsicsWith1000Signatures)|  1 sample in 1 thread| Average 143 ms (Max 143 ms)| Average 154 ms (Max 154 ms)| Average 145 ms (Max 145 ms)| Average 152 ms (Max 152 ms)|
 | Validate Ddoc with 1000 signatures (validateDddocWith1000Signatures)|  1 sample in 1 thread| Average 9,720 ms (Max 9,720 ms)| Average 7,691 ms (Max 7,691 ms)| Average 7,237 ms (Max 7,237 ms)| Average 7,133 ms (Max 7,133 ms)|
 | Open Bdoc-TM details (openBDocTmContainerDetails)|  1000 samples in 1 thread| Average 7 ms (Max 58 ms)| Average 6 ms (Max 64 ms)| Average 6 ms (Max 19 ms)| Average 7 ms (Max 18 ms)|
