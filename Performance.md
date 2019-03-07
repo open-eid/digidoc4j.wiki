@@ -8,7 +8,7 @@ Values in the test results are in milliseconds:
 2: Max: Maximum response time for 1 sample
 
 # Performance tests results
-**Test 04.03.2019**
+**Last run on 04.03.2019**
 
 | Test (Test in Code)|Conditions| 3.1.0<br/>04.03.2019 | 3.0.0<br/>18.11.2018 | 2.1.1<br/>18.11.2018 | 2.1.0<br/>18.11.2018 |
 |------------------------------------|-----------------------|--------------------|--------------------|----------------------|----------------------|
