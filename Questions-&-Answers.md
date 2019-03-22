@@ -140,3 +140,16 @@ A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-ei
 * Be sure that your integration doesn't use Xalan or XercesImpl dependencies and uses a patched Java version (JDK7u40+, JDK8 or higher).
 * Xalan and XercesImpl were used to patch XML vulnerabilities in older java versions. They should be discarded with higher versions because they override default Java XML security.
 * If it is not possible to remove Xalan, then you can set your system property to override TransformerFactory : `System.setProperty("javax.xml.transform.TransformerFactory","com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")`
+
+## Usage of AIA OCSP for TimeStamp based ASIC-E containers (from release 3.1.0)
+By default Digidoc4J uses OCSP url given in configuration (default is http://ocsp.sk.ee/). It is now possible to use automatic AIA OCSP selection for signatures made with LT or LTA profile. AIA OCSP usage is not possible for LT_TM profile.
+
+To turn on automatic AIA OCSP usage following parameter must be set: `configuration.setPreferAiaOcsp(true);` (it is not currently possible to turn the feature on from digidoc4j.yaml)
+When the feature is turned on then:
+* AIA OCSP url will be searched from certificate
+* If certificate do not have given AIA OCSP url (older certificates may not have this), then list from digidoc4j.yaml is used to select correct AIA OCSP url. **NB! please use latest digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step**
+* If match is not found in digicod4j.yaml default is used (http://ocsp.sk.ee/)
+
+
+
+
