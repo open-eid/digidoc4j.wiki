@@ -11,6 +11,7 @@
 * Fix for BDOC/ASIC-E container detection
 * Fix for not able to remove signatures from ASIC-E container
 * Performance improvement
+* New LOTL signer certs added to truststore
 
 # 3.2.0 - end of May
 * SignatureFinalizer optimization analysis and possibly fix
