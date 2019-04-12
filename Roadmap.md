@@ -7,8 +7,12 @@
 * PDF validation fix
 * [Truststore compatibility fix for Java 7](https://github.com/open-eid/digidoc4j/issues/63)
 
+# 3.1.1 - end of April
+* Fix for BDOC/ASIC-E container detection
+* Fix for not able to remove signatures from ASIC-E container
+* Performance improvement
 
-# 3.2.0 - end of April
+# 3.2.0 - end of May
 * SignatureFinalizer optimization analysis and possibly fix
 * [deleteTmpFile analysis and possibly fix](https://github.com/open-eid/digidoc4j/issues/62)
 * TLS certificate handling
