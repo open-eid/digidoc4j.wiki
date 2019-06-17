@@ -11,10 +11,10 @@ Values in the test results are in milliseconds:
 **Last run in 11.04.2019**
 
 | Test (Test in Code)|Conditions|3.2.0<br/>17.06.2019|3.1.1<br/>11.04.2019| 3.1.0<br/>04.03.2019 | 3.0.0<br/>18.11.2018 | 2.1.1<br/>18.11.2018 | 2.1.0<br/>18.11.2018 |
-|------------------------------------|-----------------------|---------------------|--------------------|--------------------|----------------------|----------------------|
+|------------------------------------|-----------------------|---------------------|---------------------|--------------------|--------------------|----------------------|----------------------|
 | Validate Bdoc-TM (validateTestBDocTmSignatures)|  1000 samples  in 1 thread | Average 28 ms (Max 109 ms) | Average 29 ms (Max 92 ms)|Average 38 ms (Max 105 ms)| Average 28 ms (Max 1,431 ms)| Average 31 ms (Max 55 ms)| Average 38 ms (Max 1,374 ms)|
 | Validate ASiC-E (validateTestAsiceSignatures)|  1000 samples  in 1 thread | Average 29 ms (Max 81 ms) |Average 30 ms (Max 104 ms) |Average 38 ms (Max 92 ms)| Average 21 ms (Max 73 ms)| Average 29 ms (Max 43 ms)| Average 31 ms (Max 48 ms)|
-| Validate ASiC-S (validateTestAsicsSignatures)|  1000 samples  in 1 thread |  Average 1 ms (Max 6 ms) | Average 1 ms (Max 12 ms)|Average 1 ms (Max 12 ms)| Average 1 ms (Max 15 ms)| Average 1 ms (Max 15 ms)| Average 1 ms (Max 9 ms)|
+| Validate ASiC-S (validateTestAsicsSignatures)|  1000 samples  in 1 thread | Average 1 ms (Max 6 ms) | Average 1 ms (Max 12 ms)|Average 1 ms (Max 12 ms)| Average 1 ms (Max 15 ms)| Average 1 ms (Max 15 ms)| Average 1 ms (Max 9 ms)|
 | Validate Ddoc (validateTestDDocSignatures)|  1000 samples  in 1 thread | Average 7 ms (Max 13 ms) | Average 7 ms (Max 15 ms)|Average 7 ms (Max 28 ms)| Average 6 ms (Max 430 ms)| Average 5 ms (Max 16 ms)| Average 6 ms (Max 425 ms)|
 | Validate Bdoc-TM in 20 threads (validateTestBDocTmSignaturesInThreads)|  1000 samples  in 20 threads | Average 104 ms (Max 282 ms) | Average 110 ms (Max 271 ms)|Average 139 ms (Max 393 ms)| Average 90 ms (Max 223 ms)| Average 259 ms (Max 975 ms)| Average 249 ms (Max 636 ms)|
 | Validate ASiC-E in 20 threads (validateTestAsiceSignaturesInThreads)|  1000 samples  in 20 threads | Average 114 ms (Max 232 ms) | Average 121 ms (Max 312 ms)|Average 150 ms (Max 789 ms)| Average 103 ms (Max 264 ms)| Average 260 ms (Max 669 ms)| Average 249 ms (Max 669 ms)|
