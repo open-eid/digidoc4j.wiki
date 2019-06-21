@@ -479,6 +479,64 @@ In the example above
 5. The container and dataToSign objects state is restored from the disk (or deserialized).
 6. The signature creation is finalized.
 
+Since version 3.2.0 it is no longer necessary to store/serialize entire `DataToSign` object and signature finalization can be executed through `SignatureFinalizer`. `SignatureFinalizer` can be built from `Container` and `SignatureParameters`.
+Even though `DataToSign` serialization was also optimized in 3.2.0, now all you need to store/serialize is `SignatureParameters` (addition to the `Container` itself).
+
+```java
+// Let's say you have a container with a legal_contract_1.txt data file you would like to sign
+Container container = ContainerBuilder.
+    aContainer().
+    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
+    build();
+ 
+// You get a signer's certificate you'd like to use for signing from somewhere
+X509Certificate signingCert = getSignerCertSomewhere();
+
+// You build data to be signed
+DataToSign dataToSign = SignatureBuilder.
+    aSignature(container).
+    withSigningCertificate(signingCert).
+    buildDataToSign();
+
+DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm();
+byte[] dataToSignDigest = dataToSign.getDataToSign();
+// Pass DataToSign object or just dataToSignDigest and digestAlgorithm to user (signer) for external signing
+	
+// At this point you would like to save all the data and finish the signature creation process later 
+// when the user (signer) has finished signing the digest. 
+
+// Saving container to the disk.
+// You can also serialize the container object, but that is less effective.
+container.saveAsFile("test-container.bdoc");
+
+// You can serialize signature parameters
+byte[] signatureParametersSerialized = SerializationUtils.serialize(dataToSign.getSignatureParameters());
+
+// Here finally the user (signer) has signed the digest and has provided the signature value
+byte[] signatureValue = signDigestSomewhereRemotely(dataToSignDigest, digestAlgorithm);
+
+// At this point you would like to continue the signature creation process by finalizing the signature
+
+// You can open the container from the disk
+container = ContainerBuilder.
+    aContainer().
+    fromExistingFile("test-container.bdoc").
+    build();
+	
+// Deserialize signature parameters
+SignatureParameters signatureParameters = SerializationUtils.deserialize(signatureParametersSerialized);
+
+// Build signature finalizer from loaded container and signature parameters.
+// You can also build the finalizer just from datafiles, configuration and signature parameters.
+SignatureFinalizer signatureFinalizer = SignatureFinalizerBuilder.aFinalizer(container, signatureParameters);
+Signature signature = signatureFinalizer.finalizeSignature(signatureValue);
+
+// Add signature to the container
+container.addSignature(signature);
+
+// And save the container with the signature on the disk
+container.saveAsFile("test-container.bdoc");
+```
 
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
