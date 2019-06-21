@@ -500,10 +500,11 @@ DataToSign dataToSign = SignatureBuilder.
 
 DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm();
 byte[] dataToSignDigest = dataToSign.getDataToSign();
-// Pass DataToSign object or just dataToSignDigest and digestAlgorithm to user (signer) for external signing
+// Pass DataToSign object or just dataToSignDigest and digestAlgorithm 
+// to user (signer) for external signing
 	
-// At this point you would like to save all the data and finish the signature creation process later 
-// when the user (signer) has finished signing the digest. 
+// At this point you would like to save all the data and finish the signature creation 
+// process later when the user (signer) has finished signing the digest. 
 
 // Saving container to the disk.
 // You can also serialize the container object, but that is less effective.
@@ -526,8 +527,7 @@ container = ContainerBuilder.
 // Deserialize signature parameters
 SignatureParameters signatureParameters = SerializationUtils.deserialize(signatureParametersSerialized);
 
-// Build signature finalizer from loaded container and signature parameters.
-// You can also build the finalizer just from datafiles, configuration and signature parameters.
+// Build signature finalizer from loaded container and deserialized signature parameters.
 SignatureFinalizer signatureFinalizer = SignatureFinalizerBuilder.aFinalizer(container, signatureParameters);
 Signature signature = signatureFinalizer.finalizeSignature(signatureValue);
 
