@@ -35,7 +35,6 @@ public interface Container {
   DataFile addDataFile(File file, String mimeType);
   void addDataFile(DataFile dataFile);
   void addSignature(Signature signature);
-  void setTimeStampToken(DataFile timeStampToken);
   List<DataFile> getDataFiles();
   String getType();
   List<Signature> getSignatures();
@@ -45,7 +44,10 @@ public interface Container {
   File saveAsFile(String filePath);
   InputStream saveAsStream();
   ValidationResult validate();
+  void setTimeStampToken(DataFile timeStampToken);
+  DataFile getTimeStampToken();
   Configuration getConfiguration();
+  void save(OutputStream out);
 }
 ```
 
@@ -86,13 +88,13 @@ public interface Signature {
   X509Cert getOCSPCertificate();
   Date getOCSPResponseCreationTime();
   Date getTimeStampCreationTime();
+  Date getTrustedSigningTime();
+  Date getClaimedSigningTime();
   SignatureProfile getProfile();
   String getSignatureMethod();
   List<String> getSignerRoles();
   X509Cert getSigningCertificate();
   X509Cert getTimeStampTokenCertificate(); // For a DDOC Signature it throws a NotYetImplementedException
-  Date getClaimedSigningTime();
-  Date getTrustedSigningTime();
   byte[] getAdESSignature();
   ValidationResult validateSignature();
 }
@@ -116,5 +118,18 @@ Is used when `SignatureBuilder.invokeSigning()` is called.
 public interface SignatureToken {
   X509Certificate getCertificate(); // signer certificate
   byte[] sign(DigestAlgorithm digestAlgorithm, byte[] dataToSign);
+}
+```
+
+## Signature finalizer for datafiles signing process
+Used by {@link SignatureBuilder}, by {@link SignatureBuilder} generated {@link DataToSign} and for two step signing (with serialization or local storage). 
+Can be created by `SignatureFinalizerBuilder`.
+```java
+public interface SignatureFinalizer {
+  abstract Signature finalizeSignature(byte[] signatureValue);
+  abstract Signature createSignature(DSSDocument signedDocument);
+  abstract byte[] getDataToBeSigned();
+  Configuration getConfiguration();
+  SignatureParameters getSignatureParameters();
 }
 ```
