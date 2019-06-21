@@ -147,6 +147,8 @@ By default Digidoc4J uses OCSP url given in configuration (default is http://ocs
 To turn on automatic AIA OCSP usage following parameter must be set: `configuration.setPreferAiaOcsp(true);` 
 (it is not currently possible to turn the feature on from digidoc4j.yaml)
 
+AIA OCSP responders for Estonia return the certiface status "GOOD" for certificates that have expired. Digidoc4J checks for certificate expiration prior making the OCSP request, therefor no AIA OCSP requests are made for expired certificates. 
+
 When the feature is turned on then:
 * AIA OCSP url will be searched from certificate
 * If certificate do not have given AIA OCSP url (older certificates may not have this), then list from digidoc4j.yaml is used to select correct AIA OCSP url. **NB! please use latest digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step.**
