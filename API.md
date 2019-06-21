@@ -122,7 +122,7 @@ public interface SignatureToken {
 ```
 
 ## Signature finalizer for datafiles signing process
-Used by {@link SignatureBuilder}, by {@link SignatureBuilder} generated {@link DataToSign} and for two step signing (with serialization or local storage). 
+Used by `SignatureBuilder`, by `SignatureBuilder` generated `DataToSign` and for two step signing (with serialization or local storage). 
 Can be created by `SignatureFinalizerBuilder`.
 ```java
 public interface SignatureFinalizer {
