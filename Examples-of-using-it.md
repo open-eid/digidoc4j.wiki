@@ -510,7 +510,7 @@ byte[] dataToSignDigest = dataToSign.getDataToSign();
 // You can also serialize the container object, but that is less effective.
 container.saveAsFile("test-container.bdoc");
 
-// Serialize signature parameters
+// Serialize signature parameters. Here Apache Commons SerializationUtils class is used.
 byte[] signatureParametersSerialized = SerializationUtils.serialize(dataToSign.getSignatureParameters());
 
 // Here finally the user (signer) has signed the digest and has provided the signature value
