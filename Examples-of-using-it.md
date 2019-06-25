@@ -479,7 +479,7 @@ In the example above
 5. The container and dataToSign objects state is restored from the disk (or deserialized).
 6. The signature creation is finalized.
 
-Since version 3.2.0 it is no longer necessary to store/serialize entire `DataToSign` object and signature finalization can be executed through `SignatureFinalizer`. `SignatureFinalizer` can be built from `Container` and `SignatureParameters`.
+Since version 3.2.0 it is no longer necessary to store/serialize entire `DataToSign` object and signature finalization can be executed through `SignatureFinalizer`. `SignatureFinalizer` can be built through `SignatureFinalizerBuilder` (from `Container` and `SignatureParameters`).
 Even though `DataToSign` serialization was also optimized in 3.2.0, now all you need to store/serialize is `SignatureParameters` (addition to the `Container` itself).
 
 ```java
@@ -510,7 +510,7 @@ byte[] dataToSignDigest = dataToSign.getDataToSign();
 // You can also serialize the container object, but that is less effective.
 container.saveAsFile("test-container.bdoc");
 
-// You can serialize signature parameters
+// Serialize signature parameters
 byte[] signatureParametersSerialized = SerializationUtils.serialize(dataToSign.getSignatureParameters());
 
 // Here finally the user (signer) has signed the digest and has provided the signature value
