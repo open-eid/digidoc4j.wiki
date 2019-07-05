@@ -624,13 +624,15 @@ container.addSignature(signature);
 
 ## Detached XAdES (containerless) signature handling.
 
-This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify only the name, contents' digest and digest algorithm of the file and you're good to go.
+This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify the data file name, it's contents' digest, digest algorithm and mime type.
+If created signature is later added to container then given DigestDataFiles mime types must match with the mime types of container data files.
 
 Here is an example of creating detached XAdES signature with signature token from scratch:
 
 ```java
 byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
 DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest);
+digestDataFile.setMediaType("text/plain");
 
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
@@ -647,6 +649,7 @@ And signing externally:
 ```java
 byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
 DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest);
+digestDataFile.setMediaType("text/plain");
 
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 X509Certificate signingCert = getSignerCertSomewhere();
@@ -677,6 +680,7 @@ byte[] xadesSignature = getSignatureXmlFromSomeWhere();
 
 // Construct the digest-based data file object from original file that was signed with the above-mentioned signature
 DigestDataFile digestDataFile = new DigestDataFile(getFileName(), DigestAlgorithm.SHA256, getFileDigest());
+digestDataFile.setMediaType("text/plain");
 
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
