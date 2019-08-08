@@ -57,14 +57,6 @@ To create signatures of all the files within a directory, you need to specify th
 
 e-tokens which are bought from SK are initialized in FIPS 140-2 or EAL4+ CC v3.1 rez mode. Thanks to that PIN-code cannot be cached without adding PIN-caching to script. This means that you cannot use `-inputDir`, but can use only `-in` parameter with those tokens.
 
-## Creating a ASiCS container
-
-A valid ASiCS container contains only one document and is signed or timestamped. To create such a container the output file extention must be `.asics` or `.scs`. In order to create ASiCS container with timestamp the option `-tst` or `-timestamp` must be used:
-
-`java -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -tst`
-
-**NB!** For successful timestamping the user must have service agreement with TSA!
-
 ## Container Validation
 
 The utility performs validation when specifying the `-verify` or `-v` option. The output shows all signatures and their statuses as well as all errors:
