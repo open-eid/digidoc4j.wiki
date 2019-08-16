@@ -1,5 +1,17 @@
 # Questions & Answers
 
+## Unable to load the LOTL: content is empty error
+EU is in process of changing the location of member states trust providers List of Trusted Lists (LOTL). This list is essential for creating and validating signatures with Digidoc4j. The reason for this error may be that your current Digidoc4j integration uses the **old location** (https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) for the before mentioned LOTL and it is not available anymore. To solve the problem Digidoc4j needs to be pointed to the **correct location: https://ec.europa.eu/tools/lotl/eu-lotl.xml**.
+
+There are different options to set the new location:
+* Set the new location through digidoc4j.yaml file. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration).
+
+Add `TSL_LOCATION: "https://ec.europa.eu/tools/lotl/eu-lotl.xml"` to the digidoc4j.yaml to override the LOTL location.
+
+* Set the new location programmatically through Configuration object. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#using-configuration).
+
+Add `configuration.setTslLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");` to your code.
+
 ## Integrating with Web browsers
 See a working example: [DigiDoc4j with hwcrypto.js example demo Web application](https://github.com/rvillido/digidoc4j-hwcrypto-demo)
 
@@ -112,7 +124,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 
 ## Using a YAML file for configuration
-* It is possible to configure DigiDoc4j using digidoc4.yaml file (in addition to setting parameters in the Configuration class)
+* It is possible to configure DigiDoc4j using digidoc4j.yaml file (in addition to setting parameters in the Configuration class)
 * If you are using only BDoc/ASIC containers (creation and validation), then there are no mandatory parameters
 * If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
