@@ -682,8 +682,7 @@ You can also read a existing signature into object from xml:
 byte[] xadesSignature = getSignatureXmlFromSomeWhere();
 
 // Construct the digest-based data file object from original file that was signed with the above-mentioned signature
-DigestDataFile digestDataFile = new DigestDataFile(getFileName(), DigestAlgorithm.SHA256, getFileDigest());
-digestDataFile.setMediaType("text/plain");
+DigestDataFile digestDataFile = new DigestDataFile(getFileName(), DigestAlgorithm.SHA256, getFileDigest(), "text/plain");
 
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
