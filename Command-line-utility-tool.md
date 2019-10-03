@@ -1,6 +1,6 @@
 # Command line utility tool overview
 
-It is possible to use the library directly from the command line.
+It is possible to use the library directly from the command line. **NB! this tool is intended for testing purposes only!**
 
 ## Setting up the utility
 
