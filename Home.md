@@ -16,7 +16,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 
 # BDOC (ASiC-E - Associated Signature Container Extended) container format
 * Has **.bdoc**, **.asice** or **.sce** extension
-* BDOC is a new digital signature format developed in 2014 to replace the old, DDOC (DigiDoc) digital signature format. 
+* BDOC is a new digital signature format developed in 2014 to replace the old, DDOC (DigiDoc) digital signature format.
 * The benefits of the new format include the higher security level, the long-term integrity of the signed documents, as well as the better compliance with international standards.
 * BDOC container is based on **ASiC-E** standard.
 * Signatures are stored in **XAdES** format.
@@ -59,7 +59,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 * [DDOC specification](http://www.id.ee/public/DigiDoc_format_1.3.pdf)
 
 # Requirements
-* Java 1.7 - **NB! minimal Java version will be upgraded to 1.8 in future versions**
+* Java **8** (since version 4.0.0.RC1)
 * Internet access to external verification services
  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
  * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml
@@ -73,7 +73,7 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 <dependency>
 	<groupId>org.digidoc4j</groupId>
 	<artifactId>digidoc4j</artifactId>
-	<version>3.x.x</version>
+	<version>4.x.x</version>
 </dependency>
 ```
 

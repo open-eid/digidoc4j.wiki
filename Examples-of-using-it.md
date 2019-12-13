@@ -8,19 +8,19 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 <dependency>
 	<groupId>org.digidoc4j</groupId>
 	<artifactId>digidoc4j</artifactId>
-	<version>3.x.x</version>
+	<version>4.x.x</version>
 </dependency>
 ```
 
 ### Library dependencies
-You can download the library (`digidoc4j.jar`) and all its dependencies from the [Releases](https://github.com/open-eid/digidoc4j/releases) page. 
+You can download the library (`digidoc4j.jar`) and all its dependencies from the [Releases](https://github.com/open-eid/digidoc4j/releases) page.
 - `digidoc4j-library.zip` contains all the library dependencies.
 - `digidoc4j-util.zip` contains the [Command Line Utility Tool](https://github.com/open-eid/digidoc4j/wiki/Command-line-utility-tool). It is a separate application for handling signatures from a command line. Do NOT add `digidoc4j-util.jar` to your application classpath.
 
 ## Simple external signing example (e.g. signing in Web)
 This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process (since version 2.0.0):
 
-1. A signature dataset with digest of file is generated (`DataToSign` object) from the signature parameters and container content and the dataset is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
+1. A signature dataset containing the digest of the file(s) to be signed is generated (`DataToSign` object) from the signature parameters and container content, and the dataset is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
 2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method)
 
 ```java
@@ -40,11 +40,11 @@ DataToSign dataToSign = SignatureBuilder.
     withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
-//Data to sign contains the signature dataset with digest of file that should be signed
-byte[] signatureToSign = dataToSign.getDataToSign();
+//Data to sign contains the signature dataset including the digest of the file(s) that should be signed
+byte[] signableData = dataToSign.getDataToSign();
 
-//Sign the signature dataset with digest of file
-byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
+//Sign the signature dataset
+byte[] signatureValue = signDataSomewhereRemotely(signableData, DigestAlgorithm.SHA256);
 
 //Finalize the signature with OCSP response and timestamp (or timemark)
 Signature signature = dataToSign.finalize(signatureValue);
@@ -56,7 +56,7 @@ container.addSignature(signature);
 container.saveAsFile("test-container.bdoc");
 ```
 
-So what are `getSignerCertSomewhere` and `signDigestSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDigestSomewhereRemotely` method must be implemented to get a signature of the dataset with digest of file (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
+So what are `getSignerCertSomewhere` and `signDataSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDataSomewhereRemotely` method must be implemented to create a signature over the digest of the signable data (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
 
 ## Simple signing example with a signature token
 This example uses a private key stored on a disk to sign two text files.
@@ -170,7 +170,7 @@ Container container = ContainerBuilder.
 ### Getting data to sign
 When we need to sign a container externally (in the Web for example) then we need to get the signature dataset of the container to be signed.
 
-First we need to get the certificate that is used in signing the document. That certificate is used in calculating the data (with digest of files) of the container to be signed.
+First we need to get the certificate that is used in signing the document. That certificate is used in calculating the signable data (containing the digest of the signable file(s)) of the container to be signed.
 
 We also have to specify which digest algorithm is used (SHA-1, SHA-256 etc). Default is SHA-256 for BDoc containers and DDoc containers allow only SHA-1.
 
@@ -180,11 +180,11 @@ X509Certificate signingCert = getSignerCertSomewhere();
 DataToSign dataToSign = SignatureBuilder.
     aSignature(container).
     withSigningCertificate(signingCert).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256). 
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
-// Use that data for providing the signature
-byte[] signatureToSign = dataToSign.getDataToSign();
+// Get the data to be signed
+byte[] signableData = dataToSign.getDataToSign();
 DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm(); // Will return SHA256 in this example
 ```
 
@@ -203,11 +203,12 @@ SignatureBuilder builder = SignatureBuilder.
 ### Adding technical parameters for a signature
 Here we specify the digest algorithm to be SHA-256, signature profile to be LT_TM (Time-Mark), signature ID to be S0 and X509 certificate used in the signing process.
 
-The possible signature profiles are
+The possible signature profiles are:
 * LT - Time-stamp and OCSP confirmation
 * LT_TM - Time-mark, similar to LT
 * LTA - Archive timestamp, same as XAdES LTA (Long Term Archive time-stamp)
 * B_BES - no profile
+* B_EPES - no profile, with signature id
 
 ```java
 // Signature certificate used in the signing process
@@ -219,6 +220,8 @@ SignatureBuilder builder = SignatureBuilder.
     withSignatureProfile(SignatureProfile.LT_TM).
     withSignatureId("S0").
     withSigningCertificate(signerCert);
+
+//Create the signature
 
 //Add the signature to the container
 container.addSignature(signature);
@@ -260,9 +263,9 @@ It is possible to sign directly with a smart card, USB token, HSM or other hardw
 // Using PKCS#11 module from /usr/local/lib/opensc-pkcs11.so (depends on your installed smart card or hardware token library)
 // Using 22975 as pin/password
 // Using slot index 1 (depends on the hardware token).
-// When the client computer has only one smartcard reader then for Estonian ID-cards 
-// there are usually two slots available: 
-// slot 0 - for authentication (PIN1); 
+// When the client computer has only one smartcard reader then for Estonian ID-cards
+// there are usually two slots available:
+// slot 0 - for authentication (PIN1);
 // slot 1 - for signing (PIN2)
 PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 1);
 
@@ -323,12 +326,12 @@ String signerCountryCode = certificate.getSubjectName(C);
 ```
 
 ### Using configuration
-It is possible to specify configuration parameters using a Configuration object. 
+It is possible to specify configuration parameters using a Configuration object.
 
 It is a good idea to use only a single configuration object for all the containers so the operation times would be faster. For example, TSL is cached with configuration and TSL loading is a time consuming operation.
 
 ```java
-// Getting the singelton configuration object
+// Getting the singleton configuration object
 // This is the default configuration object used in all containers
 Configuration configuration = Configuration.getInstance();
 ```
@@ -366,13 +369,13 @@ Container container = ContainerBuilder.
 ```
 
 ### Pre-loading TSL
-TSL takes a long time to load (5-15 seconds, depending on the weather). EU TSL is the EU Trusted Lists of Certificates. It is possible to load TSL separately (e.g. in application startup) by calling 
+TSL takes a long time to load (5-15 seconds, depending on the weather). EU TSL is the EU Trusted Lists of Certificates. It is possible to load TSL separately (e.g. in application startup) by calling
 ```java
 configuration.getTSL().refresh();
 ```
 This triggers TSL download and later operations (validations, signature creations) would not need to download TSL.
 
-TSL is loaded lazily by default - only when necessary. Looking at container and signature details does not trigger TSL download. TSL is downloaded once a day by default. Make sure to use only one instance of the Configuration object. TSL is stored within the Configuration object memory.
+TSL is loaded lazily by default - only when necessary. Creating new containers or opening containers without signatures does not trigger TSL download. TSL is downloaded once a day by default. Make sure to use only one instance of the Configuration object. TSL is stored within the Configuration object memory.
 
 
 ### Filtering trusted countries
@@ -382,14 +385,14 @@ For example, it is possible to trust signatures only from these three countries:
 
 ```java
 // Filtering trusted territories in Java
-configuration.setTrustedTerritories("EE", "LV", "FR"); 
+configuration.setTrustedTerritories("EE", "LV", "FR");
 ```
 
-or 
+or
 
 ```yaml
 # Filtering trusted territories in YAML configuration file
-TRUSTED_TERRITORIES: EE, LV, FR 
+TRUSTED_TERRITORIES: EE, LV, FR
 ```
 
 ### Signing with Finnish, Latvian or Lithuanian cards
@@ -422,7 +425,7 @@ Container container = ContainerBuilder.
     aContainer().
     withDataFile("testFiles/legal_contract_1.txt", "text/plain").
     build();
- 
+
 // You get a signer's certificate you'd like to use for signing from somewhere
 X509Certificate signingCert = getSignerCertSomewhere();
 
@@ -432,11 +435,11 @@ DataToSign dataToSign = SignatureBuilder.
     withSigningCertificate(signingCert).
     buildDataToSign();
 
-// You get a signature dataset with digest of file to be signed
-byte[] signatureToSign = dataToSign.getDataToSign();
+// You get the signable data (containing the digest(s) of the signable file(S)), over whose digest the signature will be calculated
+byte[] signableData = dataToSign.getDataToSign();
 
 // In this point you would like to save all the data
-// and finish the signature creation process later 
+// and finish the signature creation process later
 // when the user (signer) has finished signing the digest
 
 // You can save the container on disk for later usage. The container doesn't contain any signatures yet.
@@ -447,8 +450,8 @@ container.saveAsFile("test-container.bdoc");
 // You can use Apache Commons SerializationUtils for serialization or use the built-in Helper class.
 Helper.serialize(dataToSign, "data-to-sign.bin");
 
-// Here finally the user (signer) has signed the digest and has provided the signature value
-byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
+// Here finally the user (signer) has signed the signature dataset and has provided the signature value
+byte[] signatureValue = signDataSomewhereRemotely(signableData, DigestAlgorithm.SHA256);
 
 // In this point you would like to continue the signature creation process to finalize the signature
 
@@ -473,7 +476,7 @@ The example above demonstrates how to save Container and DataToSign objects on a
 In the example above
 
 1. A Container and DataToSign objects are created.
-2. A signature dataset with digest of file to be signed is calculated.
+2. A signature dataset (containing the digest of file(s) to be signed) is calculated.
 3. The container and dataToSign objects are saved on disk (or just serialized).
 4. The signature dataset is signed by the user.
 5. The container and dataToSign objects state is restored from the disk (or deserialized).
@@ -488,7 +491,7 @@ Container container = ContainerBuilder.
     aContainer().
     withDataFile("testFiles/legal_contract_1.txt", "text/plain").
     build();
- 
+
 // You get a signer's certificate you'd like to use for signing from somewhere
 X509Certificate signingCert = getSignerCertSomewhere();
 
@@ -499,12 +502,12 @@ DataToSign dataToSign = SignatureBuilder.
     buildDataToSign();
 
 DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm();
-byte[] dataToSignDigest = dataToSign.getDataToSign();
-// Pass DataToSign object or just dataToSignDigest and digestAlgorithm 
+byte[] signableData = dataToSign.getDataToSign();
+// Pass DataToSign object or just signableData and digestAlgorithm
 // to user (signer) for external signing
-	
-// At this point you would like to save all the data and finish the signature creation 
-// process later when the user (signer) has finished signing the digest. 
+
+// At this point you would like to save all the data and finish the signature creation
+// process later when the user (signer) has finished signing the digest.
 
 // Saving container to the disk.
 // You can also serialize the container object, but that is less effective.
@@ -513,8 +516,8 @@ container.saveAsFile("test-container.bdoc");
 // Serialize signature parameters. Here Apache Commons SerializationUtils class is used.
 byte[] signatureParametersSerialized = SerializationUtils.serialize(dataToSign.getSignatureParameters());
 
-// Here finally the user (signer) has signed the digest and has provided the signature value
-byte[] signatureValue = signDigestSomewhereRemotely(dataToSignDigest, digestAlgorithm);
+// Here finally the user (signer) has signed the signature dataset and has provided the signature value
+byte[] signatureValue = signDataSomewhereRemotely(signableData, digestAlgorithm);
 
 // At this point you would like to continue the signature creation process by finalizing the signature
 
@@ -523,7 +526,7 @@ container = ContainerBuilder.
     aContainer().
     fromExistingFile("test-container.bdoc").
     build();
-	
+
 // Deserialize signature parameters
 SignatureParameters signatureParameters = SerializationUtils.deserialize(signatureParametersSerialized);
 
@@ -537,6 +540,12 @@ container.addSignature(signature);
 // And save the container with the signature on the disk
 container.saveAsFile("test-container.bdoc");
 ```
+#### Quirks of deserialization
+**NB:** On deserialization of any objects created by a security provider (e.g. an implementation of X509Certificate) may result in a different post-deserialization implementation of that object than it was before. On deserialization of such objects, Java uses the first applicable security provider from its list of [registered providers](https://docs.oracle.com/javase/8/docs/api/java/security/Security.html#addProvider-java.security.Provider-).
+
+For example, Digidoc4J creates X509Certificate objects implemented by BouncyCastle, but after deserialization these objects may end up, for example, as Sun's implementations, if BouncyCastle is not registered as the first security provider. This may cause unexpected behaviour in some edge cases when serialization and deserialization of certificates is involved (e.g. certificates loaded into TSL, contained in a Configuration object used by DataToSign).
+
+*In order to use, for example, BouncyCastle as the primary security provider, it must be [registered as the first provider](https://docs.oracle.com/javase/8/docs/api/java/security/Security.html#insertProviderAt-java.security.Provider-int-). This only works if BouncyCastle security provider has not been registered yet or immediately after it has been [unregistered](https://docs.oracle.com/javase/8/docs/api/java/security/Security.html#removeProvider-java.lang.String-).*
 
 ### Using custom container implementation
 It is possible to add new container implementations in an easy way. You might want to add support for signing PDF containers or extend the existing BDOC implementation.
@@ -611,9 +620,9 @@ DataToSign dataToSign = SignatureBuilder.
     withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
     buildDataToSign();
 
-//Data to sign contains the signature dataset with digest of file that should be signed
-byte[] signatureToSign = dataToSign.getDataToSign();
-byte[] signatureValue = signDigestSomewhereRemotely(signatureToSign, DigestAlgorithm.SHA256);
+//Data to sign contains the signature dataset (including digest of file(s) that should be signed)
+byte[] signableData = dataToSign.getDataToSign();
+byte[] signatureValue = signDataSomewhereRemotely(signableData, DigestAlgorithm.SHA256);
 
 //Finalize the signature
 Signature signature = dataToSign.finalize(signatureValue);
@@ -662,7 +671,7 @@ DataToSign dataToSign = DetachedXadesSignatureBuilder.withConfiguration(configur
     .withSigningCertificate(signingCert)
     .buildDataToSign();
 
-// digest and sign the data
+// sign the data
 byte[] signatureValue = signDigestSomewhereRemotely(dataToSign.getDataToSign(), dataToSign.getDigestAlgorithm());
 
 // Finalize the signature with OCSP response and timestamp (or timemark)

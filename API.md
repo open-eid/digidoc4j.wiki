@@ -2,7 +2,7 @@
 Javadoc is located at [http://open-eid.github.io/digidoc4j](http://open-eid.github.io/digidoc4j)
 
 # Simplified API
-Here are the main API interfaces and classes. This is simplified Java code example to for better overview. All methods are public unless stated otherwise.
+Here are the main API interfaces and classes. This is simplified Java code example for better overview. All methods are public unless stated otherwise.
 
 ## Container builder
 ```java
@@ -84,6 +84,7 @@ public interface Signature {
   String getPostalCode();
   String getStateOrProvince();
   String getId();
+  String getUniqueId();
   byte[] getOCSPNonce(); // For a BDOC Signature it throws a NotYetImplementedException
   X509Cert getOCSPCertificate();
   Date getOCSPResponseCreationTime();
@@ -122,7 +123,7 @@ public interface SignatureToken {
 ```
 
 ## Signature finalizer for datafiles signing process
-Used by `SignatureBuilder`, by `SignatureBuilder` generated `DataToSign` and for two step signing (with serialization or local storage). 
+Used by `SignatureBuilder`, by `SignatureBuilder` generated `DataToSign` and for two step signing (with serialization or local storage).
 Can be created by `SignatureFinalizerBuilder`.
 ```java
 public interface SignatureFinalizer {
