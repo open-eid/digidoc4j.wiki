@@ -77,9 +77,6 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 </dependency>
 ```
 
-# Known issues
-The list of user stories and issues are tracked in [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/1110130)
-
 # Licence
 * LGPL (GNU Library General Public License, see LICENSE.LGPL)
 * © Estonian Information System Authority
