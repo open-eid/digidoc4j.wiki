@@ -142,8 +142,12 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 ## The application which is using DigiDoc4J fails on a clean shutdown?
 A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application. Please read the documentation of [ShutdownHook](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/ShutdownHook.java) for a suggestion on how to act accordingly depending on the circumstances.
 
-## Getting an IllegalArgumentException (from [release 2.1.1](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.1) onward)
-* If you get an exception like this `java.lang.IllegalArgumentException: Not supported: http://javax.xml.XMLConstants/property/accessExternalDTD`)
+## Getting an IllegalArgumentException (from [release 2.1.1](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.1) onward) or SAXNotRecognizedException (manifested in 4.0.0-RC.1)
+If you get exceptions like:
+* `java.lang.IllegalArgumentException: Not supported: http://javax.xml.XMLConstants/property/accessExternalDTD`
+* `org.xml.sax.SAXNotRecognizedException: Property 'http://javax.xml.XMLConstants/property/accessExternalDTD' is not recognized.`
+
+Then:
 * Be sure that your integration doesn't use Xalan or XercesImpl dependencies and uses a patched Java version (JDK7u40+, JDK8 or higher).
 * Xalan and XercesImpl were used to patch XML vulnerabilities in older java versions. They should be discarded with higher versions because they override default Java XML security.
 * If it is not possible to remove Xalan, then you can set your system property to override TransformerFactory : `System.setProperty("javax.xml.transform.TransformerFactory","com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")`
@@ -159,12 +163,12 @@ AIA OCSP responders for Estonia return the certiface status "GOOD" for certifica
 When the feature is turned on then:
 * AIA OCSP url will be searched from certificate
 * If certificate do not have given AIA OCSP url (older certificates may not have this), then the correct AIA OCSP url is selected from the list of default AIA OCSP-s:
-  - since version 4.0.0.RC1, two seperate default lists of [live](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/live_aia_ocsp.yaml) and [demo](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/demo_aia_ocsp.yaml) AIA OCSP-s are used, which could be complemented or augmented via digidoc4j.yaml file (examples of how to configure AIA OCSP-s via digidoc4j.yaml file can be seen in the aforementioned default files).
-  - prior to version 4.0.0.RC1, this list came from the digidoc4j.yaml file. **NB! please use the latest pre-4.0.0 digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step.**
+  - since version 4.0.0-RC.1, two seperate default lists of [live](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/live_aia_ocsp.yaml) and [demo](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/demo_aia_ocsp.yaml) AIA OCSP-s are used, which could be complemented or augmented via digidoc4j.yaml file (examples of how to configure AIA OCSP-s via digidoc4j.yaml file can be seen in the aforementioned default files).
+  - prior to version 4.0.0-RC.1, this list came from the digidoc4j.yaml file. **NB! please use the latest pre-4.0.0 digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step.**
 * If a match is not found in digicod4j.yaml, default OCSP is used (http://ocsp.sk.ee/)
 
-## Enforcement of SSL certificates validation (since version 4.0.0.RC1)
-Since version 4.0.0.RC1, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via digidoc4j.yaml:
+## Enforcement of SSL certificates validation (since version 4.0.0-RC.1)
+Since version 4.0.0-RC.1, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via digidoc4j.yaml:
 ```YAML
 SSL_TRUSTSTORE_PATH: path/to/custom/ssl/truststore.p12
 SSL_TRUSTSTORE_PASSWORD: custom-ssl-truststore-password
@@ -179,7 +183,7 @@ configuration.setSslTruststoreType("PKCS12");
 Additionally, SSL settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setSsl*For()` methods which take the type of the connection as their first argument. SSL configuration for specific connection types overrides the generic SSL configuration (if present).
 
 ### TSL SSL truststore
-The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of all the the server certificates of each European country's servers that serve their trust lists over a secure connection, including the CA certificate of the server certificate of the server that serves the LOTL itself.
+The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of all the the server certificates of each European country's servers that serve their trust lists over a secure connection, including the CA certificate of the server certificate of the server that serves the LOTL itself.
 
 When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include default TSL SSL truststore configuration** in his/her custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate digidoc4j-test.yaml can be used without the need to explicitly configure any TSL SSL truststore.*
 
@@ -187,3 +191,8 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * specific server certificates of trusted servers
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
+
+## Getting an ExceptionInInitializerError because of incompatible BouncyCastle version (since version 4.0.0-RC.1)
+Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.
+
+At the time of writing, the aforementioned incompatibility was known to affect only validation of signatures containing encapsulated CRL data.

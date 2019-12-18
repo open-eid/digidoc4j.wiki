@@ -59,7 +59,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 * [DDOC specification](http://www.id.ee/public/DigiDoc_format_1.3.pdf)
 
 # Requirements
-* Java **8** (since version 4.0.0.RC1)
+* Java **8** (since version 4.0.0-RC.1)
 * Internet access to external verification services
  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
  * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml

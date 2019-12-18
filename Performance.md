@@ -10,7 +10,7 @@ Values in the test results are in milliseconds:
 # Performance tests results
 **Last run in 11.12.2019**
 
-| Test (Test in Code)|Conditions|4.0.0.RC1<br/>11.12.2019|3.3.0<br/>21.08.2019|3.2.0<br/>17.06.2019|3.1.1<br/>11.04.2019| 3.1.0<br/>04.03.2019 | 3.0.0<br/>18.11.2018 | 2.1.1<br/>18.11.2018 | 2.1.0<br/>18.11.2018 |
+| Test (Test in Code)|Conditions|4.0.0-RC.1<br/>11.12.2019|3.3.0<br/>21.08.2019|3.2.0<br/>17.06.2019|3.1.1<br/>11.04.2019| 3.1.0<br/>04.03.2019 | 3.0.0<br/>18.11.2018 | 2.1.1<br/>18.11.2018 | 2.1.0<br/>18.11.2018 |
 |------------------------------------|---------|--------------|--------------|---------------------|---------------------|--------------------|--------------------|----------------------|----------------------|
 | Validate Bdoc-TM (validateTestBDocTmSignatures)|  1000 samples  in 1 thread | Average 28 ms (Max 101 ms) | Average 28 ms (Max 95 ms) | Average 28 ms (Max 109 ms) | Average 29 ms (Max 92 ms)|Average 38 ms (Max 105 ms)| Average 28 ms (Max 1,431 ms)| Average 31 ms (Max 55 ms)| Average 38 ms (Max 1,374 ms)|
 | Validate ASiC-E (validateTestAsiceSignatures)|  1000 samples  in 1 thread | Average 38 ms (Max 110 ms) | Average 29 ms (Max 84 ms) | Average 29 ms (Max 81 ms) | Average 30 ms (Max 104 ms) |Average 38 ms (Max 92 ms)| Average 21 ms (Max 73 ms)| Average 29 ms (Max 43 ms)| Average 31 ms (Max 48 ms)|
