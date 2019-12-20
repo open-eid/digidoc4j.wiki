@@ -120,8 +120,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 ## Using a YAML file for configuration
 * It is possible to configure DigiDoc4j using digidoc4j.yaml file (in addition to setting parameters in the Configuration class)
 * "TEST" mode tries to find digidoc4j-test.yaml file first; if no such file is found, digidoc4j.yaml file is used
-* If you are using only BDoc/ASIC containers (creation and validation), then there are no mandatory parameters
-* If you are creating and validating old legacy DDoc containers, then the certificates must be specified. Use the default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file which contains the minimum required configuration for opening DDoc containers. Note that the default configuration contains both production and test certificates.
+* Default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file contains the minimum required configuration. Note that the default configuration contains both production and test certificates for DDOC.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
 ## How to configure logging?
@@ -183,7 +182,7 @@ configuration.setSslTruststoreType("PKCS12");
 Additionally, SSL settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setSsl*For()` methods which take the type of the connection as their first argument. SSL configuration for specific connection types overrides the generic SSL configuration (if present).
 
 ### TSL SSL truststore
-The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of all the the server certificates of each European country's servers that serve their trust lists over a secure connection, including the CA certificate of the server certificate of the server that serves the LOTL itself.
+The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's TSL providers that serve their trust lists over a secure connection. The truststore also includes the CA certificate for the EU list of the lists (LOTL).
 
 When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include default TSL SSL truststore configuration** in his/her custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate digidoc4j-test.yaml can be used without the need to explicitly configure any TSL SSL truststore.*
 
