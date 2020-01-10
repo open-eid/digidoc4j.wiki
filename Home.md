@@ -3,8 +3,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 
 # Features
 * Creating BDOC, ASiC-E containers
-* Validating BDOC, ASiC-E and DDOC containers
-* Creating, signing, timestamping and validating ASiC-S containers
+* Validating BDOC, ASiC-E, ASIC-S and DDOC containers
 * Creating and validating detached XadES
 
 # How to use it
