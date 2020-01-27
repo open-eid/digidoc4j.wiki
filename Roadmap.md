@@ -1,11 +1,8 @@
-# 3.2.0 - end of June
-* SignatureFinalizer optimization analysis and possibly fix
-* Bugfixes and improvements
+# 4.4.0 - February
+* Base library updates
+* Logging cleanup
 
 
-# 3.3.0 - end of October
-* [deleteTmpFile analysis and possibly fix](https://github.com/open-eid/digidoc4j/issues/62)
-* TLS certificate handling
-* [Use streams on digest calculation analysis and possible fix](https://github.com/open-eid/digidoc4j/issues/54)
-* [E-seal check](https://github.com/open-eid/digidoc4j/issues/49)
-* Bugfixes
+# 3.3.1 - February
+* Fix for creating LT level signature without OCSP
+* Base library updates
