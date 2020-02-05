@@ -1,12 +1,12 @@
 # 4.X.X (Master branch)
 
-## 4.1.0 - September
+## 4.1.0 - September 2020
 
-## 4.0.0 - February
+## 4.0.0 - February 2020
 * Base library updates
 * Logging cleanup
 
-## 4.0.0 RC1 - December
+## 4.0.0 RC1 - December 2019
 
 **4.0.0-RC.1 introduces breaking changes compared to 3.x.x version.**
 * Required minimum Java version increased to 8
@@ -21,7 +21,7 @@
 
 **No further updates are currently planned for 3.x.x branch.**
 
-## 3.3.1 - February
+## 3.3.1 - February 2020
 
 * Fix for creating LT level signature without OCSP
 * Removal of system information being exposed via User-Agent (zip comments and request headers)
