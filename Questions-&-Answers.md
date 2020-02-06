@@ -21,7 +21,11 @@ In the [external signing example](https://github.com/open-eid/digidoc4j/wiki/Exa
 
 In the same [external signing example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web), the `signDataSomewhereRemotely` method should calculate digest of the signable data using the provided hash algorithm and call the `hwcrypto.js` [sign method](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#sign) that returns a [signature](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#signature) object (in hex) that must be turned into a byte array. This can also be done by using `DatatypeConverter.parseHexBinary(signatureInHex);` [for example](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/java/ee/sk/hwcrypto/demo/signature/FileSigner.java#L69). You could then rename the `signDataSomewhereRemotely` method to `signDataInBrowser` instead.
 
-**NB:** DigiDoc4j hwcrypto demo outdated and is waiting for a pending update.
+**When implementing hwcrypto take care that user can not initiate the signing process several times (click repeatedly on sign button).** This can result in failure of signature creation as dataToSign is generated for each click and they get out of sync between hwcrypto and digidoc4j: 
+`WARN org.digidoc4j.impl.asic.xades.XadesSigningDssFacade - Signing document in DSS eu.europa.esig.dss.DSSException: Cryptographic signature verification has failedfailed:Cryptographic signature verification has failed / Certificate #1: Signature verification failed`
+
+
+**NB:** DigiDoc4j hwcrypto demo is outdated and is pending update.
 
 The Web signing front-end (JavaScript) functionality can be tested on the [hwcrypto.js demo page](https://open-eid.github.io/hwcrypto.js/sign.html). Take a look at an [example of signing with JavaScript](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L118).
 
