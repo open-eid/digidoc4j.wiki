@@ -21,8 +21,10 @@ In the [external signing example](https://github.com/open-eid/digidoc4j/wiki/Exa
 
 In the same [external signing example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web), the `signDataSomewhereRemotely` method should calculate digest of the signable data using the provided hash algorithm and call the `hwcrypto.js` [sign method](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#sign) that returns a [signature](https://github.com/open-eid/hwcrypto.js/wiki/ModernAPI#signature) object (in hex) that must be turned into a byte array. This can also be done by using `DatatypeConverter.parseHexBinary(signatureInHex);` [for example](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/java/ee/sk/hwcrypto/demo/signature/FileSigner.java#L69). You could then rename the `signDataSomewhereRemotely` method to `signDataInBrowser` instead.
 
-**When implementing hwcrypto take care that user can not initiate the signing process several times (click repeatedly on sign button).** This can result in failure of signature creation as dataToSign is generated for each click and they get out of sync between hwcrypto and digidoc4j: 
-`WARN org.digidoc4j.impl.asic.xades.XadesSigningDssFacade - Signing document in DSS eu.europa.esig.dss.DSSException: Cryptographic signature verification has failedfailed:Cryptographic signature verification has failed / Certificate #1: Signature verification failed`
+**NB! When using hwcrypto.js for signing, special care must be taken to prevent the user from being able to re-initiate the signing process before the previous invocation of the process has been completed - for example, by clicking the "sign" button repeatedly.** This may result in failure of signature creation as new `dataToSign` instance is generated for each click and they get out of sync between hwcrypto and DigiDoc4j, possibly resulting in the following log message:
+```
+WARN org.digidoc4j.impl.asic.xades.XadesSigningDssFacade - Signing document in DSS eu.europa.esig.dss.DSSException: Cryptographic signature verification has failedfailed:Cryptographic signature verification has failed / Certificate #1: Signature verification failed
+```
 
 
 **NB:** DigiDoc4j hwcrypto demo is outdated and is pending update.
@@ -128,11 +130,82 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
 
 ## How to configure logging?
-* Following artifacts are used by Digidoc4J library for producing a log:
-  * The Simple Logging Facade for Java (SLF4J)
-  * logback-classic as the underlying logging framework
-* The configuration file logback.xml must be defined; read more [about configuring logback from here](https://logback.qos.ch/manual/configuration.html).
-* In order to drive logging of validation results, the configuration context is supplemented with a configuration parameter called "PrintValidationReport". This flag controls whether to print validation report result into dedicated log stream. By default this is inactive for "PROD" mode and active for "TEST" mode. Use configuration.setPrintValidationReport method or "PRINT_VALIDATION_REPORT" parameter in "yaml" file to change this behaviour.
+For logging, DigiDoc4j uses SLF4J ([Simple Logging Facade for Java](http://www.slf4j.org/)). Any dependencies of specific logging frameworks (namely **logback**) have been removed from the library since version 4.0.0. This means that in order to get DigiDoc4j to log anything, a binding to a specific logging framework of choice must end up in the classpath.
+
+In order to drive logging of validation results, the configuration context is supplemented with a configuration parameter called "PrintValidationReport". This flag controls whether to print validation report result into dedicated log stream. By default this is inactive for "PROD" mode and active for "TEST" mode. Use configuration.setPrintValidationReport method or "PRINT_VALIDATION_REPORT" parameter in "yaml" file to change this behaviour.
+
+### Examples of providing logging frameworks by driving application
+
+#### Logback
+In order to use logback with DigiDoc4j, the driving application must include the following dependencies:
+* **ch.qos.logback:logback-classic**
+* **ch.qos.logback:logback-core**
+
+For example:
+```XML
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-classic</artifactId>
+    <version>1.2.3</version>
+</dependency>
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-core</artifactId>
+    <version>1.2.3</version>
+</dependency>
+```
+Additionally, a configuration file such as `logback.xml` must be available in the classpath. More information about configuring logback can be found [here](https://logback.qos.ch/manual/configuration.html).
+
+#### Log4j
+In order to use log4j with DigiDoc4j, the driving application must include the following dependencies:
+* **org.slf4j:slf4j-log4j12**
+* **log4j:log4j**
+
+For example:
+```XML
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+    <version>1.7.26</version>
+</dependency>
+<dependency>
+    <groupId>log4j</groupId>
+    <artifactId>log4j</artifactId>
+    <version>1.2.17</version>
+</dependency>
+```
+Additionally, a configuration file such as `log4j.properties` must be available in the classpath. More information about configuring log4j can be found [here](http://logging.apache.org/log4j/1.2/manual.html).
+
+#### Log4j2
+In order to use Log4j 2 with DigiDoc4j, the driving application must include the following dependencies:
+* **org.apache.logging.log4j:log4j-api**
+* **org.apache.logging.log4j:log4j-core**
+* **org.apache.logging.log4j:log4j-slf4j-impl**
+
+For example:
+```XML
+<dependency>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-api</artifactId>
+    <version>2.13.0</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-core</artifactId>
+    <version>2.13.0</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.logging.log4j</groupId>
+    <artifactId>log4j-slf4j-impl</artifactId>
+    <version>2.13.0</version>
+</dependency>
+```
+Additionally, a configuration file written in either XML, JSON, YAML or properties format must be present in the classpath. More information about configuring Log4j 2 can be found [here](https://logging.apache.org/log4j/2.x/manual/configuration.html).
+
+### Logging before 4.0.0
+Before DigiDoc4j version 4.0.0, **logback** dependencies were included in the library by default. This means that there is no need to include any logging dependencies explicitly when using older versions. Only the logback configuration file must be provided.
+
+Alternatively, the transitive dependancies **ch.qos.logback:logback-classic** and **ch.qos.logback:logback-core** could be [excluded](http://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html) from DigiDoc4j and then another logging framework of choice provided as described above.
 
 ## Which file extension to use?
 * If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
@@ -194,6 +267,17 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * specific server certificates of trusted servers
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
+
+## Custom data loaders (since version 4.0.0-RC.1)
+In the light of the enforcement of SSL certificates validation, DigiDoc4j version **4.0.0-RC.1** also added the possibility to provide custom data loaders for various operations - **loading TSL**, making **timestamp** and **OCSP requests** - in order to make it possible to bypass and/or enhance the default behaviour.
+
+Version **4.0.0**, which fixed the issue of redirects not being followed when accessing AIA certificate sources, also added the possibility to provide a custom data loader for **accessing AIA certificate sources**.
+
+Providing custom data loaders is done via [**DataLoaderFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/DataLoaderFactory.java) interface whose implementations can be registered in the **Configuration** object via the following methods:
+* `setTslDataLoaderFactory(DataLoaderFactory)` for loading TSL
+* `setTspDataLoaderFactory(DataLoaderFactory)` for making timestamp requests
+* `setOcspDataLoaderFactory(DataLoaderFactory)` for making OCSP requests
+* `setAiaDataLoaderFactory(DataLoaderFactory)` for accessing AIA certificate sources
 
 ## Getting an ExceptionInInitializerError because of incompatible BouncyCastle version (since version 4.0.0-RC.1)
 Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.
