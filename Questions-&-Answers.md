@@ -259,7 +259,7 @@ configuration.setSslTruststoreType("PKCS12");
 Additionally, SSL settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setSsl*For()` methods which take the type of the connection as their first argument. SSL configuration for specific connection types overrides the generic SSL configuration (if present).
 
 ### TSL SSL truststore
-The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's TSL providers that serve their trust lists over a secure connection. The truststore also includes the CA certificate for the EU list of the lists (LOTL).
+The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's national Trusted List providers that serve their lists over a secure connection. The truststore also includes the CA certificate for the EU List of Trusted Lists (LOTL) itself.
 
 When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include default TSL SSL truststore configuration** in his/her custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate digidoc4j-test.yaml can be used without the need to explicitly configure any TSL SSL truststore.*
 
@@ -267,6 +267,17 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * specific server certificates of trusted servers
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
+
+#### Updating TSL SSL truststore
+
+When using the default truststore that comes with DigiDoc4j, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used.
+
+An example of generating a _PKCS12_ truststore with password _changeit_ from the EU LOTL containing the CA (or the certificate itself if no CA is available) of each national Trusted List provider (and EU LOTL provider itself) who serve their content over a secure connection:
+```bash
+java -jar tls-truststore-generator-1.0.0.jar --lotl-url https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml --follow-redirects --extract-from-chain ca-or-cert --type PKCS12 --password changeit --out /path/to/tsl_ssl_truststore.p12
+```
+
+More information about how to use the command line tool can be found [here](https://github.com/open-eid/tls-truststore-generator/blob/master/README.md).
 
 ## Custom data loaders (since version 4.0.0-RC.1)
 In the light of the enforcement of SSL certificates validation, DigiDoc4j version **4.0.0-RC.1** also added the possibility to provide custom data loaders for various operations - **loading TSL**, making **timestamp** and **OCSP requests** - in order to make it possible to bypass and/or enhance the default behaviour.
