@@ -9,9 +9,6 @@ cd digidoc4j
 mvn clean package
 ```
 
-User stories are described in 
-[Pivotal tracker](https://www.pivotaltracker.com/s/projects/1110130).
-
 API is available via [JavaDoc](http://open-eid.github.io/digidoc4j/).
 
 To run tests:
