@@ -39,7 +39,7 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`, `setOcspSource`
  * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
 * It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
- * If you are using test mode, then it is not possible to sign with production ID cards. Only test ID cards or demo MID numbers can be used in test mode. (since version 4.0.0-RC.1)
+ * If you are using test mode, then it is not possible to sign with production ID cards or production Mobile-ID. Only test ID cards or demo Mobile-ID numbers can be used in test mode. (since version 4.0.0-RC.1)
  * You have to upload your test ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
  * The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card in test mode
 
