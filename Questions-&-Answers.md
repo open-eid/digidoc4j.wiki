@@ -268,6 +268,8 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
+Estonian TSL certificate will expire on August 5, 2020. It is possible to update truststore manually or download newest truststore from: 
+[tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) 
 #### Updating TSL SSL truststore
 
 When using the default truststore that comes with DigiDoc4j, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used.
