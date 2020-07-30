@@ -268,11 +268,11 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
-Estonian TSL certificate will expire on August 5, 2020. It is possible to update truststore manually or download newest truststore from: 
-[tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) 
+**NB! Digidoc4j 4.X.X users. Estonian TSL SSL certificate will expire on August 5, 2020.** There will be 3 months transition period where certificate from ["Let's Encrypt Authority X3"](https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem) is used. After three months period certificate from ["DigiCert SHA2 High Assurance Server CA"](https://cacerts.digicert.com/DigiCertSHA2HighAssuranceServerCA.crt.pem) will be used. Those who use custom TSL SSL truststore need to update their truststore with "Let's Encrypt Authority X3" certificate before 5th of August if that certificate is not already present. Before the end of the transition period "DigiCert SHA2 High Assurance Server CA" must be added to the TSL SSL truststore or Digidoc4j will not be able to load Estonian TSL. The updated truststore is also available in [here: tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) 
+
 #### Updating TSL SSL truststore
 
-When using the default truststore that comes with DigiDoc4j, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used.
+When using the default truststore that comes with DigiDoc4j, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used. This tool gathers currently used certificates from TSL. For adding certificates proactively keytool or similar can be used.
 
 An example of generating a _PKCS12_ truststore with password _changeit_ from the EU LOTL containing the CA (or the certificate itself if no CA is available) of each national Trusted List provider (and EU LOTL provider itself) who serve their content over a secure connection:
 ```bash
