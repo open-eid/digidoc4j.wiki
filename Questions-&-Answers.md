@@ -39,14 +39,14 @@ If you get an error "Signature does not contain OCSP response" (OCSPRequestFaile
  * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`, `setOcspSource`
  * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
 * It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
- * If you are using test mode, then it is not possible to sign with production ID cards or production Mobile-ID. Only test ID cards or demo Mobile-ID numbers can be used in test mode. (since version 3.1.0)
- * You have to upload your test ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
+ * If you are using **TEST **mode, then it is not possible to sign with production ID cards or production Mobile-ID. Only test ID cards or demo Mobile-ID numbers can be used in test mode. (since version 3.1.0)
+ * You have to upload your TEST ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
  * The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card/Mobile-ID in TEST mode.
 
 ## How to test with ID card?
 * If you want to test with your production ID card then you have to test in the production (PROD) mode.
 * If you want to test in the TEST mode, then you have to use test ID cards.
-* It is not possible to test in the test mode using production ID cards (since version 3.1.0).
+* It is **NOT** possible to test in the **TEST ** mode using production ID cards (since version 3.1.0).
 * The test TSL does not contain production certificates so it is not possible to create a signature with production ID card in the test mode.
 * [Here's an example of accessing smart card](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#signing-with-a-smart-card-or-other-hardware-module-using-pkcs11) on your device to sign with a physical ID card.
 
@@ -79,21 +79,25 @@ The certificate used to sign this token is not found or not valid!
 
 
 ## How to sign with Estonian Mobile ID?
-It is possible to sign BDOC and ASIC-E containers with Mobile ID DigiDoc Service by using two step external signing process.
+It is possible to sign BDOC and ASIC-E containers with Mobile ID by using two step external signing process.
 
+* You need to have a contract with SK ID Solutions AS to use Mobile-ID.
+* See [MID documentation](https://github.com/SK-EID/MID) for MID endpoints specifics.
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
-* Here's an [example project](https://github.com/open-eid/mID_DigiDoc4J_demo) of using Mobile ID DigiDoc Service
-* Signer's certificate can be retrieved by using DigiDocService GetMobileCertificate request
-* Digest can be signed using MobileIdService MobileSignHash and GetMobileSignHashStatusRequest requests
-* DigiDocService can be used with the following steps:
- 1. Get the Mobile ID user's signer certificate (`GetMobileCertificate` request in DigiDocService)
+
+* MID can be used with the following steps:
+ 1. Get the Mobile ID user's signer certificate from MID
  2. Create a container to be signed (using `ContainerBuilder`)
  3. Calculate digest to be signed (from `dataToSign.getDataToSign()`)
- 4. Sign the digest with Mobile ID (using MobileSignHash and GetMobileSignHashStatusRequest requests in MobileIdService)
+ 4. Sign the digest with Mobile ID
  5. Finalize the signature (`dataToSign.finalize(signatureValue)`)
  6. Add the signature to the container (`container.addSignature(signature)`)
-* See the full [DigiDocService specification](http://sk-eid.github.io/dds-documentation/api/api_docs/#digital-signature-api), [DigiDocService WSDL](https://tsp.demo.sk.ee/dds_literal.wsdl) and [MobileIdService WSDL](https://digidocservice.sk.ee/v2/mid.wsdl)
-* You need to request separate permissions from SK (Sertifitseerimiskeskus) to access the GetMobileCertificate `MobileSignHash` and `GetMobileSignHashStatusRequest` services. These two calls need special permissions in addition to the rest of the Mobile ID access.
+
+## How to test with Mobile-ID
+* If you want to test with your production Mobile-ID then you have to test in the production (PROD) mode.
+* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO). 
+* It is **NOT ** possible to test in the **TEST ** mode using production Mobile-ID (since version 3.1.0).
+
 
 ## Using DDoc containers in multi-threaded environment
 Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has the same problems that using jDigidoc has in multi-threaded environment. DigiDoc4j has solved most of those issues internally, but it is highly recommended to use a different temporary directory for each DDoc container, especially when opening existing containers.
