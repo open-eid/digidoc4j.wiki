@@ -383,6 +383,8 @@ It is possible accept signatures (and certificates) only from particular countri
 
 For example, it is possible to trust signatures only from these three countries: Estonia, Latvia and France, and skip all other countries. The filtering can be done in Java code or in YAML configuration.
 
+When using **TEST mode**, Digidoc4j uses TEST LOTL which uses country code **EE_T** for Estonia. If you have set specific countries to be allowed then signature finalization will fail in TEST mode.
+
 ```java
 // Filtering trusted territories in Java
 configuration.setTrustedTerritories("EE", "LV", "FR");
