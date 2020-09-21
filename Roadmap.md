@@ -1,6 +1,9 @@
 # 4.X.X (Master branch)
 
-## 4.1.0 - September 2020
+## 4.2.0 - February 
+
+## 4.1.0 - November 2020
+* DSS 5.7
 
 ## 4.0.0 - February 2020
 * Base library updates
