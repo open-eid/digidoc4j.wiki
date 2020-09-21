@@ -1,9 +1,14 @@
+NB! Roadmap is information purposes only! Subject to change without prior notice.
+
 # 4.X.X (Master branch)
 
 ## 4.2.0 - February 2021
+* Bug fixes
+* Base library updates
 
 ## 4.1.0 - November 2020
 * DSS 5.7
+* Base library updates
 
 ## 4.0.0 - February 2020
 * Base library updates
