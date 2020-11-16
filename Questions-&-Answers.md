@@ -1,5 +1,11 @@
 # Questions & Answers
 
+## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
+TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
+
+**NB! from 16.11.2020 new TEST of SK OCSP RESPONDER 2020 is introduced for http://demo.sk.ee/ocsp**
+This means that digidoc4j-test.yaml must be updated and used for validating BDOC containers. Following parameter with values must be added: `ALLOWED_OCSP_RESPONDERS_FOR_TM: TEST of SK OCSP RESPONDER 2011, TEST of EID-SK 2016 OCSP RESPONDER 2018, TEST of SK OCSP RESPONDER 2020`
+
 ## Unable to load the LOTL: content is empty error
 EU is in process of changing the location of member states trust providers List of Trusted Lists (LOTL). This list is essential for creating and validating signatures with Digidoc4j. The reason for this error may be that your current Digidoc4j integration uses the **old location** (https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) for the before mentioned LOTL and it is not available anymore. To solve the problem Digidoc4j needs to be pointed to the **correct location: https://ec.europa.eu/tools/lotl/eu-lotl.xml**.
 
