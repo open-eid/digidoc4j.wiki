@@ -1,7 +1,7 @@
 # Questions & Answers
 
 ## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
-TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
+TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be [used](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration) and updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
 
 **NB! from 16.11.2020 new TEST of SK OCSP RESPONDER 2020 is introduced for http://demo.sk.ee/ocsp**
 This means that digidoc4j-test.yaml must be updated and used for validating BDOC containers. Following parameter with values must be added: `ALLOWED_OCSP_RESPONDERS_FOR_TM: TEST of SK OCSP RESPONDER 2011, TEST of EID-SK 2016 OCSP RESPONDER 2018, TEST of SK OCSP RESPONDER 2020`
@@ -134,7 +134,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 
 ## Using a YAML file for configuration
-* It is possible to configure DigiDoc4j using digidoc4j.yaml file (in addition to setting parameters in the Configuration class)
+* It is possible to configure DigiDoc4j using digidoc4j.yaml file (in addition to setting parameters in the Configuration class). Always take version specific digidoc4j.yaml from Github as base, some parameters are mandatory by version.
 * "TEST" mode tries to find digidoc4j-test.yaml file first; if no such file is found, digidoc4j.yaml file is used
 * Default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file contains the minimum required configuration. Note that the default configuration contains both production and test certificates for DDOC.
 * This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
