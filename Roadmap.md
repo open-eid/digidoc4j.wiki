@@ -6,7 +6,10 @@ NB! Roadmap is information purposes only! Subject to change without prior notice
 * Bug fixes
 * Base library updates
 
-## 4.1.0 - November 2020
+## 4.1.0 - January 2021
+* Feedback from RC1
+
+## 4.1.0 RC1 - November 2020
 * DSS 5.7
 * Base library updates
 
