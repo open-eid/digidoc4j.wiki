@@ -71,10 +71,12 @@ Values in the test results are in milliseconds:
 
 In versions 2.1.1 and prior logging level must be at least INFO, otherwise DDOC validation is much slower.
 
-Performance tests are run in an Jenkins Linux VM environment with the following parameters:
-Intel(R) Xeon(R) CPU E5-2650L v3 @ 1.80GHz 8 virtual cores with 4GB RAM.
+
 
 # Descriptions of tests
+
+Performance tests are run in an Jenkins Linux VM environment with the following parameters:
+Intel(R) Xeon(R) CPU E5-2650L v3 @ 1.80GHz 8 virtual cores with 4GB RAM.
 
 * Validate Bdoc-TM : Validation of one small BDOC container with one LT_TM signature.
 * Validate ASiC-E : Validation of one small ASiC-E container with one LT signature.
