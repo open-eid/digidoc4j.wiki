@@ -47,7 +47,7 @@ In order to investigate possibilities one can use OpenSC tools, for example:
 
 Example how to create and sign BDOC container in testing environment: 
 
-`java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in test.bdoc -add dds_acrobat.pdf application/pdf -pkcs11 /usr/local/lib/opensc-pkcs11.so 22975 1`
+`java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "test.bdoc" -add "dds_acrobat.pdf" "application/pdf" -pkcs11 "/usr/local/lib/opensc-pkcs11.so" "22975" "1"`
 
 ### Creating multiple signed containers
 
