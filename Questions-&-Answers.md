@@ -35,7 +35,7 @@ WARN org.digidoc4j.impl.asic.xades.XadesSigningDssFacade - Signing document in D
 
 **NB:** DigiDoc4j hwcrypto demo is outdated and is pending update.
 
-The Web signing front-end (JavaScript) functionality can be tested on the [hwcrypto.js demo page](https://open-eid.github.io/hwcrypto.js/sign.html). Take a look at an [example of signing with JavaScript](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L118).
+Take a look at an [example of signing with JavaScript](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L118).
 
 ## If OCSP request has failed
 If you get an error "Signature does not contain OCSP response" (OCSPRequestFailedException), then most likely your OCSP requests are not configured properly.
