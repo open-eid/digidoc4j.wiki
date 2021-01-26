@@ -117,8 +117,7 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 ## How to clear TSL cache?
 * If you discover that the trusted certificates (like root CA, Timestamp etc) are not updated, then it might help to clear TSL cache.
-* TSL is cached in two locations in the temp directory set with the `java.io.tmpdir` property:
- * `java.io.tmpdir/dss-cache-tsl`
+* TSL is cached in the temp directory set with the `java.io.tmpdir` property:
  * `java.io.tmpdir/digidoc4jTSLCache`
 * Depending on your operating system, the default `java.io.tmpdir` property may point to
  * `/tmp` on **Linux** (`/tmp/dss-cache-tsl` and `/tmp/digidoc4jTSLCache`)
