@@ -273,8 +273,9 @@ When using **custom digidoc4j.yaml** configuration file and needing to use the d
 
 This can also be done programmatically through `Configuration` object:
 ```Java
-configuration.setTslKeyStoreLocation("path/to/custom/tsl/keystore.p12");
-configuration.setTslKeyStorePassword("custom-tsl-keystore-password");
+configuration.setSslTruststorePathFor(ExternalConnectionType.TSL, "path/to/custom/ssl/truststore.p12");
+configuration.setSslTruststorePasswordFor(ExternalConnectionType.TSL, "custom-ssl-truststore-password");
+configuration.setSslTruststoreTypeFor(ExternalConnectionType.TSL,"PKCS12");
 ```
 
 In case of needing to create a custom TSL SSL truststore (or really any SSL truststore for any connection types), one can populate the truststore with either (depending on one's needs):
