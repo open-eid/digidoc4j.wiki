@@ -271,12 +271,18 @@ The server certificate of the Estonian trust list is not trusted by the default 
 
 When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include default TSL SSL truststore configuration** in his/her custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate digidoc4j-test.yaml can be used without the need to explicitly configure any TSL SSL truststore.*
 
+This can also be done programmatically through `Configuration` object:
+```Java
+configuration.setTslKeyStoreLocation("path/to/custom/tsl/keystore.p12");
+configuration.setTslKeyStorePassword("custom-tsl-keystore-password");
+```
+
 In case of needing to create a custom TSL SSL truststore (or really any SSL truststore for any connection types), one can populate the truststore with either (depending on one's needs):
 * specific server certificates of trusted servers
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
-**NB! Digidoc4j 4.X.X users. Current estonian TSL SSL certificate from ["Let's Encrypt Authority X3"](https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem) will be replaced with certificate from ["DigiCert SHA2 High Assurance Server CA"](https://cacerts.digicert.com/DigiCertSHA2HighAssuranceServerCA.crt.pem) in January 17th, the latest. **Digidoc4j needs to be updated to 4.0.2 or greater version!** Those who use custom TSL SSL truststore need to update their truststore with "DigiCert SHA2 High Assurance Server CA" or Digidoc4j will not be able to load Estonian TSL. The updated truststore is also available in [here: tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12), you can find the password for truststore [in example digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml)
+**NB! Digidoc4j 4.X.X users.** Old estonian TSL SSL certificate from ["Let's Encrypt Authority X3"](https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem) was replaced with certificate from ["DigiCert SHA2 High Assurance Server CA"](https://cacerts.digicert.com/DigiCertSHA2HighAssuranceServerCA.crt.pem) in January 17th. **Digidoc4j needs to be updated to 4.0.2 or greater version!** Those who use custom TSL SSL truststore need to update their truststore with "DigiCert SHA2 High Assurance Server CA" or Digidoc4j will not be able to load Estonian TSL. The updated truststore is also available in [here: tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12), you can find the password for truststore [in example digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml)
 
 #### Updating TSL SSL truststore
 
