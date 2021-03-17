@@ -3,7 +3,7 @@
 ## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
 TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be [used](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration) and updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
 
-**NB! from 16.11.2020 new TEST of SK OCSP RESPONDER 2020 is introduced for http://demo.sk.ee/ocsp**
+**NB! new TEST of SK OCSP RESPONDER 2020 was introduced 16.11.2020 for http://demo.sk.ee/ocsp**
 This means that digidoc4j-test.yaml must be updated and used for validating BDOC containers. Following parameter with values must be added: `ALLOWED_OCSP_RESPONDERS_FOR_TM: TEST of SK OCSP RESPONDER 2011, TEST of EID-SK 2016 OCSP RESPONDER 2018, TEST of SK OCSP RESPONDER 2020`
 
 ## Unable to load the LOTL: content is empty error
@@ -67,7 +67,7 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 * See the [performance tests results](https://github.com/open-eid/digidoc4j/wiki/Performance) of the library's operation times.
 
 ## How to add trust for new EU TSL signing certificates?
-Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://ec.europa.eu/information_society/policy/esignature/trusted-list/) published by the European Commission.
+Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://webgate.ec.europa.eu/tl-browser/#/tl/EU) published by the European Commission.
 
 DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
 
@@ -119,10 +119,10 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 * If you discover that the trusted certificates (like root CA, Timestamp etc) are not updated, then it might help to clear TSL cache.
 * TSL is cached in the temp directory set with the `java.io.tmpdir` property: `java.io.tmpdir/digidoc4jTSLCache`
 * Depending on your operating system, the default `java.io.tmpdir` property may point to
- * `/tmp` on **Linux** (`/tmp/dss-cache-tsl` and `/tmp/digidoc4jTSLCache`)
- * `C:\Users\_admin_\AppData\Local\Temp\` i.e. `%TEMP%` on **Windows** (`%TEMP%\dss-cache-tsl` and `%TEMP%\digidoc4jTSLCache`)
+ * `/tmp/digidoc4jTSLCache` on **Linux**
+ * `C:\Users\_admin_\AppData\Local\Temp\digidoc4jTSLCache` i.e. `%TEMP%` on **Windows**
  * Somewhere obscure like `/var/folders/_4/8979h_s11kvbylb3d5p_fydm0000gn/T/` on **OSX**.
-* Just delete all the files stored in the two directories
+* Just delete all files stored in the directories
 
 ## Getting an error while trying to test
 * If you get an error like this `java.io.FileNotFoundException: test-tsl/trusted-test-mp.sha2` (or `trusted-test-mp.xml`)
@@ -283,7 +283,7 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
-**NB! Digidoc4j 4.X.X users.** Old estonian TSL SSL certificate from ["Let's Encrypt Authority X3"](https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem) was replaced with certificate from ["DigiCert SHA2 High Assurance Server CA"](https://cacerts.digicert.com/DigiCertSHA2HighAssuranceServerCA.crt.pem) in January 17th. **Digidoc4j needs to be updated to 4.0.2 or greater version!** Those who use custom TSL SSL truststore need to update their truststore with "DigiCert SHA2 High Assurance Server CA" or Digidoc4j will not be able to load Estonian TSL. The updated truststore is also available in [here: tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12), you can find the password for truststore [in example digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml)
+**NB! Digidoc4j 4.X.X users.** Old estonian TSL SSL certificate from ["Let's Encrypt Authority X3"](https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem) was replaced with certificate from ["DigiCert SHA2 High Assurance Server CA"](https://cacerts.digicert.com/DigiCertSHA2HighAssuranceServerCA.crt.pem) in January 17th. **Digidoc4j needs to be updated to 4.0.2 or greater version!** Those who use custom TSL SSL truststore need to update their truststore with "DigiCert SHA2 High Assurance Server CA" or Digidoc4j will not be able to load Estonian TSL. The updated truststore is also available in here: [tsl_truststore.p21](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/ssl/tsl_truststore.p12), you can find the password for truststore [in example digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml)
 
 #### Updating TSL SSL truststore
 
