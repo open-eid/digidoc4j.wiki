@@ -398,7 +398,7 @@ TRUSTED_TERRITORIES: EE, LV, FR
 ```
 
 ### Signing with Finnish, Latvian or Lithuanian cards
-If you would like to create signatures with Finnish, Latvian or Lithuanian tokens, then you have to change the OCSP responder URL. Certification Centre (Sertifitseerimiskeskus) provides a proxy OCSP responder service which proxies Finnish, Latvian and Lithuanian OCSP responders and allows creation of signatures with tokens from those countries. The proxy OCSP responder URL is `http://ocsp.sk.ee/_proxy`.
+If you would like to create signatures with Finnish, Latvian or Lithuanian tokens, then you have to change the OCSP responder URL. SK ID Solutions AS provides a proxy OCSP responder service which proxies Finnish, Latvian and Lithuanian OCSP responders and allows creation of signatures with tokens from those countries. The proxy OCSP responder URL is `http://ocsp.sk.ee/_proxy`.
 
 Estonian OCSP responder is used by default.
 
