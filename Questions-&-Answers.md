@@ -1,5 +1,8 @@
 # Questions & Answers
 
+## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0. 
+It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
+
 ## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
 TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be [used](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration) and updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
 
