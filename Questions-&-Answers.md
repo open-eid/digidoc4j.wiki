@@ -1,6 +1,6 @@
 # Questions & Answers
 
-## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0. 
+## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
 
 ## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
@@ -104,7 +104,7 @@ It is possible to sign BDOC and ASIC-E containers with Mobile ID by using two st
 
 ## How to test with Mobile-ID
 * If you want to test with your production Mobile-ID then you have to test in the production (PROD) mode.
-* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO). 
+* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
 * It is **NOT** possible to test in the **TEST** mode using production Mobile-ID (since version 3.1.0).
 
 
@@ -309,6 +309,45 @@ Providing custom data loaders is done via [**DataLoaderFactory**](https://github
 * `setTspDataLoaderFactory(DataLoaderFactory)` for making timestamp requests
 * `setOcspDataLoaderFactory(DataLoaderFactory)` for making OCSP requests
 * `setAiaDataLoaderFactory(DataLoaderFactory)` for accessing AIA certificate sources
+
+## How to configure Digidoc4j to use proxy servers
+Digidoc4j's default data loaders can be configured to use proxies either via digidoc4j.yaml:
+```YAML
+# HTTP proxy
+HTTP_PROXY_HOST: proxy.host
+HTTP_PROXY_PORT: 1234
+# HTTPS proxy
+HTTPS_PROXY_HOST: proxy.host
+HTTPS_PROXY_PORT: 1234
+```
+Or programmatically through **Configuration** object:
+```Java
+// HTTP proxy
+configuration.setHttpProxyHost("proxy.host");
+configuration.setHttpProxyPort(1234);
+// HTTPS proxy
+configuration.setHttpsProxyHost("proxy.host");
+configuration.setHttpsProxyPost(1234);
+```
+Additionally, proxy settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `set*Proxy*For()` methods which take the type of the connection as their first argument. Proxy configuration for specific connection types overrides the generic proxy configuration (if present).
+
+**NB: If both HTTP (usually TSP and OCSP requests, some trust lists) and HTTPS (European LOTL and most trust lists) connections must be established through proxies, then both HTTP and HTTPS proxy configurations must be present!** The same proxy server can be used for both. For HTTPS, the proxy server must support **HTTP CONNECT** method.
+
+Proxy user and password can be configured either via digidoc4j.yaml:
+```YAML
+HTTP_PROXY_USER: user
+HTTP_PROXY_PASSWORD: password
+```
+Or programmatically through **Configuration** object:
+```Java
+configuration.setHttpProxyUser("user");
+configuration.setHttpProxyPassword("password");
+```
+Additionally, separate configuration for each supported connection type (**TSL**, **OCSP** and **TSP**) is possible by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setHttpProxy*For()` methods which take the type of the connection as their first argument. Configuration for specific connection types overrides the generic proxy configuration (if present).
+
+**NB: Currently the user and password is not separately configurable for HTTP and HTTPS!**
+
+**NB: Currently proxying is not supported by default data loader for accessing AIA certificate sources!**
 
 ## Getting an ExceptionInInitializerError because of incompatible BouncyCastle version (since version 4.0.0-RC.1)
 Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.
