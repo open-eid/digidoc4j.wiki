@@ -242,8 +242,8 @@ Then:
 ## Usage of AIA OCSP for TimeStamp based ASIC-E containers (since release 3.1.0)
 By default Digidoc4J uses OCSP url given in configuration (default is http://ocsp.sk.ee/). It is now possible to use automatic AIA OCSP selection for signatures made with LT or LTA profile. AIA OCSP usage is not possible for LT_TM profile.
 
-To turn on automatic AIA OCSP usage following parameter must be set: `configuration.setPreferAiaOcsp(true);`
-(it is not currently possible to turn the feature on from digidoc4j.yaml)
+To turn on automatic AIA OCSP usage programmatically following parameter must be set: `configuration.setPreferAiaOcsp(true);`
+To turn on automatic AIA OCSP usage through digidoc4j.yaml add `PREFER_AIA_OCSP: true` to the configuration.
 
 AIA OCSP responders for Estonia return the certiface status "GOOD" for certificates that have expired. Digidoc4J checks for certificate expiration prior making the OCSP request, therefor no AIA OCSP requests are made for expired certificates.
 
