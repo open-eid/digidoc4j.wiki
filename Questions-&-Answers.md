@@ -348,7 +348,7 @@ Additionally, separate configuration for each supported connection type (**TSL**
 
 **NB: Currently the user and password is not separately configurable for HTTP and HTTPS!**
 
-**NB: Currently proxying is not supported by default data loader for accessing AIA certificate sources!**
+Proxying is **not supported** by the default data loader for accessing **AIA certificate sources!** In order to access AIA certificate sources via proxies, a custom data loader must be configured to be used for that. More information about using custom data loaders can be read from [above](#custom-data-loaders-since-version-400-rc1). As an example, DSS [CommonsDataLoader](https://github.com/open-eid/sd-dss/blob/master/dss-service/src/main/java/eu/europa/esig/dss/service/http/commons/CommonsDataLoader.java) can be used for more configurability options, including proxy usage. **NB:** different data loaders can affect performance differently!
 
 ## Getting an ExceptionInInitializerError because of incompatible BouncyCastle version (since version 4.0.0-RC.1)
 Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.
