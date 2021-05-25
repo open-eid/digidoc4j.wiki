@@ -20,7 +20,7 @@ You can download the library (`digidoc4j.jar`) and all its dependencies from the
 ## Simple external signing example (e.g. signing in Web)
 This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process (since version 2.0.0):
 
-1. A signature dataset containing the digest of the file(s) to be signed is generated (`DataToSign` object) from the signature parameters and container content, and the dataset is then signed in an “external” service (e.g. Using Mobile ID via DigiDocService).
+1. A signature dataset containing the digest of the file(s) to be signed is generated (`DataToSign` object) from the signature parameters and container content, and the dataset is then signed in an “external” service (e.g. Using Mobile ID or Smart-ID).
 2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method)
 
 ```java
@@ -52,8 +52,8 @@ Signature signature = dataToSign.finalize(signatureValue);
 //Add signature to the container
 container.addSignature(signature);
 
-//Save the container as a .bdoc file
-container.saveAsFile("test-container.bdoc");
+//Save the container as a .asice file
+container.saveAsFile("test-container.asice");
 ```
 
 So what are `getSignerCertSomewhere` and `signDataSomewhereRemotely` methods? `getSignerCertSomewhere` must be implemented to fetch a user certificate used in the signing process and `signDataSomewhereRemotely` method must be implemented to create a signature over the digest of the signable data (via Web plugin, for example). Take a look at [how to integrate DigiDoc4j with Web browsers](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#integrating-with-web-browsers).
@@ -84,8 +84,8 @@ Signature signature = SignatureBuilder.
 //Add the signature to the container
 container.addSignature(signature);
 
-//Save the container as a .bdoc file
-container.saveAsFile("test-container.bdoc");
+//Save the container as a .asice file
+container.saveAsFile("test-container.asice");
 ```
 
 ## Validating a container
@@ -115,7 +115,7 @@ String validationReport = ((ContainerValidationResult) result).getReport();
 
 ## More detailed examples
 ### Creating a new container
-Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers (and opening existing ones). We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container.
+Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers. We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container. By default ASICE container is created. If it is needed to add LT_TM profile signatures to the container you need to specifically set the container type to BDOC as shown in example below.
 
 ```java
 // We can provide configuration. "Configuration.Mode.TEST" should be used for testing.
@@ -124,7 +124,7 @@ Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Creating a BDOC container
 Container container = ContainerBuilder.
-    aContainer("BDOC").  // Specifying container type: "BDOC" or "DDOC". Default is BDOC.
+    aContainer(Container.DocumentType.BDOC).  // Specifying container type: "BDOC" or "ASICE". Default is ASICE.
     withConfiguration(configuration).  // Using our configuration
     withDataFile("testFiles/legal_contract_1.txt", "text/plain").  // Adding a document from a hard drive
     withDataFile(inputStream, "legal_contract_2.txt", "text/plain").  // Adding a document from a stream
@@ -172,7 +172,7 @@ When we need to sign a container externally (in the Web for example) then we nee
 
 First we need to get the certificate that is used in signing the document. That certificate is used in calculating the signable data (containing the digest of the signable file(s)) of the container to be signed.
 
-We also have to specify which digest algorithm is used (SHA-1, SHA-256 etc). Default is SHA-256 for BDoc containers and DDoc containers allow only SHA-1.
+We also have to specify which digest algorithm is used (SHA-256, SHA-512 etc). Default is SHA-256.
 
 ```java
 //Select the certificate with a browser plugin, for example
@@ -201,7 +201,7 @@ SignatureBuilder builder = SignatureBuilder.
 ```
 
 ### Adding technical parameters for a signature
-Here we specify the digest algorithm to be SHA-256, signature profile to be LT_TM (Time-Mark), signature ID to be S0 and X509 certificate used in the signing process.
+Here we specify the digest algorithm to be SHA-512, signature profile to be LT_TM (Time-Mark), signature ID to be S0 and X509 certificate used in the signing process.
 
 The possible signature profiles are:
 * LT - Time-stamp and OCSP confirmation
@@ -216,26 +216,15 @@ X509Certificate signerCert = getSigningCert();
 
 SignatureBuilder builder = SignatureBuilder.
     aSignature(container).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
+    withSignatureDigestAlgorithm(DigestAlgorithm.SHA512).
     withSignatureProfile(SignatureProfile.LT_TM).
-    withSignatureId("S0").
+    withSignatureId("S0"). // We do not recommend setting signature Id by yourself (it should be unique as generated by default).
     withSigningCertificate(signerCert);
 
 //Create the signature
 
 //Add the signature to the container
 container.addSignature(signature);
-```
-
-### Determining signature algorithm
-The default signature digest algorithm is SHA-256 which is a pretty good and secure option.
-
-Older Estonian ID cards support only SHA-224 and would fail with SHA-256. If you are using an Estonian ID card, then it is helpful to determine digest algorithm supported by the card.
-
-A handy method to use for determining the digest algorithm supported by the ID card is `TokenAlgorithmSupport.determineSignatureDigestAlgorithm`. This method looks for the certificate and returns SHA-224 if it belongs to an older Estonian ID card, otherwise it returns SHA-256.
-```java
-X509Certificate certificate = testSignatureToken.getCertificate();
-DigestAlgorithm digestAlgorithm = TokenAlgorithmSupport.determineSignatureDigestAlgorithm(certificate);
 ```
 
 ### Invoking signing with signature token
@@ -249,7 +238,7 @@ PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, p
 Signature signature = SignatureBuilder.
   aSignature(container).
   withSignatureDigestAlgorithm(DigestAlgorithm.SHA256). // Digest algorithm is SHA-256
-  withSignatureProfile(SignatureProfile.LT_TM). // Signature profile is Time-Mark
+  withSignatureProfile(SignatureProfile.LT). // Signature profile is TS and OCSP based
   withSignatureToken(signatureToken). // Use signature token to sign with private key
   invokeSigning(); // Creates a signature with the private key
 
@@ -264,7 +253,7 @@ It is possible to sign directly with a smart card, USB token, HSM or other hardw
 // Using 22975 as pin/password
 // Using slot index 1 (depends on the hardware token).
 // When the client computer has only one smartcard reader then for Estonian ID-cards
-// there are usually two slots available:
+// there are usually two slots available. However, this depends on reader/driver:
 // slot 0 - for authentication (PIN1);
 // slot 1 - for signing (PIN2)
 PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 1);
@@ -292,6 +281,7 @@ boolean isSignatureValid = result.isValid();
 // See the signature validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
+List<DigiDoc4JException> containerErrors = ((ContainerValidationResult) result).getContainerErrors();//Container format errors
 ```
 
 ### Signature details
@@ -362,7 +352,7 @@ If you prefer to create a configuration object yourself, then make sure to pass 
 // Test configuration. Use only a single configuration object for all the containers so operation times would be faster.
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
-// Creating a BDOC container with the test configuration
+// Creating a ASICE container with the test configuration
 Container container = ContainerBuilder.
     withConfiguration(configuration).  // Using our configuration
     build();
@@ -446,7 +436,7 @@ byte[] signableData = dataToSign.getDataToSign();
 
 // You can save the container on disk for later usage. The container doesn't contain any signatures yet.
 // Or you could just serialize the container object
-container.saveAsFile("test-container.bdoc");
+container.saveAsFile("test-container.asice");
 
 // You can save the DataToSign object on disk for later usage. Or you could just serialize it.
 // You can use Apache Commons SerializationUtils for serialization or use the built-in Helper class.
@@ -463,7 +453,7 @@ dataToSign = Helper.deserializer("data-to-sign.bin");
 // You can open the container from the disk
 container = ContainerBuilder.
     aContainer().
-    fromExistingFile("test-container.bdoc").
+    fromExistingFile("test-container.asice").
     build();
 
 // You can finish the signature creation process
@@ -471,7 +461,7 @@ Signature signature = dataToSign.finalize(signatureValue);
 container.addSignature(signature);
 
 // And save the container with the signature on the disk
-container.saveAsFile("test-container.bdoc");
+container.saveAsFile("test-container.asice");
 ```
 The example above demonstrates how to save Container and DataToSign objects on a disk before signature is finalized and how to restore the objects later for finalizing the signature.
 
@@ -513,7 +503,7 @@ byte[] signableData = dataToSign.getDataToSign();
 
 // Saving container to the disk.
 // You can also serialize the container object, but that is less effective.
-container.saveAsFile("test-container.bdoc");
+container.saveAsFile("test-container.asice");
 
 // Serialize signature parameters. Here Apache Commons SerializationUtils class is used.
 byte[] signatureParametersSerialized = SerializationUtils.serialize(dataToSign.getSignatureParameters());
@@ -526,7 +516,7 @@ byte[] signatureValue = signDataSomewhereRemotely(signableData, digestAlgorithm)
 // You can open the container from the disk
 container = ContainerBuilder.
     aContainer().
-    fromExistingFile("test-container.bdoc").
+    fromExistingFile("test-container.asice").
     build();
 
 // Deserialize signature parameters
@@ -540,7 +530,7 @@ Signature signature = signatureFinalizer.finalizeSignature(signatureValue);
 container.addSignature(signature);
 
 // And save the container with the signature on the disk
-container.saveAsFile("test-container.bdoc");
+container.saveAsFile("test-container.asice");
 ```
 #### Quirks of deserialization
 **NB:** On deserialization of any objects created by a security provider (e.g. an implementation of X509Certificate) may result in a different post-deserialization implementation of that object than it was before. On deserialization of such objects, Java uses the first applicable security provider from its list of [registered providers](https://docs.oracle.com/javase/8/docs/api/java/security/Security.html#addProvider-java.security.Provider-).
