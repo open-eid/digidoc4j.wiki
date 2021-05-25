@@ -25,20 +25,20 @@ This is a typical example of signing in the Web where the user provides a certif
 
 ```java
 //Create a container with a text file to be signed
-Container container = ContainerBuilder.
-    aContainer().
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    build();
+Container container = ContainerBuilder
+		.aContainer()
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")
+		.build();
 
 //Get the certificate (with a browser plugin, for example)
 X509Certificate signingCert = getSignerCertSomewhere();
 
 //Get the data to be signed by the user
-DataToSign dataToSign = SignatureBuilder.
-    aSignature(container).
-    withSigningCertificate(signingCert).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
-    buildDataToSign();
+DataToSign dataToSign = SignatureBuilder
+		.aSignature(container)
+		.withSigningCertificate(signingCert)
+		.withSignatureDigestAlgorithm(DigestAlgorithm.SHA256)
+		.buildDataToSign();
 
 //Data to sign contains the signature dataset including the digest of the file(s) that should be signed
 byte[] signableData = dataToSign.getDataToSign();
@@ -64,11 +64,11 @@ This example uses a private key stored on a disk to sign two text files.
 The private key is stored in the file called "signout.p12" which is protected with password "test".
 ```java
 //Create a container with two text files to be signed
-Container container = ContainerBuilder.
-    aContainer().
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    withDataFile("testFiles/legal_contract_2.txt", "text/plain").
-    build();
+Container container = ContainerBuilder
+		.aContainer()
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")
+		.withDataFile("testFiles/legal_contract_2.txt", "text/plain")
+		.build();
 
 //Using the private key stored in the "signout.p12" file with password "test"
 String privateKeyPath = "testFiles/signout.p12";
@@ -76,10 +76,10 @@ char[] password = "test".toCharArray();
 PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
 
 //Create a signature
-Signature signature = SignatureBuilder.
-    aSignature(container).
-    withSignatureToken(signatureToken).
-    invokeSigning();
+Signature signature = SignatureBuilder
+		.aSignature(container)
+		.withSignatureToken(signatureToken)
+		.invokeSigning();
 
 //Add the signature to the container
 container.addSignature(signature);
@@ -93,13 +93,11 @@ It is possible to validate a container to see if the signatures are valid and th
 
 ```java
 // Open an existing container from the file "test-container.asice"
-Container container = ContainerBuilder.
-  aContainer().
-  fromExistingFile("test-container.asice").
-  build();
+Container container = ContainerOpener
+		.open("test-container.asice");
 
 // Validate the container
-ValidationResult result = container.validate();
+ContainerValidationResult result = container.validate();
 
 //Check if the container is valid
 boolean isContainerValid = result.isValid();
@@ -107,10 +105,11 @@ boolean isContainerValid = result.isValid();
 //Get the validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
-List<DigiDoc4JException> containerErrors = ((ContainerValidationResult) result).getContainerErrors();//Container format errors
+List<DigiDoc4JException> containerErrors = result.getContainerErrors();//Container format errors
+List<DigiDoc4JException> containerWarnings = result.getContainerWarnings();
 
 //See the validation report in XML (for debugging only - DO NOT USE YOUR APPLICATION LOGIC ON IT)
-String validationReport = ((ContainerValidationResult) result).getReport();
+String validationReport = result.getReport();
 ```
 
 ## More detailed examples
@@ -123,21 +122,19 @@ Let's create a new container with some data files. We use `ContainerBuilder` for
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Creating a BDOC container
-Container container = ContainerBuilder.
-    aContainer(Container.DocumentType.BDOC).  // Specifying container type: "BDOC" or "ASICE". Default is ASICE.
-    withConfiguration(configuration).  // Using our configuration
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").  // Adding a document from a hard drive
-    withDataFile(inputStream, "legal_contract_2.txt", "text/plain").  // Adding a document from a stream
-    build();
+Container container = ContainerBuilder
+		.aContainer(Container.DocumentType.BDOC)  // Specifying container type: "BDOC" or "ASICE". Default is ASICE.
+		.withConfiguration(configuration)  // Using our configuration
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")  // Adding a document from a hard drive
+		.withDataFile(inputStream, "legal_contract_2.txt", "text/plain")  // Adding a document from a stream
+		.build();
 ```
 
 ### Opening an existing container
 Open a container located in `testFiles/test-container.bdoc`
 ```java
-Container container = ContainerBuilder.
-    aContainer().  //Default is BDOC
-    fromExistingFile("testFiles/test-container.bdoc").
-    build();
+Container container = ContainerOpener
+		.open("testFiles/test-container.bdoc");
 ```
 
 ### Opening a container with more parameters
@@ -148,11 +145,8 @@ Open a DDoc container located in `testFiles/test-container.ddoc` using our confi
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Open container from a file
-Container container = ContainerBuilder.
-    aContainer("DDOC").  // Container type is DDoc
-    withConfiguration(configuration).  // Using our configuration
-    fromExistingFile("testFiles/test-container.ddoc").
-    build();
+Container container = ContainerOpener
+		.open("testFiles/test-container.ddoc", configuration);
 ```
 
 ### Opening container from an input stream
@@ -161,10 +155,8 @@ Container container = ContainerBuilder.
 InputStream inputStream = FileUtils.openInputStream(new File("test-container.bdoc"));
 
 // Open container from a stream
-Container container = ContainerBuilder.
-    aContainer("BDOC").  // Container type is BDoc
-    fromStream(inputStream).
-    build();
+Container container = ContainerOpener
+		.open(inputStream, true); // With big files support enabled
 ```
 
 ### Getting data to sign
@@ -177,11 +169,11 @@ We also have to specify which digest algorithm is used (SHA-256, SHA-512 etc). D
 ```java
 //Select the certificate with a browser plugin, for example
 X509Certificate signingCert = getSignerCertSomewhere();
-DataToSign dataToSign = SignatureBuilder.
-    aSignature(container).
-    withSigningCertificate(signingCert).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
-    buildDataToSign();
+DataToSign dataToSign = SignatureBuilder
+		.aSignature(container)
+		.withSigningCertificate(signingCert)
+		.withSignatureDigestAlgorithm(DigestAlgorithm.SHA256)
+		.buildDataToSign();
 
 // Get the data to be signed
 byte[] signableData = dataToSign.getDataToSign();
@@ -191,13 +183,13 @@ DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm(); // Will retur
 ### Adding signature role
 Here we are creating a signature that is signed on the city of San Pedro, in the state of Puerto Vallarta, with postal code 13456 and in the country of [Val Verde](https://en.wikipedia.org/wiki/Val_Verde_(fictional_country)). The signer has two roles: Manager and Suspicious Fisherman.
 ```java
-SignatureBuilder builder = SignatureBuilder.
-    aSignature(container).
-    withCity("San Pedro").
-    withStateOrProvince("Puerto Vallarta").
-    withPostalCode("13456").
-    withCountry("Val Verde").
-    withRoles("Manager", "Suspicious Fisherman");
+SignatureBuilder builder = SignatureBuilder
+		.aSignature(container)
+		.withCity("San Pedro")
+		.withStateOrProvince("Puerto Vallarta")
+		.withPostalCode("13456")
+		.withCountry("Val Verde")
+		.withRoles("Manager", "Suspicious Fisherman");
 ```
 
 ### Adding technical parameters for a signature
@@ -214,12 +206,12 @@ The possible signature profiles are:
 // Signature certificate used in the signing process
 X509Certificate signerCert = getSigningCert();
 
-SignatureBuilder builder = SignatureBuilder.
-    aSignature(container).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA512).
-    withSignatureProfile(SignatureProfile.LT_TM).
-    withSignatureId("S0"). // We do not recommend setting signature Id by yourself (it should be unique as generated by default).
-    withSigningCertificate(signerCert);
+SignatureBuilder builder = SignatureBuilder
+		.aSignature(container)
+		.withSignatureDigestAlgorithm(DigestAlgorithm.SHA512)
+		.withSignatureProfile(SignatureProfile.LT_TM)
+		.withSignatureId("S0") // We do not recommend setting signature Id by yourself (it should be unique as generated by default).
+		.withSigningCertificate(signerCert);
 
 //Create the signature
 
@@ -235,12 +227,12 @@ char[] password = "test".toCharArray();
 PKCS12SignatureToken signatureToken = new PKCS12SignatureToken(privateKeyPath, password);
 
 //Create a signature
-Signature signature = SignatureBuilder.
-  aSignature(container).
-  withSignatureDigestAlgorithm(DigestAlgorithm.SHA256). // Digest algorithm is SHA-256
-  withSignatureProfile(SignatureProfile.LT). // Signature profile is TS and OCSP based
-  withSignatureToken(signatureToken). // Use signature token to sign with private key
-  invokeSigning(); // Creates a signature with the private key
+Signature signature = SignatureBuilder
+		.aSignature(container)
+		.withSignatureDigestAlgorithm(DigestAlgorithm.SHA256) // Digest algorithm is SHA-256
+		.withSignatureProfile(SignatureProfile.LT) // Signature profile is TS and OCSP based
+		.withSignatureToken(signatureToken) // Use signature token to sign with private key
+		.invokeSigning(); // Creates a signature with the private key
 
 //Add the signature to the container
 container.addSignature(signature);
@@ -259,10 +251,10 @@ It is possible to sign directly with a smart card, USB token, HSM or other hardw
 PKCS11SignatureToken signatureToken = new PKCS11SignatureToken("/usr/local/lib/opensc-pkcs11.so", "22975".toCharArray(), 1);
 
 // Create a signature
-Signature signature = SignatureBuilder.
-  aSignature(container).
-  withSignatureToken(signatureToken).
-  invokeSigning();
+Signature signature = SignatureBuilder
+		.aSignature(container)
+		.withSignatureToken(signatureToken)
+		.invokeSigning();
 ```
 
 ### Validation details of a single signature
@@ -281,7 +273,6 @@ boolean isSignatureValid = result.isValid();
 // See the signature validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
-List<DigiDoc4JException> containerErrors = ((ContainerValidationResult) result).getContainerErrors();//Container format errors
 ```
 
 ### Signature details
@@ -353,9 +344,9 @@ If you prefer to create a configuration object yourself, then make sure to pass 
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
 // Creating a ASICE container with the test configuration
-Container container = ContainerBuilder.
-    withConfiguration(configuration).  // Using our configuration
-    build();
+Container container = ContainerBuilder
+		.withConfiguration(configuration)  // Using our configuration
+		.build();
 ```
 
 ### Pre-loading TSL
@@ -413,19 +404,19 @@ In some applications it may be necessary to save the state of the objects (Conta
 
 ```java
 // Let's say you have a container with a legal_contract_1.txt data file you would like to sign
-Container container = ContainerBuilder.
-    aContainer().
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    build();
+Container container = ContainerBuilder
+		.aContainer()
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")
+		.build();
 
 // You get a signer's certificate you'd like to use for signing from somewhere
 X509Certificate signingCert = getSignerCertSomewhere();
 
 // You build data to be signed
-DataToSign dataToSign = SignatureBuilder.
-    aSignature(container).
-    withSigningCertificate(signingCert).
-    buildDataToSign();
+DataToSign dataToSign = SignatureBuilder
+		.aSignature(container)
+		.withSigningCertificate(signingCert)
+		.buildDataToSign();
 
 // You get the signable data (containing the digest(s) of the signable file(S)), over whose digest the signature will be calculated
 byte[] signableData = dataToSign.getDataToSign();
@@ -451,10 +442,10 @@ byte[] signatureValue = signDataSomewhereRemotely(signableData, DigestAlgorithm.
 dataToSign = Helper.deserializer("data-to-sign.bin");
 
 // You can open the container from the disk
-container = ContainerBuilder.
-    aContainer().
-    fromExistingFile("test-container.asice").
-    build();
+container = ContainerBuilder
+		.aContainer()
+		.fromExistingFile("test-container.asice")
+		.build();
 
 // You can finish the signature creation process
 Signature signature = dataToSign.finalize(signatureValue);
@@ -479,19 +470,19 @@ Even though `DataToSign` serialization was also optimized in 3.2.0, now all you 
 
 ```java
 // Let's say you have a container with a legal_contract_1.txt data file you would like to sign
-Container container = ContainerBuilder.
-    aContainer().
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    build();
+Container container = ContainerBuilder
+		.aContainer()
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")
+		.build();
 
 // You get a signer's certificate you'd like to use for signing from somewhere
 X509Certificate signingCert = getSignerCertSomewhere();
 
 // You build data to be signed
-DataToSign dataToSign = SignatureBuilder.
-    aSignature(container).
-    withSigningCertificate(signingCert).
-    buildDataToSign();
+DataToSign dataToSign = SignatureBuilder
+		.aSignature(container)
+		.withSigningCertificate(signingCert)
+		.buildDataToSign();
 
 DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm();
 byte[] signableData = dataToSign.getDataToSign();
@@ -514,10 +505,10 @@ byte[] signatureValue = signDataSomewhereRemotely(signableData, digestAlgorithm)
 // At this point you would like to continue the signature creation process by finalizing the signature
 
 // You can open the container from the disk
-container = ContainerBuilder.
-    aContainer().
-    fromExistingFile("test-container.asice").
-    build();
+container = ContainerBuilder
+		.aContainer()
+		.fromExistingFile("test-container.asice")
+		.build();
 
 // Deserialize signature parameters
 SignatureParameters signatureParameters = SerializationUtils.deserialize(signatureParametersSerialized);
@@ -595,10 +586,10 @@ Here is an example of using the custom container implementation.
 ```java
 // Set TestContainer class to be used for TEST-FORMAT container types
 ContainerBuilder.setContainerImplementation("TEST-FORMAT", TestContainer.class);
-Container container = ContainerBuilder.
-    aContainer("TEST-FORMAT").
-    withDataFile("testFiles/legal_contract_1.txt", "text/plain").
-    build();
+Container container = ContainerBuilder
+		.aContainer("TEST-FORMAT")
+		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")
+		.build();
 
 //Get the certificate (with a browser plugin, for example)
 X509Certificate signingCert = getSignerCertSomewhere();
@@ -606,11 +597,11 @@ X509Certificate signingCert = getSignerCertSomewhere();
 // Set TestSignatureBuilder class to be used for TEST-FORMAT container types
 SignatureBuilder.setSignatureBuilderForContainerType("TEST-FORMAT", TestSignatureBuilder.class);
 //Get the data to be signed by the user
-DataToSign dataToSign = SignatureBuilder.
-    aSignature(container).
-    withSigningCertificate(signingCert).
-    withSignatureDigestAlgorithm(DigestAlgorithm.SHA256).
-    buildDataToSign();
+DataToSign dataToSign = SignatureBuilder
+		.aSignature(container)
+		.withSigningCertificate(signingCert)
+		.withSignatureDigestAlgorithm(DigestAlgorithm.SHA256)
+		.buildDataToSign();
 
 //Data to sign contains the signature dataset (including digest of file(s) that should be signed)
 byte[] signableData = dataToSign.getDataToSign();
