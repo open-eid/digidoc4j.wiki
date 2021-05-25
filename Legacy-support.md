@@ -1,9 +1,8 @@
 # The 3.x.x branch
 
-The 3.x.x branch of DigiDoc4j is intended for legacy systems or cases when more time is needed for migrating a system over to DigiDoc4j 4.x.x.
-The 3.x.x branch will receive only dependency updates (if possible) and fixes to the most critical bugs. There will be no updates to the underlying DSS library, as newer versions of the library require Java 8.
+The 3.x.x branch of DigiDoc4j is intended for legacy systems. It is recommended to migrate your systems over to DigiDoc4j 4.x.x.
 
-**Support for 3.x.x is planned to end in December 2020.**
+**Support for 3.x.x is ended by end of 2020 and no further updates are planned.**
 
 ## Downgraded dependencies (since version 3.3.1)
 
