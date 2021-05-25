@@ -1,5 +1,8 @@
 # Questions & Answers
 
+## "Cannot add BDoc specific (LT_TM) signature to ASiCE container" error on adding LT_TM profile signature to container.
+TimeMark based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container. 
+
 ## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
 
@@ -87,25 +90,26 @@ The certificate used to sign this token is not found or not valid!
 <Indication>INDETERMINATE</Indication> <SubIndication>NO_CERTIFICATE_CHAIN_FOUND</SubIndication> The certificate chain for signature is not trusted, there is no trusted anchor.</Errors>
 
 
-## How to sign with Estonian Mobile ID?
-It is possible to sign BDOC and ASIC-E containers with Mobile ID by using two step external signing process.
+## How to sign with Estonian Mobile ID or Smart-ID?
+It is possible to sign with Mobile ID (MID) or Smart-ID (SID) by using two step external signing process.
 
-* You need to have a contract with SK ID Solutions AS to use Mobile-ID.
+* You need to have a contract with SK ID Solutions AS to use Mobile-ID or Smart-ID services.
 * See [MID documentation](https://github.com/SK-EID/MID) for MID endpoints specifics.
+* See [Smart-ID documentation](https://github.com/SK-EID/smart-id-documentation) for SID endpoint specifics.
 * Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
 
-* MID can be used with the following steps:
- 1. Get the Mobile ID user's signer certificate from MID
+* MID/SID can be used with the following steps:
+ 1. Get the signer certificate from MID/SID service
  2. Create a container to be signed (using `ContainerBuilder`)
  3. Calculate digest to be signed (from `dataToSign.getDataToSign()`)
- 4. Sign the digest with Mobile ID
+ 4. Sign the digest with MID/SID
  5. Finalize the signature (`dataToSign.finalize(signatureValue)`)
  6. Add the signature to the container (`container.addSignature(signature)`)
 
-## How to test with Mobile-ID
-* If you want to test with your production Mobile-ID then you have to test in the production (PROD) mode.
-* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO).
-* It is **NOT** possible to test in the **TEST** mode using production Mobile-ID (since version 3.1.0).
+## How to test with Mobile-ID or Smart-ID
+* If you want to test with your production Mobile-ID or Smart-ID then you have to test in the production (PROD) mode.
+* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO) or either [demo Smart-ID app](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo) or [demo test numbers](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing) for Smart-ID.
+* It is **NOT** possible to test in the **TEST** mode using production Mobile-ID/Smart-ID (since version 3.1.0).
 
 
 ## Using DDoc containers in multi-threaded environment
@@ -219,12 +223,8 @@ Before DigiDoc4j version 4.0.0, **logback** dependencies were included in the li
 Alternatively, the transitive dependancies **ch.qos.logback:logback-classic** and **ch.qos.logback:logback-core** could be [excluded](http://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html) from DigiDoc4j and then another logging framework of choice provided as described above.
 
 ## Which file extension to use?
-* If you are creating **BDoc-TS** (new TimeStamp i.e. ASIC-E) containers (with `SignatureProfile.LT`), then use **.asice** file extension.
-* If you are creating **BDoc-TM** (old TimeMark) containers (with `SignatureProfile.LT_TM`), then use **.bdoc** file extension.
-
-## Is BDoc-TS (ASIC-E) format compatible with the old jDigidoc library?
-* No, jDigidoc is not capable of opening BDoc-TS (new TimeStamp i.e. ASIC-E) containers.
-* If the containers must be compatible with other systems still using the old jDigidoc library, then it is recommended to use the BDoc-TM (old TimeMark) format (with `SignatureProfile.LT_TM`) for compatibility.
+* If you are creating signatures with `SignatureProfile.LT` or `SignatureProfile.LTA`, then use **.asice** file extension.
+* If you are creating old TimeMark based containers with `SignatureProfile.LT_TM`, then use **.bdoc** file extension.
 
 ## The application which is using DigiDoc4J fails on a clean shutdown?
 A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application. Please read the documentation of [ShutdownHook](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/ShutdownHook.java) for a suggestion on how to act accordingly depending on the circumstances.
