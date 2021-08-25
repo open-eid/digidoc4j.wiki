@@ -1,7 +1,7 @@
 # Questions & Answers
 
 ## "Cannot add BDoc specific (LT_TM) signature to ASiCE container" error on adding LT_TM profile signature to container.
-TimeMark based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container. 
+TimeMark based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container.
 
 ## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
@@ -287,7 +287,7 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * CA certificates (either immediate CA-s or any intermediate CA-s) under which the server certificates of the trusted servers have been issued from
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
-**NB! Digidoc4j 4.X.X users.** 
+**NB! Digidoc4j 4.X.X users.**
 Estonian TSL SSL certificate was updated on 22.07.2021 to new certificate issued by DigiCert TLS RSA SHA256 2020 CA1. The root certificate of this CA (DigiCert Global Root CA) is trusted by the default Digidoc4j truststore since version 4.0.0. However, if you are using custom truststore to manage the certificates by yourself then you may need to update your truststore.
 
 #### Updating TSL SSL truststore
@@ -355,3 +355,29 @@ Proxying is **not supported** by the default data loader for accessing **AIA cer
 Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.
 
 At the time of writing, the aforementioned incompatibility was known to affect only validation of signatures containing encapsulated CRL data.
+
+## Getting ZIP-bombing detection errors on opening ZIP-based containers (since version 4.2.0)
+
+In Digidoc4J version **4.2.0**, rudimentary ZIP-bombing detection was introduced. This resulted in getting the following error while parsing a ZIP-file-based container that was considered harmful:
+
+> Zip Bomb detected in the ZIP container. Validation is interrupted.
+
+In version **4.2.1**, ZIP-bombing detection was improved and made configurable. Currently, the following parameters are configurable:
+* **Maximum allowed compression ratio** - how many times are the contents of a ZIP-based container allowed to expand on unpacking (compared to the original size of the container) before the container is considered harmful. Defaults to **100** if not changed.
+* **Compression ratio check threshold** - how much memory are the unpacked contents of a ZIP-based container allowed to consume before the ZIP compression ratio check kicks in. Meaning that the previously described compression ratio check is not performed as long as the size of the unpacked contents of a container is less than this value. Defaults to **1 MB** (1048576 bytes) if not changed.
+
+The described parameters can be configured either via digidoc4j.yaml:
+```YAML
+MAX_ALLOWED_ZIP_COMPRESSION_RATIO: 100
+ZIP_COMPRESSION_RATIO_CHECK_THRESHOLD_IN_BYTES: 1048576
+```
+Or programmatically through **Configuration** object:
+```Java
+configuration.setMaxAllowedZipCompressionRatio(100);
+configuration.setZipCompressionRatioCheckThresholdInBytes(1048576L);
+```
+
+In case there is a need to completely disable ZIP-bombing detection, then increasing the threshold parameter to some value above the amount of memory that your system allows Digidoc4J to allocate, will effectively disable the ZIP-bombing check. The maximum allowed value for the threshold is `Long.MAX_VALUE`.
+
+**NB:** When reading containers from **input streams** (instead of files), then the total size of the container is not known in advance and must be calculated on the fly while the stream is read. This makes the unpacked container contents size and the total container size ratio calculation inaccurate and can balloon the ratio way over the expected limit if heavily compressed files are located at the beginning of the container.
+**When reading containers from input streams, then depending on the container and its contents, higher ZIP-bombing detection ratio and/or threshold might be needed to be configured.**
