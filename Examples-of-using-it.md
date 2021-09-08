@@ -378,19 +378,21 @@ or
 TRUSTED_TERRITORIES: EE, LV, FR
 ```
 
-### Signing with Finnish, Latvian or Lithuanian cards
-If you would like to create signatures with Finnish, Latvian or Lithuanian tokens, then you have to change the OCSP responder URL. SK ID Solutions AS provides a proxy OCSP responder service which proxies Finnish, Latvian and Lithuanian OCSP responders and allows creation of signatures with tokens from those countries. The proxy OCSP responder URL is `http://ocsp.sk.ee/_proxy`.
+### Configuring custom OCSP responders (for other than Estonian certificates issued by SK ID Solutions AS)
+If you would like to create signatures using certificates which are not issued by any issuer recognized by the SK ID Solutions AS OCSP responder (http://ocsp.sk.ee/), which is used by default, then you have to configure Digidoc4J to use appropriate OCSP responders for such certificates.
 
-Estonian OCSP responder is used by default.
+The preferred method is to [enable AIA OCSP usage](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310), which by default fetches OCSP URL-s from certificates. For cases when OCSP URL is not present in a certificate, a list of default AIA OCSP-s can be configured by mapping each specific issuer CN to a specific URL. For more information, see the link above.
 
-```java
-// Use the proxy OCSP responder
-configuration.setOcspSource("http://ocsp.sk.ee/_proxy");
+For fallback purposes or in case the AIA OCSP usage cannot be enabled, the default OCSP source must be configured. This can be done via digidoc4j.yaml:
+```YAML
+OCSP_SOURCE: http://custom.ocsp/
+```
+Or programmatically through `Configuration` object:
+```Java
+configuration.setOcspSource("http://custom.ocsp/");
 ```
 
-You can create multiple configuration objects for different OCSP responders: one configuration object instance for Estonian OCSP responder (default) and one configuration instance for proxy OCSP responder.
-
-You can determine the country of the person who is signing by looking at the signer certificate.
+In case support for multiple different OCSP responders is needed, you can create multiple configuration objects: one configuration object instance for each OCSP responder. In order to decide which configuration object instance to use for signing, you can, for example, determine the country of the person who is signing by looking at the signer certificate:
 ```java
 //Get the country code of the signer
 X509Certificate signerCert;

@@ -253,7 +253,9 @@ When the feature is turned on then:
 * If certificate do not have given AIA OCSP url (older certificates may not have this), then the correct AIA OCSP url is selected from the list of default AIA OCSP-s:
   - since version 4.0.0-RC.1, two seperate default lists of [live](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/live_aia_ocsp.yaml) and [demo](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/demo_aia_ocsp.yaml) AIA OCSP-s are used, which could be complemented or augmented via digidoc4j.yaml file (examples of how to configure AIA OCSP-s via digidoc4j.yaml file can be seen in the aforementioned default files).
   - prior to version 4.0.0-RC.1, this list came from the digidoc4j.yaml file. **NB! please use the latest pre-4.0.0 digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step.**
-* If a match is not found in digicod4j.yaml, default OCSP is used (http://ocsp.sk.ee/)
+* If a match is not found in digicod4j.yaml, default OCSP is used:
+  - the OCSP url configured via the `setOcspSource(String)` method of the `Configuration` class or the `OCSP_SOURCE` configuration parameter in digidoc4j.yaml
+  - or the default url http://ocsp.sk.ee/ (or http://demo.sk.ee/ocsp for TEST mode) if no OCSP url is explicitly configured
 
 ## Enforcement of SSL certificates validation (since version 4.0.0-RC.1)
 Since version 4.0.0-RC.1, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via digidoc4j.yaml:
