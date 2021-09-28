@@ -383,3 +383,13 @@ In case there is a need to completely disable ZIP-bombing detection, then increa
 
 **NB:** When reading containers from **input streams** (instead of files), then the total size of the container is not known in advance and must be calculated on the fly while the stream is read. This makes the unpacked container contents size and the total container size ratio calculation inaccurate and can balloon the ratio way over the expected limit if heavily compressed files are located at the beginning of the container.
 **When reading containers from input streams, then depending on the container and its contents, higher ZIP-bombing detection ratio and/or threshold might be needed to be configured.**
+
+## Unexpected behavior on creating or opening different type of containers concurrently (since version 2.0.0)
+ContainerBuilder instances share mutable state which may cause unexpected behaviour while concurrently using multiple ContainerBuilder instances which have been created for different container types.
+This problem have been present since version 2.0.0 but may be more problematic after version 3.1.1 when stricter rules between BDOC and ASICE container types were defined.
+
+As a temporary workaround its possible to use syncronized block on ConatainerBuilder class, but it must be ensured that the block is used from .aContainer(...) call til the .build() call and the same ContainerBuilder instance can not be reused.
+
+Fix will be provided in 4.3.0 version.
+
+ 
