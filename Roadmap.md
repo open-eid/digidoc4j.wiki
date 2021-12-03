@@ -1,6 +1,6 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
-# 5.X.X (Master branch)
+# 5.X.X 
 
 ## 5.0.0 - April 2022
 * DSS 5.9
