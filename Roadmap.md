@@ -1,14 +1,17 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
-# 4.X.X (Master branch)
+# 5.X.X (Master branch)
 
-## 4.3.0 - December 2021
-* Pivot LOTL usage
-* DSS 5.8
+## 5.0.0 - April 2022
+* DSS 5.9
+* Pivot LOTL
 * Bug fixes
 * Base library updates
 
-## 4.2.0 - June 2021
+# 4.X.X (Master branch)
+
+## 4.3.0 - November 2021
+* DSS 5.8
 * Bug fixes
 * Base library updates
 
