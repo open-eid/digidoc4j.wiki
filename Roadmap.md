@@ -1,7 +1,28 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
-# 5.X.X 
+## eID integraatorite koosolek
 
+Kutsume eID lahenduste integraatoreid töörühma koosolekule, kus tutvustame dd4j ja Web eID edasiarenduse plaane.
+
+Koosoleku päevakord:
+1) Web eID tutvustus:
+* Toimunud muudatused ja e-teenustesse integreerimine
+2) DD4j 5.0.0:
+* DSS 5.9
+* PIVOT LOTL
+* Allkirjastamise algoritmi automaatne valik
+* Konfiguratsiooni klasside ühtlustamine
+3) BDOCi formaadi tulevik
+4) Küsimused, probleemid ja arutelu
+
+Toimumisaeg: 15.03.2021 kl 13:00-14:30
+
+Toimumiskoht: Zoom konverents
+
+Koosolekul osalemiseks edasta oma registreerimissoov ja kontaktandmed (asutuse nimi, ees- ja perekonnanimi, e-posti aadress) help@ria.ee aadressile.
+
+
+# 5.X.X 
 ## 5.0.0 - April 2022
 * DSS 5.9
 * Pivot LOTL
