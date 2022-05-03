@@ -57,7 +57,7 @@ DigiDoc4j is a Java library for digitally signing documents and creating digital
 * [Wiki](https://github.com/open-eid/digidoc4j/wiki)
 * [Architecture of ID-software](http://open-eid.github.io/)
 * [Digital signature formats](http://www.id.ee/index.php?id=36108)
-* [BDOC 2.1.2 specification](http://id.ee/wp-content/uploads/2020/06/bdoc-spec212-eng.pdf)
+* [BDOC 2.1.2 specification](https://www.id.ee/wp-content/uploads/2021/06/bdoc-spec212-eng.pdf)
 * [DDOC specification](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf)
 
 # Requirements
