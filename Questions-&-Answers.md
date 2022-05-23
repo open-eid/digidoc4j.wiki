@@ -309,10 +309,19 @@ In the light of the enforcement of SSL certificates validation, DigiDoc4j versio
 Version **4.0.0**, which fixed the issue of redirects not being followed when accessing AIA certificate sources, also added the possibility to provide a custom data loader for **accessing AIA certificate sources**.
 
 Providing custom data loaders is done via [**DataLoaderFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/DataLoaderFactory.java) interface whose implementations can be registered in the **Configuration** object via the following methods:
-* `setTslDataLoaderFactory(DataLoaderFactory)` for loading TSL
+* ~~`setTslDataLoaderFactory(DataLoaderFactory)`~~ for loading TSL (**deprecated in version 5.0.0**)
 * `setTspDataLoaderFactory(DataLoaderFactory)` for making timestamp requests
 * `setOcspDataLoaderFactory(DataLoaderFactory)` for making OCSP requests
 * `setAiaDataLoaderFactory(DataLoaderFactory)` for accessing AIA certificate sources
+
+### Custom TSL file loader (since version 5.0.0)
+Starting from DigiDoc4j version **5.0.0**, configuring custom data loaders for loading **TSL** is deprecated. The preferred way to provide custom functionality for TSL loading is via the _DSSFileLoader_ interface.
+Providing custom file loaders is done via [**DSSFileLoaderFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/DSSFileLoaderFactory.java) interface whose implementations can be registered in the **Configuration** object via the following method:
+* `setTslFileLoaderFactory(DSSFileLoaderFactory)` for loading TSL
+
+Configuring custom data loaders for TSL is still supported, but the following must be considered:
+* a custom TSL data loader is applied only if no custom TSL file loader is configured; in case a custom file loader is configured as well, the file loader is prioritized over the data loader
+* in case a custom TSL data loader does not implement the _DSSFileLoader_ interface, it is wrapped into a _FileCacheDataLoader_ which uses the [default TSL cache directory](#how-to-clear-tsl-cache) and configured TSL cache expiration time; to avoid wrapping the custom data loader, it must implement the _DSSFileLoader_ interface
 
 ## How to configure Digidoc4j to use proxy servers
 Digidoc4j's default data loaders can be configured to use proxies either via digidoc4j.yaml:
