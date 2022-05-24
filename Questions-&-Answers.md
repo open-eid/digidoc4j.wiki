@@ -350,15 +350,21 @@ Proxy user and password can be configured either via digidoc4j.yaml:
 ```YAML
 HTTP_PROXY_USER: user
 HTTP_PROXY_PASSWORD: password
+# Since version 5.0.0, HTTPS proxy user and password are separately configurable
+HTTPS_PROXY_USER: user
+HTTPS_PROXY_PASSWORD: password
 ```
 Or programmatically through **Configuration** object:
 ```Java
 configuration.setHttpProxyUser("user");
 configuration.setHttpProxyPassword("password");
+// Since version 5.0.0, HTTPS proxy user and password are separately configurable
+configuration.setHttpsProxyUser("user");
+configuration.setHttpsProxyPassword("password");
 ```
-Additionally, separate configuration for each supported connection type (**TSL**, **OCSP** and **TSP**) is possible by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setHttpProxy*For()` methods which take the type of the connection as their first argument. Configuration for specific connection types overrides the generic proxy configuration (if present).
+Additionally, separate configuration for each supported connection type (**TSL**, **OCSP** and **TSP**) is possible by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `set*Proxy*For()` methods which take the type of the connection as their first argument. Configuration for specific connection types overrides the generic proxy configuration (if present).
 
-**NB: Currently the user and password is not separately configurable for HTTP and HTTPS!**
+**NB: Starting from DigiDoc4j version 5.0.0, proxy user and password are separately configurable for HTTP and HTTPS! When migrating to version 5.0.0 from earlier versions and custom configuration for proxy user and password is used, then additional configuration for HTTPS needs to be added!** Prior to version 5.0.0, the user and password were not separately configurable for HTTP and HTTPS, and methods and configuration parameters with the HTTP prefix affected both HTTP and HTTPS proxy user and password.
 
 Proxying is **not supported** by the default data loader for accessing **AIA certificate sources!** In order to access AIA certificate sources via proxies, a custom data loader must be configured to be used for that. More information about using custom data loaders can be read from [above](#custom-data-loaders-since-version-400-rc1). As an example, DSS [CommonsDataLoader](https://github.com/open-eid/sd-dss/blob/master/dss-service/src/main/java/eu/europa/esig/dss/service/http/commons/CommonsDataLoader.java) can be used for more configurability options, including proxy usage. **NB:** different data loaders can affect performance differently!
 
