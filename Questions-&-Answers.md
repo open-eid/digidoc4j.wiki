@@ -420,3 +420,53 @@ This problem has been present since version **2.0.0** but may be more problemati
 As a temporary workaround, it is possible to use `syncronized` block on `ConatainerBuilder` class, but it must be ensured that the block is used from `.aContainer(...)` call till the `.build()` call and the same `ContainerBuilder` instance can not be reused.
 
 **This problem has been fixed in Digidoc4j version 4.3.0.**
+
+## TSL refresh callbacks (since version 5.0.0)
+
+Starting from DigiDoc4J version **5.0.0**, a configurable mechanism was added for validating the internal state of the TSL after it has been refreshed in DigiDoc4J. A TSL refresh refers to either the initial download, parsing and validation of LOTL and national Trusted Lists, or subsequent repetitions of the same actions triggered by either a [manual refresh](Examples-of-using-it#pre-loading-tsl) or an access to the internal TSL by a signing or a validation process after the internal state of the TSL has expired.
+
+A TSL refresh callback is an implementation of the [TSLRefreshCallback](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/TSLRefreshCallback.java) functional interface which accepts an instance of [TLValidationJobSummary](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/apidocs/eu/europa/esig/dss/spi/tsl/TLValidationJobSummary.html) and returns either a `boolean` or throws an exception:
+```Java
+public interface TSLRefreshCallback extends Serializable {
+  boolean ensureTSLState(TLValidationJobSummary summary);
+}
+```
+
+* The callback should **throw an exception** in case the TSL is not considered to be in a valid and/or usable state after a refresh. An exception **stops any further processing of the process that triggered the refresh** - either a TSL updater process which has triggered the refresh manually, or a signing or validation process which has accessed the TSL after its internal state has expired.
+* The callback should return `false` in case the TSL is considered in a good enough state that the process which triggered the refresh may continue, but **the internal state of the TSL must remain being marked as expired** - the next TSL access will trigger a refresh again for an expired TSL. **NB: Use with caution!** The TSL could be accessed multiple times during the creation or validation of a single signature - as long as the internal state of the TSL remains being marked as expired, **each of such accesses will trigger the refresh again!**
+* In all other cases, the callback should return `true`, meaning that **the TSL is in a good state** and no refresh is required until the next time the internal state of the TSL expires again.
+
+A custom TSL refresh callback can be specified via the `setTslRefreshCallback(TSLRefreshCallback)` method of the `Configuration` class. In case no custom callback is specified, a default callback is used. The default callback behaves in the following manner:
+* Throws a [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) (or any of its subclasses) in case:
+  - the LOTL has failed to download, parse or validate successfully, regardless of whether this was an initial or a subsequent TSL refresh.
+  - a Trusted List of a required territory\* has failed to download, parse or validate successfully, regardless of whether this was an initial or a subsequent TSL refresh.
+  - no Trusted Lists of a LOTL have downloaded, parsed and validated successfully, regardless of whether this was an initial or a subsequent TSL refresh.
+* Returns `true` in all other cases.
+
+\* The list of **required territories** can be specified either via digidoc4j.yaml:
+```YAML
+REQUIRED_TERRITORIES: EE, LV, LT
+```
+Or programmatically through `Configuration` object:
+```Java
+configuration.setRequiredTerritories("EE", "LV", "LT");
+```
+The default required territory for "PROD" mode is `EE`.
+
+### Validate TSL state after manual refresh only
+
+In case the application using DigiDoc4J is built to trigger TSL refreshes explicitly, and the validation of the internal state of the TSL should be performed only after such manual refreshes, then a custom NO-OP TSL refresh callback could be specified:
+```Java
+// Configure a custom TSL refresh callback for the central Configuration object
+configuration.setTslRefreshCallback(summary -> true);
+```
+
+Each time when performing the explicit refresh manually, then the information about the internal state of the TSL can be queried afterwards, and this information can be used to decide any further actions (whether the TSL is good, the refresh must be re-tried or some other action is needed):
+```Java
+// Trigger a TSL refresh manually
+configuration.getTSL().refresh();
+// Acquire the state of the last TSL refresh
+TLValidationJobSummary summary = configuration.getTSL().getSummary();
+// Use the summary to decide whether the TSL is in a valid and usable state,
+//  the refresh should be re-tried or some other action must be taken
+```
