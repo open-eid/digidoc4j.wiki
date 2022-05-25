@@ -272,10 +272,23 @@ configuration.setSslTruststoreType("PKCS12");
 ```
 Additionally, SSL settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setSsl*For()` methods which take the type of the connection as their first argument. SSL configuration for specific connection types overrides the generic SSL configuration (if present).
 
-### TSL SSL truststore
-The server certificate of the Estonian trust list is not trusted by the default truststore that comes with Java, so Digidoc4J comes with its own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's national Trusted List providers that serve their lists over a secure connection. The truststore also includes the CA certificate for the EU List of Trusted Lists (LOTL) itself.
+### Custom TSL SSL truststore
+In case the default SSL truststore that comes with Java is not suitable for TSL loading for some reason, a custom TSL SSL truststore can be configured. DigiDoc4J **4.X.X** versions come with their own custom TSL SSL truststore which is configured by default. Since version **5.0.0** this custom truststore has been removed and DigiDoc4J uses the default Java truststore by default again for TSL loading.
 
-When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include default TSL SSL truststore configuration** in his/her custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate digidoc4j-test.yaml can be used without the need to explicitly configure any TSL SSL truststore.*
+| DigiDoc4j version 4.X.X |
+| ----------------------- |
+| The server certificate of the Estonian trust list used to not be trusted by the default truststore that comes with Java, so Digidoc4J **4.X.X** versions come with their own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's national Trusted List providers that serve their lists over a secure connection. The truststore also includes the CA certificate for the EU List of Trusted Lists (LOTL) itself. |
+
+Specifying a custom SSL truststore for TSL loading only, can be done via digidoc4j.yaml:
+```YAML
+TSL_SSL_TRUSTSTORE_PATH: path/to/custom/ssl/truststore.p12
+TSL_SSL_TRUSTSTORE_PASSWORD: custom-ssl-truststore-password
+TSL_SSL_TRUSTSTORE_TYPE: PKCS12
+```
+
+| DigiDoc4j version 4.X.X |
+| ----------------------- |
+| When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include DigiDoc4J-provided TSL SSL truststore configuration** in their custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *default TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate [digidoc4j-test.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j-test.yaml) can be used without the need to explicitly configure any TSL SSL truststore.* |
 
 This can also be done programmatically through `Configuration` object:
 ```Java
@@ -290,15 +303,15 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 * root certificates under which the CA-s of the trusted server certificates have been issued from
 
 **NB! Digidoc4j 4.X.X users.**
-Estonian TSL SSL certificate was updated on 22.07.2021 to new certificate issued by DigiCert TLS RSA SHA256 2020 CA1. The root certificate of this CA (DigiCert Global Root CA) is trusted by the default Digidoc4j truststore since version 4.0.0. However, if you are using custom truststore to manage the certificates by yourself then you may need to update your truststore.
+Estonian TSL SSL certificate was updated on 22.07.2021 to new certificate issued by DigiCert TLS RSA SHA256 2020 CA1. The root certificate of this CA (DigiCert Global Root CA) is trusted by the default Digidoc4j truststore since version 4.0.0. However, if you are using a custom truststore to manage the certificates by yourself then you may need to update your truststore.
 
 #### Updating TSL SSL truststore
 
-When using the default truststore that comes with DigiDoc4j, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used. This tool gathers currently used certificates from TSL. For adding certificates proactively keytool or similar can be used.
+When using a custom truststore or the TSL truststore that comes with DigiDoc4j 4.X.X versions, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used. This tool gathers currently used certificates from TSL. For adding certificates proactively, a keytool or similar can be used.
 
 An example of generating a _PKCS12_ truststore with password _changeit_ from the EU LOTL containing the CA (or the certificate itself if no CA is available) of each national Trusted List provider (and EU LOTL provider itself) who serve their content over a secure connection:
-```bash
-java -jar tls-truststore-generator-1.0.0.jar --lotl-url https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml --follow-redirects --extract-from-chain ca-or-cert --type PKCS12 --password changeit --out /path/to/tsl_ssl_truststore.p12
+```shell
+java -jar tls-truststore-generator-1.0.0.jar --lotl-url https://ec.europa.eu/tools/lotl/eu-lotl.xml --follow-redirects --extract-from-chain ca-or-cert --type PKCS12 --password changeit --out /path/to/tsl_ssl_truststore.p12
 ```
 
 More information about how to use the command line tool can be found [here](https://github.com/open-eid/tls-truststore-generator/blob/master/README.md).
