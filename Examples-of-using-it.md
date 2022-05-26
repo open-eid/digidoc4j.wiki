@@ -620,13 +620,19 @@ container.addSignature(signature);
 
 ## Detached XAdES (containerless) signature handling.
 
-This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due confidentiality, etc). You need to specify the data file name, it's contents' digest, digest algorithm and mime type.
-If created signature is later added to container (which already have signatures) then given DigestDataFiles mime types **must** match with the mime types used in existing signatures. Until DD4J 3.2.0 the mime type can be specified in given way:
+This is a possibility to create and validate signatures (not containers!) without providing the data file itself (due to confidentiality, etc). You need to specify the data file name, it's contents' digest, digest algorithm and mime type.
+If created signature is later added to container (which already have signatures) then given `DigestDataFile`s' mime types **must** match with the mime types used in existing signatures.
+
+In DigiDoc4J **3.2.0** and earlier versions, the mime type can be specified in the following way:
 ```java
 DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest);
 digestDataFile.setMediaType("text/plain");
 ```
 
+Starting from DigiDoc4J version **3.3.0**, the preferred way is to specify the mime type via the constructor. Starting from DigiDoc4J version **5.0.0**, an instance of `DigestDataFile` cannot be created without specifying the mime type via its constructor:
+```java
+DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest, "text/plain");
+```
 
 Here is an example of creating detached XAdES signature with signature token from scratch:
 
