@@ -98,9 +98,7 @@ In order to update the truststore for the LOTL signing certificates, do as follo
 
 Starting from DigiDoc4J version **5.0.0** [pivot LOTL](https://ec.europa.eu/tools/lotl/pivot-lotl-explanation.html) support was added and is enabled by default for DigiDoc4J `PROD` mode.
 
-Each time a newer version of LOTL is published which contains the change of its signing certificate, such an instance of LOTL represents a pivot point in the history of LOTL. With pivot LOTL mechanism, only the initial set of LOTL signing certificates need to be trusted. On LOTL signature verification, the first pivot point is validated against the initial set of trusted signing certificates. Each pivot point may declare a new set of trusted signing certificates, against which the next pivot point is validated, and so on, until the current version of LOTL is reached.
-
-In order to update the truststore for the initial set of LOTL signing certificates, do as follows:
+With pivot LOTL mechanism, only the initial set of LOTL signing certificates need to be trusted. In order to update the truststore for the initial set of LOTL signing certificates, do as follows:
 
 1. Copy the trusted EU LOTL signing certificates from the annex of the [Information related to data on Member States' trusted lists](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate a new truststore with the new certificates.
