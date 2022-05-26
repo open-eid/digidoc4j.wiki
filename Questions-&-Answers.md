@@ -73,21 +73,59 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 * See the [performance tests results](https://github.com/open-eid/digidoc4j/wiki/Performance) of the library's operation times.
 
 ## How to add trust for new EU TSL signing certificates?
-Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://webgate.ec.europa.eu/tl-browser/#/tl/EU) published by the European Commission.
+Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://webgate.ec.europa.eu/tl-browser/#/tl/EU) (i.e. the List of Trusted Lists - LOTL) published by the European Commission.
 
-DigiDoc4j library stores the trusted TSL signing certificates in a KeyStore, e.g. [keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
+DigiDoc4j library stores the LOTL signing certificates in a truststore, e.g:
+* before DigiDoc4J version 5.0.0: [keystore.jks](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/keystore/keystore.jks)
+* since DigiDoc4J version 5.0.0: [lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12)
 
-In order to update the TSL keystore, do as follows:   
-* Copy the trusted EU TSL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU TSL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag.
+### Regular LOTL - TSL without pivot LOTL support
+
+In order to update the truststore for the LOTL signing certificates, do as follows:
+
+1. Copy the trusted EU LOTL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU LOTL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag.
 ![Certificate](https://github.com/open-eid/digidoc4j/wiki/tsl_example.png)
-* Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate new KeyStore with the new certificates.
-* Use the newly generated KeyStore with DigiDoc4j. The default KeyStore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
-  * with API methods [setTslKeyStoreLocation()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) and [setTslKeyStorePassword()](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java)
-  * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using TSL_KEYSTORE_LOCATION and TSL_KEYSTORE_PASSWORD parameters.
+2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate a new truststore with the new certificates.
+3. Use the newly generated truststore with DigiDoc4j:
+  * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
+    - using [API](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
+    - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
+  * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
+    - using [API](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
+    - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
 
-Possible errors in log when LOTL is signed with new certificate digidoc4j is not trusting yet:
-The certificate used to sign this token is not found or not valid!
-<Indication>INDETERMINATE</Indication> <SubIndication>NO_CERTIFICATE_CHAIN_FOUND</SubIndication> The certificate chain for signature is not trusted, there is no trusted anchor.</Errors>
+### TSL with pivot LOTL support enabled (since version 5.0.0)
+
+Starting from DigiDoc4J version **5.0.0** [pivot LOTL](https://ec.europa.eu/tools/lotl/pivot-lotl-explanation.html) support was added and is enabled by default for DigiDoc4J `PROD` mode.
+
+Each time a newer version of LOTL is published which contains the change of its signing certificate, such an instance of LOTL represents a pivot point in the history of LOTL. With pivot LOTL mechanism, only the initial set of LOTL signing certificates need to be trusted. On LOTL signature verification, the first pivot point is validated against the initial set of trusted signing certificates. Each pivot point may declare a new set of trusted signing certificates, against which the next pivot point is validated, and so on, until the current version of LOTL is reached.
+
+In order to update the truststore for the initial set of LOTL signing certificates, do as follows:
+
+1. Copy the trusted EU LOTL signing certificates from the annex of the [Information related to data on Member States' trusted lists](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
+2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate a new truststore with the new certificates.
+3. Use the newly generated truststore with DigiDoc4j:
+  * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
+    - using [API](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
+    - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
+  * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
+    - using [API](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
+    - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
+
+### Troubleshooting issues with LOTL signing certificates
+
+Possible errors in log when LOTL is signed with new certificate that DigiDoc4J is not trusting yet:
+`The certificate used to sign this token is not found or not valid!`
+
+```xml
+<Indication>INDETERMINATE</Indication>
+<SubIndication>NO_CERTIFICATE_CHAIN_FOUND</SubIndication>
+<Errors>The certificate chain for signature is not trusted, there is no trusted anchor.</Errors>
+```
+
+| Since DigiDoc4J version 5.0.0 |
+| :---------------------------- |
+| In case the default [TSL refresh callback](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#tsl-refresh-callbacks-since-version-500) is used, possible errors could include a [TslValidationException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) with error messages `Failed to validate <EU> LoTL: ...` and/or `<EU> LoTL validation failed; indication: INDETERMINATE; sub-indication: NO_CERTIFICATE_CHAIN_FOUND`. |
 
 
 ## How to sign with Estonian Mobile ID or Smart-ID?
