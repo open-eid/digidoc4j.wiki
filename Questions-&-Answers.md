@@ -24,6 +24,26 @@ There are different options to set the new location:
   - before version 5.0.0: `configuration.setTslLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");`
   - since version 5.0.0: `configuration.setLotlLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");`
 
+## TSL loading fails with TslRefreshException, TslDownloadException, TslParsingException or TslValidationException
+
+In DigiDoc4J version **5.0.0** a configurable mechanism for [TSL refresh callbacks](#tsl-refresh-callbacks-since-version-500) was added. In case no custom callback is configured and DigiDoc4J uses its default implementation of the callback, any of the following exceptions might be thrown either when triggering a TSL refresh manually, or when creating or validating signatures (which might trigger a TSL refresh automatically if the internal state of the TSL has expired):
+
+* [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) - a generic error, encountered during loading or refreshing the TSL, or an aggregating exception that aggregates a collection of other exceptions that have occurred during loading or refreshing the TSL.
+  - [TslDownloadException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslDownloadException.java) - the LOTL or a national Trusted List has failed to download.
+  - [TslParsingException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslParsingException.java) - the LOTL or a national Trusted List has failed to parse.
+  - [TslValidationException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) - the LOTL or a national Trusted List has failed to validate.
+
+An inconclusive list of possible error messages and their meanings:
+
+* Loading or refreshing the LOTL has failed with:
+  - `Failed to download LoTL: https://...` or `Failed to download <EU> LoTL: https://...` - LOTL has failed to download successfully. See the cause of the exception for more information.
+  - `Failed to parse LoTL: https://...` or `Failed to parse <EU> LoTL: https://...` - LOTL has failed to parse successfully. See the cause of the exception for more information.
+  - `Failed to validate LoTL: https://...` or `Failed to validate <EU> LoTL: https://...` - LOTL has failed to validate successfully. See the cause of the exception for more information.
+* `Failed to load any trusted lists for LoTL: https://...` or `Failed to load any trusted lists for <EU> LoTL: https://...` - no national Trusted Lists have been successfully loaded or refreshed for the specified LOTL. See the cause of the exception and/or suppressed exceptions for more information.
+* `Failed to load trusted lists for required territories: ...` - national Trusted Lists for any of the territories that have been configured as required have failed to load or refresh successfully. See the cause of the exception and/or suppressed exceptions for more information. More information about configuring the list of required territories can be found [here](#tsl-refresh-callbacks-since-version-500).
+
+In case the default TSL refresh callback is not suitable for specific needs and requirements, a custom callback can be implemented and specified. More information about the TSL refresh callbacks can be found [here](#tsl-refresh-callbacks-since-version-500).
+
 ## Integrating with Web browsers
 See a working example: [DigiDoc4j with hwcrypto.js example demo Web application](https://github.com/open-eid/digidoc4j-hwcrypto-demo)
 
