@@ -507,7 +507,9 @@ Or programmatically through `Configuration` object:
 ```Java
 configuration.setRequiredTerritories("EE", "LV", "LT");
 ```
-The default required territory for "PROD" mode is `EE`.
+The default required territory for "PROD" mode is `EE`. No required territories are set by default for "TEST" mode. The format of required territories shall adhere to the same rules as [trusted territories](Examples-of-using-it#filtering-trusted-countries).
+
+**NB:** In case the list of [trusted territories](Examples-of-using-it#filtering-trusted-countries) has also been configured (i.e. the list of trusted territories is not empty), then the default TSL refresh callback skips the enforcement of those required territories which are not specified in the list of trusted territories!
 
 ### Validate TSL state after manual refresh only
 
