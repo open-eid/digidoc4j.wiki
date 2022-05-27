@@ -16,13 +16,13 @@ This means that digidoc4j-test.yaml must be updated and used for validating BDOC
 EU is in process of changing the location of member states trust providers List of Trusted Lists (LOTL). This list is essential for creating and validating signatures with Digidoc4j. The reason for this error may be that your current Digidoc4j integration uses the **old location** (https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) for the before mentioned LOTL and it is not available anymore. To solve the problem Digidoc4j needs to be pointed to the **correct location: https://ec.europa.eu/tools/lotl/eu-lotl.xml**.
 
 There are different options to set the new location:
-* Set the new location through digidoc4j.yaml file. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration).
 
-Add `TSL_LOCATION: "https://ec.europa.eu/tools/lotl/eu-lotl.xml"` to the digidoc4j.yaml to override the LOTL location.
-
-* Set the new location programmatically through Configuration object. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#using-configuration).
-
-Add `configuration.setTslLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");` to your code.
+* Set the new location through digidoc4j.yaml file to override the LOTL location. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration):
+  - before version 5.0.0: `TSL_LOCATION: "https://ec.europa.eu/tools/lotl/eu-lotl.xml"`
+  - since version 5.0.0: `LOTL_LOCATION: "https://ec.europa.eu/tools/lotl/eu-lotl.xml"`
+* Set the new location programmatically via `Configuration` object. The general instructions can be found [here](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#using-configuration):
+  - before version 5.0.0: `configuration.setTslLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");`
+  - since version 5.0.0: `configuration.setLotlLocation("https://ec.europa.eu/tools/lotl/eu-lotl.xml");`
 
 ## Integrating with Web browsers
 See a working example: [DigiDoc4j with hwcrypto.js example demo Web application](https://github.com/open-eid/digidoc4j-hwcrypto-demo)
