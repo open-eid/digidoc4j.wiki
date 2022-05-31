@@ -28,10 +28,10 @@ There are different options to set the new location:
 
 In DigiDoc4J version **5.0.0** a configurable mechanism for [TSL refresh callbacks](#tsl-refresh-callbacks-since-version-500) was added. In case no custom callback is configured and DigiDoc4J uses its default implementation of the callback, any of the following exceptions might be thrown either when triggering a TSL refresh manually, or when creating or validating signatures (which might trigger a TSL refresh automatically if the internal state of the TSL has expired):
 
-* [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) - a generic error, encountered during loading or refreshing the TSL, or an aggregating exception that aggregates a collection of other exceptions that have occurred during loading or refreshing the TSL.
-  - [TslDownloadException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslDownloadException.java) - the LOTL or a national Trusted List has failed to download.
-  - [TslParsingException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslParsingException.java) - the LOTL or a national Trusted List has failed to parse.
-  - [TslValidationException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) - the LOTL or a national Trusted List has failed to validate.
+* [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) - a generic error, encountered during loading or refreshing the TSL, or an aggregating exception that aggregates a collection of other exceptions that have occurred during loading or refreshing the TSL.
+  - [TslDownloadException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslDownloadException.java) - the LOTL or a national Trusted List has failed to download.
+  - [TslParsingException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslParsingException.java) - the LOTL or a national Trusted List has failed to parse.
+  - [TslValidationException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) - the LOTL or a national Trusted List has failed to validate.
 
 An inconclusive list of possible error messages and their meanings:
 
@@ -96,8 +96,8 @@ DigiDoc4j is slow only in the first run, when it downloads the EU TSL (EU Truste
 Trusted EU TSL signing certificates are used for validating the signature of the [root TSL](https://webgate.ec.europa.eu/tl-browser/#/tl/EU) (i.e. the List of Trusted Lists - LOTL) published by the European Commission.
 
 DigiDoc4j library stores the LOTL signing certificates in a truststore, e.g:
-* before DigiDoc4J version 5.0.0: [keystore.jks](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/keystore/keystore.jks)
-* since DigiDoc4J version 5.0.0: [lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12)
+* before DigiDoc4J version 5.0.0: [keystore.jks](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/keystore/keystore.jks)
+* since DigiDoc4J version 5.0.0: [lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/truststores/lotl-truststore.p12)
 
 ### Regular LOTL - TSL without pivot LOTL support
 
@@ -107,12 +107,12 @@ In order to update the truststore for the LOTL signing certificates, do as follo
 ![Certificate](https://github.com/open-eid/digidoc4j/wiki/tsl_example.png)
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate a new truststore with the new certificates.
 3. Use the newly generated truststore with DigiDoc4j:
-   * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
-   * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
+   * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
+     - using [API](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
+     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
+   * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
+     - using [API](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
+     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
 
 ### TSL with pivot LOTL support enabled (since version 5.0.0)
 
@@ -123,12 +123,12 @@ With pivot LOTL mechanism, only the initial set of LOTL signing certificates nee
 1. Copy the trusted EU LOTL signing certificates from the annex of the [Information related to data on Member States' trusted lists](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java) to generate a new truststore with the new certificates.
 3. Use the newly generated truststore with DigiDoc4j:
-   * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
-   * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
+   * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
+     - using [API](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
+     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
+   * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
+     - using [API](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
+     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
 
 ### Troubleshooting issues with LOTL signing certificates
 
@@ -143,7 +143,7 @@ Possible errors in log when LOTL is signed with new certificate that DigiDoc4J i
 
 | Since DigiDoc4J version 5.0.0 |
 | :---------------------------- |
-| In case the default [TSL refresh callback](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#tsl-refresh-callbacks-since-version-500) is used, possible errors could include a [TslValidationException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) with error messages `Failed to validate <EU> LoTL: ...` and/or `<EU> LoTL validation failed; indication: INDETERMINATE; sub-indication: NO_CERTIFICATE_CHAIN_FOUND`. |
+| In case the default [TSL refresh callback](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#tsl-refresh-callbacks-since-version-500) is used, possible errors could include a [TslValidationException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslValidationException.java) with error messages `Failed to validate <EU> LoTL: ...` and/or `<EU> LoTL validation failed; indication: INDETERMINATE; sub-indication: NO_CERTIFICATE_CHAIN_FOUND`. |
 
 
 ## How to sign with Estonian Mobile ID or Smart-ID?
@@ -333,7 +333,7 @@ In case the default SSL truststore that comes with Java is not suitable for TSL 
 
 | DigiDoc4j version 4.X.X |
 | :---------------------- |
-| The server certificate of the Estonian trust list used to not be trusted by the default truststore that comes with Java, so Digidoc4J **4.X.X** versions come with their own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's national Trusted List providers that serve their lists over a secure connection. The truststore also includes the CA certificate for the EU List of Trusted Lists (LOTL) itself. |
+| The server certificate of the Estonian trust list used to not be trusted by the default truststore that comes with Java, so Digidoc4J **4.X.X** versions come with their own [TSL SSL truststore](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/ssl/tsl_truststore.p12) which is applied in "PROD" mode by default. This truststore contains the CA certificates of each European country's national Trusted List providers that serve their lists over a secure connection. The truststore also includes the CA certificate for the EU List of Trusted Lists (LOTL) itself. |
 
 Specifying a custom SSL truststore for TSL loading only, can be done via digidoc4j.yaml:
 ```YAML
@@ -344,7 +344,7 @@ TSL_SSL_TRUSTSTORE_TYPE: PKCS12
 
 | DigiDoc4j version 4.X.X |
 | :---------------------- |
-| When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include DigiDoc4J-provided TSL SSL truststore configuration** in their custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *DigiDoc4J-provided TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate [digidoc4j-test.yaml](https://github.com/open-eid/digidoc4j/blob/public-4.3.0/digidoc4j/src/main/resources/digidoc4j-test.yaml) can be used without the need to explicitly configure any TSL SSL truststore.* |
+| When using **custom digidoc4j.yaml** configuration file and needing to use the default TSL (in "PROD" mode), **one must also include DigiDoc4J-provided TSL SSL truststore configuration** in their custom digidoc4j.yaml file. An example TSL SSL truststore configuration can be seen in the [default digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file. **NB:** *DigiDoc4J-provided TSL SSL truststore must not be used in "TEST" mode with default test TSL, as this truststore does not contain SSL certificates for the default test TSL; for "TEST" mode, separate [digidoc4j-test.yaml](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/digidoc4j-test.yaml) can be used without the need to explicitly configure any TSL SSL truststore.* |
 
 This can also be done programmatically through `Configuration` object:
 ```Java
@@ -385,7 +385,7 @@ Providing custom data loaders is done via [**DataLoaderFactory**](https://github
 
 ### Custom TSL file loader (since version 5.0.0)
 Starting from DigiDoc4j version **5.0.0**, configuring custom data loaders for loading **TSL** is deprecated. The preferred way to provide custom functionality for TSL loading is via the _DSSFileLoader_ interface.
-Providing custom file loaders is done via [**DSSFileLoaderFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/DSSFileLoaderFactory.java) interface whose implementations can be registered in the **Configuration** object via the following method:
+Providing custom file loaders is done via [**DSSFileLoaderFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/DSSFileLoaderFactory.java) interface whose implementations can be registered in the **Configuration** object via the following method:
 * `setTslFileLoaderFactory(DSSFileLoaderFactory)` for loading TSL
 
 Configuring custom data loaders for TSL is still supported, but the following must be considered:
@@ -481,7 +481,7 @@ As a temporary workaround, it is possible to use `syncronized` block on `Conatai
 
 Starting from DigiDoc4J version **5.0.0**, a configurable mechanism was added for validating the internal state of the TSL after it has been refreshed in DigiDoc4J. A TSL refresh refers to either the initial download, parsing and validation of LOTL and national Trusted Lists, or subsequent repetitions of the same actions triggered by either a [manual refresh](Examples-of-using-it#pre-loading-tsl) or an access to the internal TSL by a signing or a validation process after the internal state of the TSL has expired.
 
-A TSL refresh callback is an implementation of the [TSLRefreshCallback](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/TSLRefreshCallback.java) functional interface which accepts an instance of [TLValidationJobSummary](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/apidocs/eu/europa/esig/dss/spi/tsl/TLValidationJobSummary.html) and returns either a `boolean` or throws an exception:
+A TSL refresh callback is an implementation of the [TSLRefreshCallback](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/TSLRefreshCallback.java) functional interface which accepts an instance of [TLValidationJobSummary](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/apidocs/eu/europa/esig/dss/spi/tsl/TLValidationJobSummary.html) and returns either a `boolean` or throws an exception:
 ```Java
 public interface TSLRefreshCallback extends Serializable {
   boolean ensureTSLState(TLValidationJobSummary summary);
@@ -493,7 +493,7 @@ public interface TSLRefreshCallback extends Serializable {
 * In all other cases, the callback should return `true`, meaning that **the TSL is in a good state** and no refresh is required until the next time the internal state of the TSL expires again.
 
 A custom TSL refresh callback can be specified via the `setTslRefreshCallback(TSLRefreshCallback)` method of the `Configuration` class. In case no custom callback is specified, a default callback is used. The default callback behaves in the following manner:
-* Throws a [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) (or any of its subclasses) in case:
+* Throws a [TslRefreshException](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/exceptions/TslRefreshException.java) (or any of its subclasses) in case:
   - the LOTL has failed to download, parse or validate successfully, regardless of whether this was an initial or a subsequent TSL refresh.
   - a Trusted List of a required territory\* has failed to download, parse or validate successfully, regardless of whether this was an initial or a subsequent TSL refresh.
   - no Trusted Lists of a LOTL have downloaded, parsed and validated successfully, regardless of whether this was an initial or a subsequent TSL refresh.

@@ -1,8 +1,12 @@
+# The 4.x.x branch
+
+It is recommended to migrate your systems over to DigiDoc4j 5.x.x.
+
 # The 3.x.x branch
 
 The 3.x.x branch of DigiDoc4j is intended for legacy systems. It is recommended to migrate your systems over to DigiDoc4j 4.x.x.
 
-**Support for 3.x.x is ended by end of 2020 and no further updates are planned.**
+**Support for 3.x.x has ended by the end of 2020 and no further updates are planned.**
 
 ## Downgraded dependencies (since version 3.3.1)
 
