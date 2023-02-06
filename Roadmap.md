@@ -1,13 +1,22 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
-# 5.X.X 
-## 5.0.0 - April 2022
+# 5.X.X  (Master branch)
+## 5.X.X - June 2023 if additional changes are needed for BDOC TM
+* Block creation of BDOC TM signatures
+
+## 5.1.0 - March 2023
+* DSS 5.11.1
+* Bug fixes
+* Base library updates
+
+## 5.0.0 - May 2022
 * DSS 5.9
 * Pivot LOTL
 * Bug fixes
 * Base library updates
 
-# 4.X.X (Master branch)
+# 4.X.X (4.x.x branch)
+**Support for 4.x.x branch ended at December 2022**
 
 ## 4.3.0 - November 2021
 * DSS 5.8
