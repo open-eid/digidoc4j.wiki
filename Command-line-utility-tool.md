@@ -16,19 +16,19 @@ It is possible to invoke the library in test mode by adding `-Ddigidoc4j.mode=TE
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar`
 
-## Sample of using the digidoc4j utility
+## Examples of using the digidoc4j utility
 
 In the following subsection some examples are provided for using the utility.
 
-## Creating an ASICE container
+### Creating an ASICE container
 
-### Using keystore
+A valid container contains at least one document and is signed.
 
-A valid container contains at least one document and is signed. To create such a container:
+#### Signing with PKCS#12 (keystore)
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>"`
 
-### Using the ID-card (or any other hardware token)
+#### Signing with PKCS#11 (ID-card or any other hardware token)
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
 
@@ -53,7 +53,7 @@ Example how to create and sign ASICE container in testing environment:
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "test.asice" -add "test.pdf" "application/pdf" -pkcs11 "/usr/local/lib/opensc-pkcs11.so" "12345" "1"`
 
-### Creating multiple signed containers
+#### Creating multiple signed containers
 
 To create signatures of all the files within a directory, you need to specify the input directory containing data files, and output directory where the signed containers will be saved.
 
@@ -61,13 +61,15 @@ To create signatures of all the files within a directory, you need to specify th
 
 e-tokens which are bought from SK are initialized in FIPS 140-2 or EAL4+ CC v3.1 rez mode. Thanks to that PIN-code cannot be cached without adding PIN-caching to script. This means that you cannot use `-inputDir`, but can use only `-in` parameter with those tokens.
 
-### Usage of AIA OCSP
+More information about creating and signing multiple containers can be found from [this article](https://www.id.ee/artikkel/soovitame-id-kaardiga-massallkirjastamise-asemel-kasutada-voimalusel-e-templit/).
+
+#### Usage of AIA OCSP
 
 It is possible to use automatic AIA OCSP selection for signatures when specifying the `-aiaocsp` or `--aiaocsp` option. AIA OCSP usage is not possible for LT_TM profile. More information can be found in the [QA section](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310).
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" "<input_file_name_and_path>" "<mime_type>" -aiaocsp -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
 
-## Container Validation
+### Container Validation
 
 The utility performs validation when specifying the `-verify` or `-v` option. The output shows all signatures and their statuses as well as all errors:
 
@@ -87,29 +89,29 @@ In order to see more detailed report of validation process you can specify `-r <
 
 Then you can find in given report directory following xml-files: `validationReport.xml`, `validationDiagnosticData*.xml`, `validationDetailReport*.xml` and `validationSimpleReport*.xml`.
 
-## Working with detached XAdES signatures
+### Working with detached XAdES signatures
 
-### Signing with PKCS#12
+#### Signing with PKCS#12
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -pkcs12 "<pkcs12_token_file>" "<pkcs12_token_password>" -sigOutputPath <path_of_to_be_created_signature_file>`
 
-### Signing with PKCS#11
+#### Signing with PKCS#11
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
 
-### Signing with multiple digest files (either with PKCS#11 or PKCS#12)
+#### Signing with multiple digest files (either with PKCS#11 or PKCS#12)
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
 
-### Validation
+#### Validation
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -sigInputPath <signature_file_path>`
 
-### Validation with multiple digest files
+#### Validation with multiple digest files
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -sigInputPath <signature_file_path>`
 
-## Using the time-mark signature profile for BDOC and detached signatures
+### Using the time-mark signature profile for BDOC and detached signatures
 
 To create and sign an BDOC container you need to specify the signature profile using the `-profile` option `LT_TM` and the output file extension has to be `.bdoc`:
 
