@@ -314,7 +314,7 @@ When the feature is turned on then:
   - or the default url http://ocsp.sk.ee/ (or http://demo.sk.ee/ocsp for TEST mode) if no OCSP url is explicitly configured
 
 ## Enforcement of SSL certificates validation (since version 4.0.0-RC.1)
-Since version 4.0.0-RC.1, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via digidoc4j.yaml:
+Since version **4.0.0-RC.1**, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via `digidoc4j.yaml`:
 ```YAML
 SSL_TRUSTSTORE_PATH: path/to/custom/ssl/truststore.p12
 SSL_TRUSTSTORE_PASSWORD: custom-ssl-truststore-password
@@ -327,6 +327,34 @@ configuration.setSslTruststorePassword("custom-ssl-truststore-password");
 configuration.setSslTruststoreType("PKCS12");
 ```
 Additionally, SSL settings can be configured separately for each supported connection type (**TSL**, **OCSP** and **TSP**), by prefixing the YAML parameter with either **TSL_**, **OCSP_** or **TSP_**, or using the overloaded `setSsl*For()` methods which take the type of the connection as their first argument. SSL configuration for specific connection types overrides the generic SSL configuration (if present).
+
+### Default TLS protocols and cipher suites (since version 5.1.0)
+Since version **5.1.0**, DigiDoc4j default configuration files `digidoc4j.yaml` and `digidoc4j-test.yaml` contain default [TLS configuration](https://github.com/open-eid/digidoc4j/blob/public-5.1.0/digidoc4j/src/main/resources/digidoc4j.yaml#L163-L173).
+This enables both **TLSv1.2** and **TLSv1.3** for all outbound connections, as well as enforces a recommended set of cipher suites.
+
+As per the [Cryptographic Algorithms Lifecycle Report from 2021](https://www.ria.ee/en/media/1473/download), using **AES-GCM** and **ChaCha20-Poly1305** cipher suites are recommended.
+Because the minimum Java version for DigiDoc4j is Java 8, which does not support *ChaCha20-Poly1305* cipher suites, the default set of enabled cipher suites for outbound connections in the current version of DigiDoc4j is:
+* for **TLSv1.3**:
+  - `TLS_AES_128_GCM_SHA256`
+  - `TLS_AES_256_GCM_SHA384`
+* for **TLSv1.2**:
+  - `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256`
+  - `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+  - `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
+  - `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
+
+In case Java 11 or newer is used for running DigiDoc4j, *ChaCha20-Poly1305* cipher suites can be enabled by defining them in a custom `digidoc4j.yaml` file:
+* for **TLSv1.3**:
+  - `TLS_CHACHA20_POLY1305_SHA256`
+* for **TLSv1.2**:
+  - `TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256`
+  - `TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256`
+
+**NB: When using your own custom configuration files for DigiDoc4j** (`digidoc4j.yaml` and/or `digidoc4j-test.yaml`)**, it is advisable to also include the recommended TLS configuration in order to avoid allowing any insecure cipher suites!**
+
+**NB:** When receiving an error **"Received fatal alert: protocol_version"** when loading the LOTL or any of the trusted lists, it may indicate that the server that serves the problematic trusted list supports only such TLS protocol versions that are currently not enabled for the outbound connections.
+E.g. at the time of the release of DigiDoc4j 5.1.0, the trusted list of France is served over *TLSv1.3* only.
+In such a case, make sure that you have set the default protocol to *TLSv1.3* and supported protocols to *TLSv1.2* and *TLSv1.3* either via your DigiDoc4j configuration file or via the `setSslProtocol*` and `setSslProtocols*` methods in the `Configuration` class.
 
 ### Custom TSL SSL truststore
 In case the default SSL truststore that comes with Java is not suitable for TSL loading for some reason, a custom TSL SSL truststore can be configured. DigiDoc4J **4.X.X** versions come with their own custom TSL SSL truststore which is applied by default. Since version **5.0.0** this custom truststore has been removed and DigiDoc4J uses the default Java truststore by default again for TSL loading.
