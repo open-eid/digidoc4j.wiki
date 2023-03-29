@@ -381,7 +381,7 @@ Providing custom data loaders is done via [**DataLoaderFactory**](https://github
 * ~~`setTslDataLoaderFactory(DataLoaderFactory)`~~ for loading TSL (**deprecated in version 5.0.0**)
 * `setTspDataLoaderFactory(DataLoaderFactory)` for making timestamp requests
 * `setOcspDataLoaderFactory(DataLoaderFactory)` for making OCSP requests
-* `setAiaDataLoaderFactory(DataLoaderFactory)` for accessing AIA certificate sources
+* ~~`setAiaDataLoaderFactory(DataLoaderFactory)`~~ for accessing AIA certificate sources (**deprecated in version 5.1.0**)
 
 ### Custom TSL file loader (since version 5.0.0)
 Starting from DigiDoc4j version **5.0.0**, configuring custom data loaders for loading **TSL** is deprecated. The preferred way to provide custom functionality for TSL loading is via the _DSSFileLoader_ interface.
@@ -391,6 +391,15 @@ Providing custom file loaders is done via [**DSSFileLoaderFactory**](https://git
 Configuring custom data loaders for TSL is still supported, but the following must be considered:
 * a custom TSL data loader is applied only if no custom TSL file loader is configured; in case a custom file loader is configured as well, the file loader is prioritized over the data loader
 * in case a custom TSL data loader does not implement the _DSSFileLoader_ interface, it is wrapped into a _FileCacheDataLoader_ which uses the [default TSL cache directory](#how-to-clear-tsl-cache) and configured TSL cache expiration time; to avoid wrapping the custom data loader, it must implement the _DSSFileLoader_ interface
+
+### Custom AIA source (since version 5.1.0)
+Starting from DigiDoc4j version **5.1.0**, configuring custom data loaders for fetching certificates from AIA URLs is deprecated. The preferred way to provide custom functionality for AIA certificate resolution is via the _AIASource_ interface.
+Providing custom AIA sources is done via [**AIASourceFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/AIASourceFactory.java) interface whose implementations can be registered in the **Configuration** object via the following method:
+* `setAiaSourceFactory(AIASourceFactory)` for resolving AIA certificates
+
+Configuring custom data loaders for fetching AIA certificates is still supported, but the following must be considered:
+* a custom AIA data loader is applied only if no custom AIA source is configured; in case a custom AIA source is configured as well, the AIA source is prioritized over the data loader
+* in case only a custom AIA data loader is configured, it is wrapped into the [DefaultAIASource](https://github.com/open-eid/sd-dss/blob/dss-5.11.1.d4j.1/dss-spi/src/main/java/eu/europa/esig/dss/spi/x509/aia/DefaultAIASource.java) implementation
 
 ## How to configure Digidoc4j to use proxy servers
 Digidoc4j's default data loaders can be configured to use proxies either via digidoc4j.yaml:
