@@ -389,6 +389,8 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 **NB! Digidoc4j 4.X.X users.**
 Estonian TSL SSL certificate was updated on 22.07.2021 to new certificate issued by DigiCert TLS RSA SHA256 2020 CA1. The root certificate of this CA (DigiCert Global Root CA) is trusted by the default Digidoc4j truststore since version 4.0.0. However, if you are using a custom truststore to manage the certificates by yourself then you may need to update your truststore.
 
+**NB:** When receiving an error **"Unable to process GET call for url [...]. Reason : [PKIX path building failed: ...: unable to find valid certification path to requested target]"** when loading the LOTL or any of the trusted lists for required countries, it may indicate that the server hosting the requested resource is not trusted by DigiDoc4j. E.g. at the time of the release of DigiDoc4j 5.1.0, the SSL certificate of the trusted list of France is not trusted in the default Java truststore. In such a case, make sure to use a custom TSL SSL truststore which is up-to-date and contains the trusted certificates of all the required countries.
+
 #### Updating a custom TSL SSL truststore
 
 When using a custom truststore or the TSL truststore that comes with DigiDoc4j 4.X.X versions, it may be occasionally necessary to update this truststore in case any of the national Trusted List providers or the EU LOTL provider change anything about how or where they serve their content from. To make this task easier, a command line tool [TLS Truststore Generator](https://github.com/open-eid/tls-truststore-generator) can be used. This tool gathers currently used certificates from TSL. For adding certificates proactively, a keytool or similar can be used.
