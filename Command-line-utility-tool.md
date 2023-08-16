@@ -12,15 +12,15 @@ After running the previous command, it shows the list of all available commands 
 
 ## Test mode
 
-It is possible to invoke the library in test mode by adding `-Ddigidoc4j.mode=TEST`. In this mode demo timestamping and demo OCSP services are used together with demo TSL, allowing to use TEST certificates.
+It is possible to invoke the library in test mode by adding `-Ddigidoc4j.mode=TEST`. In this mode, demo timestamping and demo OCSP services are used together with demo TSL, allowing to use TEST certificates.
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar`
 
 ## Examples of using the digidoc4j utility
 
-In the following subsection some examples are provided for using the utility.
+In the following subsection, some examples are provided for using the utility.
 
-### Creating an ASICE container
+### Creating an ASiC-E container
 
 A valid container contains at least one document and is signed.
 
@@ -49,7 +49,7 @@ In order to investigate possibilities one can use OpenSC tools, for example:
 
 `pkcs11-tool -L --module /usr/local/lib/opensc-pkcs11.so`
 
-Example how to create and sign ASICE container in testing environment: 
+Example how to create and sign ASiC-E container in testing environment: 
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "test.asice" -add "test.pdf" "application/pdf" -pkcs11 "/usr/local/lib/opensc-pkcs11.so" "12345" "1"`
 
@@ -65,7 +65,7 @@ More information about creating and signing multiple containers can be found fro
 
 #### Usage of AIA OCSP
 
-It is possible to use automatic AIA OCSP selection for signatures when specifying the `-aiaocsp` or `--aiaocsp` option. AIA OCSP usage is not possible for LT_TM profile. More information can be found in the [QA section](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310).
+It is possible to use automatic AIA OCSP selection for signatures when specifying the `-aiaocsp` or `--aiaocsp` option. More information can be found in the [QA section](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310).
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" "<input_file_name_and_path>" "<mime_type>" -aiaocsp -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
 
@@ -110,13 +110,3 @@ Then you can find in given report directory following xml-files: `validationRepo
 #### Validation with multiple digest files
 
 `java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -sigInputPath <signature_file_path>`
-
-### Using the time-mark signature profile for BDOC and detached signatures
-
-To create and sign an BDOC container you need to specify the signature profile using the `-profile` option `LT_TM` and the output file extension has to be `.bdoc`:
-
-`java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -profile LT_TM -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"`
-
-To create a detached XadES signature:
-
-`java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -xades -digFile "<file_name>" "<base64_encoded_sha256_digest>" "<mime_type>" -profile LT_TM -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>" -sigOutputPath <path_of_to_be_created_signature_file>`
