@@ -1,7 +1,21 @@
 # Questions & Answers
 
+## Discontinuation of TimeMark signature creation
+In the second half 2023 the [support for creating TimeMark-based signatures will be phased out](https://www.id.ee/en/article/ria-stops-supporting-the-creation-of-the-bdoc-tm-digital-signature-format-in-the-software-it-develops/):
+* Starting from **November 1, 2023**, the paid OCSP service provided by SK ID Solutions AS will not support the creation of TimeMark signatures.
+* Since **August 8, 2023**, the demo OCSP service provided by SK ID Solutions AS does not support the creation of TimeMark signatures.
+* Since Digidoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued.
+
+This does not affect the validation of existing TimeMark signatures or the validation of existing containers containing TimeMark signatures.
+
+## "Not supported: Can't create LT_TM signatures" error when trying to create LT_TM profile signatures.
+Since Digidoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued!
+Read more from [here](#discontinuation-timemark-signature-creation).
+
 ## "Cannot add BDoc specific (LT_TM) signature to ASiCE container" error on adding LT_TM profile signature to container.
-TimeMark based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container.
+TimeMark-based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container.
+
+**NB:** the support for creating TimeMark signatures will be entirely phased out in 2023! Read more from [here](#discontinuation-timemark-signature-creation).
 
 ## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
