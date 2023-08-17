@@ -1,5 +1,5 @@
 # How to use it
-Here is a simple example of creating and signing a container with a private key and a password.
+Here is a set of examples for creating and validating containers and signatures.
 
 ## Maven
 You can use the library as a Maven dependency from the Maven Central (http://mvnrepository.com/artifact/org.digidoc4j/digidoc4j)
@@ -18,10 +18,10 @@ You can download the library (`digidoc4j.jar`) and all its dependencies from the
 - `digidoc4j-util.zip` contains the [Command Line Utility Tool](https://github.com/open-eid/digidoc4j/wiki/Command-line-utility-tool). It is a separate application for handling signatures from a command line. Do NOT add `digidoc4j-util.jar` to your application classpath.
 
 ## Simple external signing example (e.g. signing in Web)
-This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of doing two step external signing process (since version 2.0.0):
+This is a typical example of signing in the Web where the user provides a certificate to be used for signing and then signs the container by entering a pin code. It is an example of performing two-step external signing process (since version 2.0.0):
 
-1. A signature dataset containing the digest of the file(s) to be signed is generated (`DataToSign` object) from the signature parameters and container content, and the dataset is then signed in an “external” service (e.g. Using Mobile ID or Smart-ID).
-2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method)
+1. A signature dataset containing the digest of the file(s) to be signed is generated (`DataToSign` object) from the signature parameters and container content, and the dataset is then signed in an “external” service (e.g. using Mobile-ID or Smart-ID).
+2. The signature value returned from the external service is then used to create a fully valid signature (using `dataToSign.finalize` method).
 
 ```java
 //Create a container with a text file to be signed
@@ -46,7 +46,7 @@ byte[] signableData = dataToSign.getDataToSign();
 //Sign the signature dataset
 byte[] signatureValue = signDataSomewhereRemotely(signableData, DigestAlgorithm.SHA256);
 
-//Finalize the signature with OCSP response and timestamp (or timemark)
+//Finalize the signature with OCSP response and timestamp
 Signature signature = dataToSign.finalize(signatureValue);
 
 //Add signature to the container
@@ -108,13 +108,13 @@ List<DigiDoc4JException> validationWarnings = result.getWarnings();
 List<DigiDoc4JException> containerErrors = result.getContainerErrors();//Container format errors
 List<DigiDoc4JException> containerWarnings = result.getContainerWarnings();
 
-//See the validation report in XML (for debugging only - DO NOT USE YOUR APPLICATION LOGIC ON IT)
+//See the validation report in XML (for debugging only - DO NOT BASE YOUR APPLICATION LOGIC ON IT)
 String validationReport = result.getReport();
 ```
 
 ## More detailed examples
 ### Creating a new container
-Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers. We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container. By default ASICE container is created. If it is needed to add LT_TM profile signatures to the container you need to specifically set the container type to BDOC as shown in example below.
+Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers. We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container. By default, ASiC-E container is created.
 
 NB! There is known issue on concurrent container handling with ContainerBuilder. For more details see [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#unexpected-behavior-on-creating-or-opening-different-type-of-containers-concurrently-since-version-200)
 
@@ -123,9 +123,9 @@ NB! There is known issue on concurrent container handling with ContainerBuilder.
 // Use only a single configuration object for all the containers so operation times would be faster.
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
-// Creating a BDOC container
+// Creating an ASiC-E container
 Container container = ContainerBuilder
-		.aContainer(Container.DocumentType.BDOC)  // Specifying container type: "BDOC" or "ASICE". Default is ASICE.
+		.aContainer(Container.DocumentType.ASICE)  // Specifying container type. Default is ASICE.
 		.withConfiguration(configuration)  // Using our configuration
 		.withDataFile("testFiles/legal_contract_1.txt", "text/plain")  // Adding a document from a hard drive
 		.withDataFile(inputStream, "legal_contract_2.txt", "text/plain")  // Adding a document from a stream
@@ -133,10 +133,10 @@ Container container = ContainerBuilder
 ```
 
 ### Opening an existing container
-Open a container located in `testFiles/test-container.bdoc`
+Open a container located in `testFiles/test-container.asice`
 ```java
 Container container = ContainerOpener
-		.open("testFiles/test-container.bdoc");
+		.open("testFiles/test-container.asice");
 ```
 
 ### Opening a container with more parameters
@@ -154,7 +154,7 @@ Container container = ContainerOpener
 ### Opening container from an input stream
 ```java
 // Reading a file to a stream
-InputStream inputStream = FileUtils.openInputStream(new File("test-container.bdoc"));
+InputStream inputStream = FileUtils.openInputStream(new File("test-container.asice"));
 
 // Open container from a stream
 Container container = ContainerOpener
@@ -183,7 +183,7 @@ DigestAlgorithm digestAlgorithm = dataToSign.getDigestAlgorithm(); // Will retur
 ```
 
 ### Adding signature role
-Here we are creating a signature that is signed on the city of San Pedro, in the state of Puerto Vallarta, with postal code 13456 and in the country of [Val Verde](https://en.wikipedia.org/wiki/Val_Verde_(fictional_country)). The signer has two roles: Manager and Suspicious Fisherman.
+Here we are creating a signature that is signed in the city of San Pedro, in the state of Puerto Vallarta, with postal code 13456 and in the country of [Val Verde](https://en.wikipedia.org/wiki/Val_Verde_(fictional_country)). The signer has two roles: Manager and Suspicious Fisherman.
 ```java
 SignatureBuilder builder = SignatureBuilder
 		.aSignature(container)
@@ -199,10 +199,8 @@ Here we specify datafile digest algorithm to be SHA-256, signature digest algori
 
 The possible signature profiles are:
 * LT - Time-stamp and OCSP confirmation
-* LT_TM - Time-mark, similar to LT
 * LTA - Archive timestamp, same as XAdES LTA (Long Term Archive time-stamp)
 * B_BES - no profile
-* B_EPES - no profile, with signature id
 
 ```java
 // Signature certificate used in the signing process
@@ -299,7 +297,7 @@ String postalCode = signature.getPostalCode();
 String country = signature.getCountryName();
 List<String> signerRoles = signature.getSignerRoles();
 
-// Signature profile: LT (ASIC-E), LT_TM (BDOC) etc.
+// Signature profile: LT, LTA etc.
 SignatureProfile signatureProfile = signature.getProfile();
 
 // The full (XAdES) signature in bytes containing OCSP, TimeStamp etc
@@ -350,8 +348,9 @@ If you prefer to create a configuration object yourself, then make sure to pass 
 // Test configuration. Use only a single configuration object for all the containers so operation times would be faster.
 Configuration configuration = new Configuration(Configuration.Mode.TEST);
 
-// Creating a ASICE container with the test configuration
+// Creating an ASiC-E container with the test configuration
 Container container = ContainerBuilder
+		.aContainer()
 		.withConfiguration(configuration)  // Using our configuration
 		.build();
 ```
@@ -427,7 +426,7 @@ DataToSign dataToSign = SignatureBuilder
 		.withSigningCertificate(signingCert)
 		.buildDataToSign();
 
-// You get the signable data (containing the digest(s) of the signable file(S)), over whose digest the signature will be calculated
+// You get the signable data (containing the digest(s) of the signable file(s)), over whose digest the signature will be calculated
 byte[] signableData = dataToSign.getDataToSign();
 
 // In this point you would like to save all the data
@@ -672,7 +671,7 @@ DataToSign dataToSign = DetachedXadesSignatureBuilder.withConfiguration(configur
 // sign the data
 byte[] signatureValue = signDigestSomewhereRemotely(dataToSign.getDataToSign(), dataToSign.getDigestAlgorithm());
 
-// Finalize the signature with OCSP response and timestamp (or timemark)
+// Finalize the signature with OCSP response and timestamp
 Signature signature = dataToSign.finalize(signatureValue);
 ```
 
