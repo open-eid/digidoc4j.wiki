@@ -1,7 +1,10 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
 # 5.X.X  (Master branch)
-## 5.X.X - June 2023 if additional changes are needed for BDOC TM
+## 5.X.X
+* DSS 5.12.1
+
+## 5.2.0 - September 2023
 * Block creation of BDOC TM signatures
 
 ## 5.1.0 - March 2023
