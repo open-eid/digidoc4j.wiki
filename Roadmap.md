@@ -1,8 +1,11 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
 # 5.X.X  (Master branch)
-## 5.X.X
-* DSS 5.12.1
+## 5.4.0 - September 2024
+* LTA support
+
+## 5.3.0 - March 2024
+* DSS 6.0
 
 ## 5.2.0 - September 2023
 * Block creation of BDOC TM signatures
@@ -38,9 +41,10 @@ NB! Roadmap is information purposes only! Subject to change without prior notice
 * Base library updates
 
 # Past events
+## 26.09.2023 Digidoc4j integrators meeting
+Recording can be found [here](https://youtu.be/VbBA2pxVXz8) (in estonian).
 
 ## 15.03.2022 Digidoc4j integrators meeting
-
 Recording can be found [here](https://youtu.be/XTA4Qilg5Ts) (in estonian).
 
 
