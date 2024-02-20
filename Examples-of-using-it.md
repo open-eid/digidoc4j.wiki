@@ -385,27 +385,42 @@ TRUSTED_TERRITORIES: EE, LV, FR
 ```
 
 ### Configuring custom OCSP responders (for other than Estonian certificates issued by SK ID Solutions AS)
-If you would like to create signatures using certificates which are not issued by any issuer recognized by the SK ID Solutions AS OCSP responder (http://ocsp.sk.ee/), which is used by default, then you have to configure Digidoc4J to use appropriate OCSP responders for such certificates.
 
-The preferred method is to [enable AIA OCSP usage](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310), which by default fetches OCSP URL-s from certificates. For cases when OCSP URL is not present in a certificate, a list of default AIA OCSP-s can be configured by mapping each specific issuer CN to a specific URL. For more information, see the link above.
+If you would like to create signatures using certificates which are not issued by any issuer recognized by the
+SK ID Solutions AS OCSP responder (http://ocsp.sk.ee/), which is used by default (when AIA OCSP usage is disabled or
+an OCSP URL is not present in the signing certificate), then you have to configure DigiDoc4j to use appropriate OCSP
+responders for such certificates.
 
-For fallback purposes or in case the AIA OCSP usage cannot be enabled, the default OCSP source must be configured. This can be done via digidoc4j.yaml:
-```YAML
+The preferred method is to
+[enable AIA OCSP usage](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310)
+(enabled by default since DigiDoc4j **5.3.0**), which by default fetches OCSP URL-s from certificates.
+For cases when OCSP URL is not present in a certificate, a list of default AIA OCSP-s can be configured by mapping each
+specific issuer CN to a specific URL. For more information, see the link above.
+
+For fallback purposes or in case the AIA OCSP usage cannot be enabled, the default OCSP source must be configured.
+This can be done via `digidoc4j.yaml`:
+
+```yaml
 OCSP_SOURCE: http://custom.ocsp/
 ```
+
 Or programmatically through `Configuration` object:
-```Java
+
+```java
 configuration.setOcspSource("http://custom.ocsp/");
 ```
 
-In case support for multiple different OCSP responders is needed, you can create multiple configuration objects: one configuration object instance for each OCSP responder. In order to decide which configuration object instance to use for signing, you can, for example, determine the country of the person who is signing by looking at the signer certificate:
+In case support for multiple different OCSP responders is needed, you can create multiple configuration objects:
+one configuration object instance for each OCSP responder.
+In order to decide which configuration object instance to use for signing, you can, for example, determine the country
+of the person who is signing by looking at the signer certificate:
+
 ```java
 //Get the country code of the signer
 X509Certificate signerCert;
 X509Cert cert = new X509Cert(signerCert);
 String countryCode = cert.getSubjectName(X509Cert.SubjectName.C);
 ```
-
 
 ### Saving Container and DataToSign objects during signature creation
 In some applications it may be necessary to save the state of the objects (Container and DataToSign objects) when creating a signature in multiple steps. If you need such functionality, then it is possible to save the objects on a disk or in a serialized form during the signature creation process before finalizing the signature. This functionality is optional and should be used only when necessary.

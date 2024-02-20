@@ -95,11 +95,24 @@ More information about creating and signing multiple containers can be found fro
 
 #### Usage of AIA OCSP
 
-It is possible to use automatic AIA OCSP selection for signatures when specifying the `-aiaocsp` or `--aiaocsp` option. More information can be found in the [QA section](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310).
+It is possible to use automatic AIA OCSP selection for signature creation. More information can be found in the
+[QA section](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310).
+
+Since DigiDoc4j version **5.3.0**, preference to use AIA OCSP is enabled by default.
+AIA OCSP preference can be disabled by specifying the `-noaiaocsp` or `--noaiaocsp` option.
+
+```shell
+java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<container_file_path>" -add "<path_of_datafile_to_add>" "<mime_type>" -noaiaocsp -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"
+```
+
+Prior to DigiDoc4j version **5.3.0**, preference to use AIA OCSP had to be enabled explicitly by specifying the
+`-aiaocsp` or `--aiaocsp` option.
 
 ```shell
 java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<container_file_path>" -add "<path_of_datafile_to_add>" "<mime_type>" -aiaocsp -pkcs11 "<pkcs11_driver_file>" "<PIN_code>" "<slot_number>"
 ```
+
+**NB:** the `aiaocsp` option was deprecated in DigiDoc4j version **5.3.0** and will be removed in the future.
 
 ### Container Validation
 

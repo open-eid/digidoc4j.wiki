@@ -310,22 +310,42 @@ Then:
 * If it is not possible to remove Xalan, then you can set your system property to override TransformerFactory : `System.setProperty("javax.xml.transform.TransformerFactory","com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")`
 
 ## Usage of AIA OCSP for TimeStamp based ASIC-E containers (since release 3.1.0)
-By default Digidoc4J uses OCSP url given in configuration (default is http://ocsp.sk.ee/). It is now possible to use automatic AIA OCSP selection for signatures made with LT or LTA profile. AIA OCSP usage is not possible for LT_TM profile.
 
-To turn on automatic AIA OCSP usage programmatically following parameter must be set: `configuration.setPreferAiaOcsp(true);`
+It is possible to use automatic AIA OCSP selection for signatures made with LT or LTA profile.
 
-To turn on automatic AIA OCSP usage through digidoc4j.yaml add `PREFER_AIA_OCSP: true` to the configuration.
+Since DigiDoc4j version **5.3.0**, AIA OCSP usage is enabled by default.
+To disable automatic AIA OCSP usage programmatically, the following parameter must be set:
+`configuration.setPreferAiaOcsp(false);`.
+To disable it through `digidoc4j.yaml`, add `PREFER_AIA_OCSP: false` to the configuration.
 
-AIA OCSP responders for Estonia return the certiface status "GOOD" for certificates that have expired. Digidoc4J checks for certificate expiration prior making the OCSP request, therefor no AIA OCSP requests are made for expired certificates.
+Prior to DigiDoc4j version **5.3.0**, the OCSP URL given in configuration (default is http://ocsp.sk.ee/) was used by
+default.
+To enable automatic AIA OCSP usage programmatically, the following parameter must be set:
+`configuration.setPreferAiaOcsp(true);`.
+To enable it through `digidoc4j.yaml`, add `PREFER_AIA_OCSP: true` to the configuration.
+
+AIA OCSP responders for Estonia return the certificate status "GOOD" for certificates that have expired.
+DigiDoc4j checks for certificate expiration prior to making the OCSP request, therefor no AIA OCSP requests are made for
+expired certificates.
 
 When the feature is turned on then:
-* AIA OCSP url will be searched from certificate
-* If certificate do not have given AIA OCSP url (older certificates may not have this), then the correct AIA OCSP url is selected from the list of default AIA OCSP-s:
-  - since version 4.0.0-RC.1, two seperate default lists of [live](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/live_aia_ocsp.yaml) and [demo](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/demo_aia_ocsp.yaml) AIA OCSP-s are used, which could be complemented or augmented via digidoc4j.yaml file (examples of how to configure AIA OCSP-s via digidoc4j.yaml file can be seen in the aforementioned default files).
-  - prior to version 4.0.0-RC.1, this list came from the digidoc4j.yaml file. **NB! please use the latest pre-4.0.0 digidoc4j.yaml together with your implementation, otherwise the OCSP fetching will fail in this step.**
-* If a match is not found in digicod4j.yaml, default OCSP is used:
-  - the OCSP url configured via the `setOcspSource(String)` method of the `Configuration` class or the `OCSP_SOURCE` configuration parameter in digidoc4j.yaml
-  - or the default url http://ocsp.sk.ee/ (or http://demo.sk.ee/ocsp for TEST mode) if no OCSP url is explicitly configured
+
+* AIA OCSP URL will be searched from certificate
+* If certificate does not have given AIA OCSP URL (older certificates may not have this), then the correct AIA OCSP URL
+  is selected from the list of default AIA OCSP-s:
+  - since version **4.0.0-RC.1**, two separate default lists of
+    [live](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/live_aia_ocsp.yaml)
+    and [demo](https://github.com/open-eid/digidoc4j/tree/master/digidoc4j/src/main/resources/defaults/demo_aia_ocsp.yaml)
+    AIA OCSP-s are used, which could be complemented or augmented via `digidoc4j.yaml` file (examples of how to
+    configure AIA OCSP-s via `digidoc4j.yaml` file can be seen in the aforementioned default files).
+  - prior to version **4.0.0-RC.1**, this list came from the `digidoc4j.yaml` file.
+    **NB! please use the latest pre-4.0.0 `digidoc4j.yaml` together with your implementation, otherwise the OCSP
+    fetching will fail in this step.**
+* If a match is not found in `digicod4j.yaml`, default OCSP is used:
+  - the OCSP URL configured via the `setOcspSource(String)` method of the `Configuration` class or the `OCSP_SOURCE`
+    configuration parameter in `digidoc4j.yaml`
+  - or the default URL http://ocsp.sk.ee/ (or http://demo.sk.ee/ocsp for TEST mode) if no OCSP URL is explicitly
+    configured
 
 ## Enforcement of SSL certificates validation (since version 4.0.0-RC.1)
 Since version **4.0.0-RC.1**, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via `digidoc4j.yaml`:
