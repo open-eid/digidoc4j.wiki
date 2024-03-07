@@ -58,6 +58,42 @@ An inconclusive list of possible error messages and their meanings:
 
 In case the default TSL refresh callback is not suitable for specific needs and requirements, a custom callback can be implemented and specified. More information about the TSL refresh callbacks can be found [here](#tsl-refresh-callbacks-since-version-500).
 
+### TSL loading fails because of TLS certificate trust issues
+
+Any of the following could indicate the failure to load LOTL or any of the national Trusted Lists in case the server
+hosting the requested resource over a secure connection is not trusted by DigiDoc4j:
+
+* ERROR message in log, containing `Unable to process GET call for url` and/or `Reason : [PKIX path building failed:
+  sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target]`.
+* WARN message in log, containing `Failed to download LoTL: https://...`, `Failed to download <EU> LoTL: https://...`,
+  `Failed to download TL: https://...` or `Failed to download <...> TL: https://...`, and the previously listed messages
+  or parts of them.
+* `TslDownloadException`, containing the previously listed messages or parts of them, is thrown either directly, or as
+  the cause of or as a suppressed exception in a `TslRefreshException`.
+* Unable to load parts of TSL may cause:
+  - signature validation failures with errors like `Unable to build a certificate chain up to a trusted list!` and/or
+    `The certificate chain for signature is not trusted, it does not contain a trust anchor.`;
+  - signature creation failures because of [not being able to perform OCSP requests](#if-ocsp-request-has-failed).
+
+The lack of trust could be caused by the following problems:
+
+* If you are using DigiDoc4j 5.X.X and you have not configured a custom TLS truststore, then the TLS certificate chain
+  of the problematic LOTL or Trusted List may not be trusted by the default Java TLS truststore.
+* If you are using a [custom TLS truststore](#custom-tsl-ssl-truststore) or DigiDoc4j 4.X.X, then the TLS certificate
+  chain of the problematic LOTL or Trusted List may not be trusted by the custom TLS truststore (or the TLS truststore
+  provided by DigiDoc4j 4.X.X).
+* The server that hosts the problematic LOTL or Trusted List may present an incomplete or invalid certificate chain
+  during TLS handshake, making it impossible to build the trust chain from the presented certificate to the certificate
+  that is trusted in the TLS truststore used by DigiDoc4j.
+
+Known issues:
+
+* Starting from around **January 22, 2024**, the server hosting **Lithuanian Trusted List**
+  (https://elektroninisparasas.lt/LT-TSL.xml) presents an invalid certificate chain which causes the TLS handshake to
+  fail when using the default Java TLS truststore.
+  In order to be able to load the Lithuanian Trusted List, a [custom TLS truststore](#custom-tsl-ssl-truststore),
+  containing the Lithuanian TLS certificate or its immediate CA, must be used.
+
 ## Integrating with Web browsers
 See a working example: [DigiDoc4j with hwcrypto.js example demo Web application](https://github.com/open-eid/digidoc4j-hwcrypto-demo)
 
@@ -78,16 +114,41 @@ WARN org.digidoc4j.impl.asic.xades.XadesSigningDssFacade - Signing document in D
 Take a look at an [example of signing with JavaScript](https://github.com/open-eid/digidoc4j-hwcrypto-demo/blob/master/src/main/resources/static/js/app.js#L118).
 
 ## If OCSP request has failed
-If you get an error "Signature does not contain OCSP response" (OCSPRequestFailedException), then most likely your OCSP requests are not configured properly.
-* If you are using DigiDoc4j in production mode (configuration is in PROD mode), then either
- * You must have an IP based access to the OCSP service (http://ocsp.sk.ee/)
- * Or your OCSP requests must be signed by an OCSP Access Certificate (juurdepääsutõend)
- * The Configuration class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`, `setOCSPAccessCertificatePassword`, `setSignOCSPRequests`, `setOcspSource`
- * `digidoc4j.yaml` can also be configured with the following parameters: `DIGIDOC_PKCS12_CONTAINER`, `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
-* It is not necessary to sign OCSP requests in the test mode (if Configuration is in TEST mode)
- * If you are using **TEST** mode, then it is not possible to sign with production ID cards or production Mobile-ID. Only test ID cards or demo Mobile-ID numbers can be used in test mode. (since version 3.1.0)
- * You have to upload your TEST ID card signing certificate to the test OCSP service at [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test ID card and the OCSP service would return a valid response.
- * The test TSL does not contain production certificates so it is not possible to create a valid signature with production ID card/Mobile-ID in TEST mode.
+
+If you get an ERROR message in log, containing `Signature does not contain OCSP response`, or an
+`OCSPRequestFailedException` (with message containing `OCSP request failed`) is thrown, then there could be any of the
+following reasons.
+
+If you are using DigiDoc4j in production mode (configuration is in **PROD** mode) and the default OCSP service
+http://ocsp.sk.ee/ ([AIA OCSP](#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310) is not used),
+then either:
+* You must have an IP based access to the OCSP service (http://ocsp.sk.ee/)
+* Or your OCSP requests must be signed by an OCSP Access Certificate (*juurdepääsutõend*)
+  - The `Configuration` class has the following methods for configuring OCSP: `setOCSPAccessCertificateFileName`,
+    `setOCSPAccessCertificatePassword`, `setSignOCSPRequests` and `setOcspSource`.
+  - Via `digidoc4j.yaml`, OCSP can be configured using the following parameters: `DIGIDOC_PKCS12_CONTAINER`,
+    `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
+
+If you are using DigiDoc4j in test mode (configuration is in **TEST** mode), then you must take the following into
+consideration:
+* It is not possible to sign with production ID-cards/Mobile-ID/Smart-ID. Only test ID-cards, demo Mobile-ID numbers or
+  demo Smart-ID accounts can be used in test mode. (since version 3.1.0)
+* You have to upload your TEST ID-card signing certificate to the test OCSP service at
+  [https://demo.sk.ee/upload_cert/](https://demo.sk.ee/upload_cert/). This would allow you to sign with your test
+  ID-card and the OCSP service would return a valid response.
+* The test TSL does not contain production certificates, so it is not possible to create a valid signature with
+  production ID-card/Mobile-ID/Smart-ID in TEST mode.
+
+If none of the above applies but the problem still persists, then ensure that the Trusted List containing the trust
+service which has issued the signer's certificate has been loaded properly.
+* Ensure that no necessary Trusted Lists have
+  [failed to load because of TLS trust issues](#tsl-loading-fails-because-of-tls-certificate-trust-issues).
+* Ensure that no necessary Trusted Lists have been disabled by not including them in the list of
+  [trusted territories](Examples-of-using-it#filtering-trusted-countries).
+
+**NB:** If, for example, you are creating signatures using a signer's certificate issued by an Estonian trust service,
+or you are requesting timestamps from an Estonian timestamping service, then ensure that loading Estonian Trusted List
+is enabled and it loads properly!
 
 ## How to test with ID card?
 * If you want to test with your production ID card then you have to test in the production (PROD) mode.
@@ -386,9 +447,13 @@ In case Java 11 or newer is used for running DigiDoc4j, *ChaCha20-Poly1305* ciph
 
 **NB: When using your own custom configuration files for DigiDoc4j** (`digidoc4j.yaml` and/or `digidoc4j-test.yaml`)**, it is advisable to also include the recommended TLS configuration in order to avoid allowing any insecure cipher suites!**
 
-**NB:** When receiving an error **"Received fatal alert: protocol_version"** when loading the LOTL or any of the trusted lists, it may indicate that the server that serves the problematic trusted list supports only such TLS protocol versions that are currently not enabled for the outbound connections.
-E.g. at the time of the release of DigiDoc4j 5.1.0, the trusted list of France is served over *TLSv1.3* only.
-In such a case, make sure that you have set the default protocol to *TLSv1.3* and supported protocols to *TLSv1.2* and *TLSv1.3* either via your DigiDoc4j configuration file or via the `setSslProtocol*` and `setSslProtocols*` methods in the `Configuration` class.
+**NB:** When receiving an error **"Received fatal alert: protocol_version"** when loading the LOTL or any of the Trusted
+Lists, it may indicate that the server that hosts the problematic Trusted List supports only such TLS protocol versions
+that are currently not enabled for the outbound connections.
+
+| DigiDoc4j version 5.0.0 and older / custom TLS protocol configuration |
+| :-------------------------------------------------------------------- |
+| In case a Trusted List is hosted on a server that supports *TLSv1.3* only, make sure that you have set the default protocol to *TLSv1.3* and supported protocols to *TLSv1.2* and *TLSv1.3* either via your DigiDoc4j configuration file or via the `setSslProtocol*` and `setSslProtocols*` methods in the `Configuration` class. |
 
 ### Custom TSL SSL truststore
 In case the default SSL truststore that comes with Java is not suitable for TSL loading for some reason, a custom TSL SSL truststore can be configured. DigiDoc4J **4.X.X** versions come with their own custom TSL SSL truststore which is applied by default. Since version **5.0.0** this custom truststore has been removed and DigiDoc4J uses the default Java truststore by default again for TSL loading.
@@ -424,7 +489,10 @@ In case of needing to create a custom TSL SSL truststore (or really any SSL trus
 | :------------------------------------------------ |
 | Estonian TSL SSL certificate was last updated on **16.08.2023** to new certificate issued by `DigiCert Global G2 TLS RSA SHA256 2020 CA1`. Neither the CA nor its root certificate (`DigiCert Global Root G2`) is trusted by the default Digidoc4j truststores of 4.X.X versions. So, in case of using either a 4.X.X default truststore or a custom truststore to manage the certificates by yourself, the truststore must be updated in order to be able to use the Estonian trusted list. |
 
-**NB:** When receiving an error **"Unable to process GET call for url [...]. Reason : [PKIX path building failed: ...: unable to find valid certification path to requested target]"** when loading the LOTL or any of the trusted lists for required countries, it may indicate that the server hosting the requested resource is not trusted by DigiDoc4j. E.g. at the time of the release of DigiDoc4j 5.1.0, the SSL certificate of the trusted list of France is not trusted in the default Java truststore. In such a case, make sure to use a custom TSL SSL truststore which is up-to-date and contains the trusted certificates of all the required countries.
+**NB:** When receiving an error **"Unable to process GET call for url [...]. Reason : [PKIX path building failed: ...:
+unable to find valid certification path to requested target]"** when loading the LOTL or any of the Trusted Lists for
+required countries, it may indicate that
+[the server hosting the requested resource is not trusted by DigiDoc4j](#tsl-loading-fails-because-of-tls-certificate-trust-issues).
 
 #### Updating a custom TSL SSL truststore
 
