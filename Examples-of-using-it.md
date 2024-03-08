@@ -121,7 +121,7 @@ NB! There is known issue on concurrent container handling with ContainerBuilder.
 ```java
 // We can provide configuration. "Configuration.Mode.TEST" should be used for testing.
 // Use only a single configuration object for all the containers so operation times would be faster.
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 
 // Creating an ASiC-E container
 Container container = ContainerBuilder
@@ -144,7 +144,7 @@ Open a DDoc container located in `testFiles/test-container.ddoc` using our confi
 ```java
 // Testing configuration
 // Use only a single configuration object for all the containers so operation times would be faster.
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 
 // Open container from a file
 Container container = ContainerOpener
@@ -312,9 +312,16 @@ String signerCountryCode = certificate.getSubjectName(C);
 ```
 
 ### Using configuration
-It is possible to specify configuration parameters using a Configuration object.
 
-It is a good idea to use only a single configuration object for all the containers so the operation times would be faster. For example, TSL is cached with configuration and TSL loading is a time consuming operation.
+It is possible to configure DigiDoc4j via the `Configuration` object.
+A `Configuration` object can be altered via the
+[API](https://open-eid.github.io/digidoc4j/org/digidoc4j/Configuration.html) or by using a custom
+[configuration file](Questions-&-Answers#using-a-yaml-file-for-configuration).
+
+It is a good idea to use only a single configuration object for all the containers, so the operation times would be
+faster.
+For example, [TSL is cached with configuration](Questions-&-Answers#does-it-really-download-all-the-tsl-files-every-time)
+and TSL loading is a time-consuming operation.
 
 ```java
 // Getting the singleton configuration object
@@ -322,7 +329,17 @@ It is a good idea to use only a single configuration object for all the containe
 Configuration configuration = Configuration.getInstance();
 ```
 
-It is possible to use a testing configuration by setting the system environment variable `digidoc4j.mode` with the value `TEST` (`digidoc4j.mode=TEST`). This will instantiate the default configuration with the test values (using test OCSP and Timestamp server URLs, test TSL URL etc) and will make it possible to sign and validate containers with test certificates.
+In addition to the default (production mode) configuration, it is also possible to use a default testing configuration.
+This will instantiate the configuration with default test values (using test OCSP and Timestamp server URLs,
+[test TSL URL](Using-test-TSL-lists), etc.) and will make it possible to sign and validate containers with test
+certificates.
+Default TSL, OCSP and Timestamp server URLs in specific versions of DigiDoc4j and for both production and testing
+configurations can be seen
+[here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Constant.java), in
+respective nested classes called `Production` and `Test`.
+
+One way to use the default testing configuration, is by setting the system environment variable `digidoc4j.mode` to
+`TEST` (`digidoc4j.mode=TEST`).
 
 ```java
 // Set the environment to the test mode
@@ -331,22 +348,25 @@ System.setProperty("digidoc4j.mode", "TEST");
 Configuration configuration = Configuration.getInstance();
 ```
 
-It is also possible to create the test (or production) configuration directly without setting the `digidoc4j.mode` environment variable. Make sure to use only one configuration object for all the containers for better performance.
+It is also possible to create the test (or production) configuration directly without setting the `digidoc4j.mode`
+environment variable.
+Make sure to use only one configuration object for all the containers for better performance.
 
 ```java
 // Testing configuration
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 ```
 ```java
 // Production configuration
-Configuration configuration = new Configuration(Configuration.Mode.PROD);
+Configuration configuration = Configuration.of(Configuration.Mode.PROD);
 ```
 
-If you prefer to create a configuration object yourself, then make sure to pass it on to the `ContainerBuilder` with the `withConfiguration` method when creating and opening containers.
+If you prefer to create a configuration object yourself, then make sure to pass it on to the `ContainerBuilder` with
+the `withConfiguration` method when creating and opening containers.
 
 ```java
 // Test configuration. Use only a single configuration object for all the containers so operation times would be faster.
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 
 // Creating an ASiC-E container with the test configuration
 Container container = ContainerBuilder
@@ -659,7 +679,7 @@ Here is an example of creating detached XAdES signature with signature token fro
 byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
 DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest, "text/plain");
 
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 
 Signature signature = DetachedXadesSignatureBuilder
     .withConfiguration(configuration)
@@ -675,7 +695,7 @@ And signing externally:
 byte[] digest = MessageDigest.getInstance("SHA-256").digest("test".getBytes());
 DigestDataFile digestDataFile = new DigestDataFile("test.txt", DigestAlgorithm.SHA256, digest, "text/plain");
 
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 X509Certificate signingCert = getSignerCertSomewhere();
 
 DataToSign dataToSign = DetachedXadesSignatureBuilder.withConfiguration(configuration)
@@ -705,7 +725,7 @@ byte[] xadesSignature = getSignatureXmlFromSomeWhere();
 // Construct the digest-based data file object from original file that was signed with the above-mentioned signature
 DigestDataFile digestDataFile = new DigestDataFile(getFileName(), DigestAlgorithm.SHA256, getFileDigest(), "text/plain");
 
-Configuration configuration = new Configuration(Configuration.Mode.TEST);
+Configuration configuration = Configuration.of(Configuration.Mode.TEST);
 
 Signature signature = DetachedXadesSignatureBuilder
     .withConfiguration(configuration)
