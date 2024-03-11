@@ -1,30 +1,43 @@
 # Questions & Answers
 
 ## Discontinuation of TimeMark signature creation
-In the second half 2023 the [support for creating TimeMark-based signatures will be phased out](https://www.id.ee/en/article/ria-stops-supporting-the-creation-of-the-bdoc-tm-digital-signature-format-in-the-software-it-develops/):
-* Starting from **November 1, 2023**, the paid OCSP service provided by SK ID Solutions AS will not support the creation of TimeMark signatures.
+
+In the second half of 2023, the
+[support for creating TimeMark-based signatures was phased out](https://www.id.ee/en/article/ria-stops-supporting-the-creation-of-the-bdoc-tm-digital-signature-format-in-the-software-it-develops/):
+
+* Since **November 1, 2023**, the paid OCSP service provided by SK ID Solutions AS does not support the creation of TimeMark signatures.
 * Since **August 8, 2023**, the demo OCSP service provided by SK ID Solutions AS does not support the creation of TimeMark signatures.
-* Since Digidoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued.
+* Since DigiDoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued.
 
 This does not affect the validation of existing TimeMark signatures or the validation of existing containers containing TimeMark signatures.
 
 ## "Not supported: Can't create LT_TM signatures" error when trying to create LT_TM profile signatures.
-Since Digidoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued!
-Read more from [here](#discontinuation-timemark-signature-creation).
+
+Since DigiDoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued!
+Read more from [here](#discontinuation-of-timemark-signature-creation).
 
 ## "Cannot add BDoc specific (LT_TM) signature to ASiCE container" error on adding LT_TM profile signature to container.
-TimeMark-based signatures are only allowed for Estonian specific BDOC containers. Since Digidoc4j 4.2.0 default container format is ASICE. If you need LT_TM profile signatures then specifically create the container as BDOC type container.
 
-**NB:** the support for creating TimeMark signatures will be entirely phased out in 2023! Read more from [here](#discontinuation-timemark-signature-creation).
+TimeMark-based signatures were only allowed for Estonian specific BDOC containers, the
+[creation of which has been discontinued](#discontinuation-of-timemark-signature-creation).
 
 ## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
 
 ## "OCSP Responder does not meet TM requirements" error on validation of BDOC containers (since version 3.0.0)
-TimeMark based signatures are only allowed for specific OCSP responders with TimeMark compatibility. This list is maintained by Digidoc4j library by default. However, trust service may add new TimeMark capable responders, therefor there may be need to update the accepted list of OCSP responders outside of Digidoc4j release cycle. To allow new Timemark capable OCSP responders digidoc4j.yaml must be [used](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration) and updated with ALLOWED_OCSP_RESPONDERS_FOR_TM parameter. All allowed OCSP responders must be listed.
+
+TimeMark-based signatures are only allowed for specific OCSP responders with TimeMark compatibility.
+This list is maintained by DigiDoc4j library by default, however, this list might be incomplete in old versions of DigiDoc4j.
+Therefor, there may be need to update the accepted list of OCSP responders manually.
+To allow new TimeMark-capable OCSP responders, `digidoc4j.yaml` must be
+[used](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#using-a-yaml-file-for-configuration) and updated
+with `ALLOWED_OCSP_RESPONDERS_FOR_TM` parameter.
+All allowed OCSP responders must be listed.
 
 **NB! new TEST of SK OCSP RESPONDER 2020 was introduced 16.11.2020 for http://demo.sk.ee/ocsp**
-This means that digidoc4j-test.yaml must be updated and used for validating BDOC containers. Following parameter with values must be added: `ALLOWED_OCSP_RESPONDERS_FOR_TM: TEST of SK OCSP RESPONDER 2011, TEST of EID-SK 2016 OCSP RESPONDER 2018, TEST of SK OCSP RESPONDER 2020`
+This means that `digidoc4j-test.yaml` must be updated and used for validating BDOC containers.
+Following parameters with values must be added: `ALLOWED_OCSP_RESPONDERS_FOR_TM: TEST of SK OCSP RESPONDER 2011,
+TEST of EID-SK 2016 OCSP RESPONDER 2018, TEST of SK OCSP RESPONDER 2020`
 
 ## Unable to load the LOTL: content is empty error
 EU is in process of changing the location of member states trust providers List of Trusted Lists (LOTL). This list is essential for creating and validating signatures with Digidoc4j. The reason for this error may be that your current Digidoc4j integration uses the **old location** (https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) for the before mentioned LOTL and it is not available anymore. To solve the problem Digidoc4j needs to be pointed to the **correct location: https://ec.europa.eu/tools/lotl/eu-lotl.xml**.
@@ -354,8 +367,9 @@ Before DigiDoc4j version 4.0.0, **logback** dependencies were included in the li
 Alternatively, the transitive dependancies **ch.qos.logback:logback-classic** and **ch.qos.logback:logback-core** could be [excluded](http://maven.apache.org/guides/introduction/introduction-to-optional-and-excludes-dependencies.html) from DigiDoc4j and then another logging framework of choice provided as described above.
 
 ## Which file extension to use?
+
 * If you are creating signatures with `SignatureProfile.LT` or `SignatureProfile.LTA`, then use **.asice** file extension.
-* If you are creating old TimeMark based containers with `SignatureProfile.LT_TM`, then use **.bdoc** file extension.
+* If you are saving old TimeMark-based containers which have been signed with `SignatureProfile.LT_TM`, then use **.bdoc** file extension.
 
 ## The application which is using DigiDoc4J fails on a clean shutdown?
 A new shutdown hook was introduced in [release 2.1.0](https://github.com/open-eid/digidoc4j/releases/tag/public-2.1.0) for shutting down executor services and TSL validation job to provide cleaner application. Please read the documentation of [ShutdownHook](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/ShutdownHook.java) for a suggestion on how to act accordingly depending on the circumstances.
