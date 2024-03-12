@@ -684,3 +684,66 @@ TLValidationJobSummary summary = configuration.getTSL().getSummary();
 // Use the summary to decide whether the TSL is in a valid and usable state,
 //  the refresh should be re-tried or some other action must be taken
 ```
+
+## Use DigiDoc4j in Spring Boot 3 application
+
+**It is recommended to use DigiDoc4j version 5.3.0 or newer!**
+[DigiDoc4j 5.3.0](https://github.com/open-eid/digidoc4j/releases/tag/public-5.3.0) is based on DSS 6.0 which uses
+Jakarta XML Binding API instead of the old Javax XML Binding API.
+
+If, for some reason, it is not possible to upgrade to DigiDoc4j 5.3.0, it must be ensured that all the dependencies in
+your application that DigiDoc4j uses, are compatible with the specific versions of DigiDoc4j (and DSS).
+Depending on the DigiDoc4j version that your application uses, you might need to strip DigiDoc4j of its Jakarta
+dependencies and replace them with corresponding Javax dependencies, in order to make DigiDoc4j compatible with your
+Spring Boot 3 application.
+
+The following example shows how to make DigiDoc4j 5.2.0 work in a simple Spring Boot 3 application (as an example of the
+contents of the `<dependencies>` block of a simple Maven project):
+```xml
+<dependency>
+    <groupId>org.digidoc4j</groupId>
+    <artifactId>digidoc4j</artifactId>
+    <version>5.2.0</version>
+    <exclusions>
+        <exclusion>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+<dependency>
+    <groupId>com.sun.xml.bind</groupId>
+    <artifactId>jaxb-impl</artifactId>
+    <version>2.3.9</version>
+    <exclusions>
+        <exclusion>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>*</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+<dependency>
+    <groupId>javax.xml.bind</groupId>
+    <artifactId>jaxb-api</artifactId>
+    <version>2.3.1</version>
+</dependency>
+```
+
+**NB:** Experience may vary depending on your application and the version of DigiDoc4j you are using, and additional
+tweaking might be needed!
