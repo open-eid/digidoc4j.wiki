@@ -43,14 +43,14 @@ The support for creating BDOC-specific **time-mark** signatures was removed sinc
 # ASiC-S (Associated Signature Container Simple) container format
 * Has **.asics** or **.scs** extension
 * Container associates one data file with either:
-  - one signature file containing one or more detached digital signature(s) that apply to it; or
+  - one signature file containing one or more XAdES detached digital signature(s) that apply to it; or
   - one time assertion file containing a time assertion that apply to it.
 * This format is used for timestamping the old DDOC containers in order to prove the inviolability of documents.
 
 # DDOC container format
 * Has **.ddoc** extension
 * An old DigiDoc digital signature format
-* Since year 2015 it's recommended not to sign documents in the DDOC format
+* Since year 2015 it's recommended not to sign documents in the DDOC format. DDOC signing support in Digidoc4j was removed in 2018.
 * It is based on XML Advanced Electronic Signatures (**XAdES**) format, corresponding to  profile XAdES-X-L
 * The DigiDoc container includes the source files (the files that were signed) as well as the signatures that are related to the signed file(s)
 * Every signature contains the certificate, validity confirmation and the validity confirmation service certificate.
@@ -65,12 +65,20 @@ The support for creating BDOC-specific **time-mark** signatures was removed sinc
 * [DDOC specification](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf)
 
 # Requirements
-* Java **8** (since version 4.0.0-RC.1)
-* Internet access to external verification services
-  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
-  * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml
-  * All the EU member states' TL servers referred in the EU TSL. Note that this list may change. (e.g. https://sr.riik.ee/tsl/estonian-tsl.xml, https://sede.minetur.gob.es/Prestadores/TSL/TSL.xml, https://www.viestintavirasto.fi/attachments/TSL-Ficora.xml etc.)
-  * TSA (Time Stamping Authority) - http://tsa.sk.ee
+* Java **8** or higher (since version 4.0.0-RC.1)
+* Internet access to external services
+  * OCSP (Online Certificate Status Protocol) - AIA OCSP URL from signer's certificate or default fallback value
+    http://ocsp.sk.ee (for more information, see
+    [here](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310))
+  * EU TSL (European Commission's Trusted Status List) - default value https://ec.europa.eu/tools/lotl/eu-lotl.xml (for
+    more information, see [here](Examples-of-using-it#using-configuration))
+  * All the EU member states' TL servers referred in the EU TSL. Note that this list may change.
+    (e.g. https://sr.riik.ee/tsl/estonian-tsl.xml, https://sedediatid.mineco.gob.es/Prestadores/TSL/TSL.xml, https://dp.trustedlist.fi/fi-tl.xml etc.)
+  * TSA (Time Stamping Authority) - default value http://tsa.sk.ee (for more information, see
+    [here](Examples-of-using-it#using-configuration))
+  * AIA (Authority Information Access) CA issuers - missing certificates of certificate chains downloaded from the URLs
+    referred to in existing certificates
+  * Signature Policy documents, if applicable (e.g. https://www.sk.ee/repository/bdoc-spec21.pdf)
 
 ## Maven
 You can use the library as a Maven dependency from the Maven Central (http://mvnrepository.com/artifact/org.digidoc4j/digidoc4j)
