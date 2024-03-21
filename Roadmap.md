@@ -1,5 +1,27 @@
 NB! Roadmap is information purposes only! Subject to change without prior notice.
 
+## eID integraatorite koosolek 09.04.2024
+
+Kutsume teid DD4j integraatorite koosolekule.
+
+Koosoleku päevakord:
+* DD4j 5.3.0
+* LTA kasutusele võtt
+* Uued SK ahelad
+* Üleminek CDOC2'le
+* Küsimused ja vastused
+
+Toimumisaeg 09.04.2024 kell 14:00 - 15:30
+
+Toimumiskoht: MS Teams konverents
+
+Koosolekul osalemiseks edasta oma registreerimissoov ja kontaktandmed (asutuse nimi, ees- ja perekonnanimi, e-posti aadress) help@ria.ee aadressile.
+
+Registreerimisel saad samuti teada anda, kas soovid liituda dd4j teavituslistiga (loe teavituslistist siit - https://www.id.ee/artikkel/liitu-dd4j-teegi-teavituslistiga/).
+
+**PS!** The integrators meeting is in Estonian.
+
+
 # 5.X.X  (Master branch)
 ## 5.4.0 - September 2024
 * LTA support
