@@ -20,6 +20,15 @@ It is possible to invoke the library in test mode by adding `-Ddigidoc4j.mode=TE
 java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar
 ```
 
+## Using custom configuration
+
+A custom configuration file can be set up - just create your version of the file [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) (modified according to your needs) and place it into utility's root folder (the one where the utility's `.jar` is in).
+When running the utility, your version of `digidoc4j.yaml` will be used, in case of its absence - utility will fall back to its default behavior.
+
+If you are using _Test mode_, then customized version of [digidoc4j-test.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j-test.yaml) can also be placed into utility's root folder.
+That way, when running in _Test mode_, your version of `digidoc4j-test.yaml` will be used, when running in _Prod mode_ - your version of `digidoc4j.yaml` will be used.
+If `digidoc4j-test.yaml` is absent - your version of `digidoc4j.yaml` will be used for both _Prod and Test modes_, if absent - utility will fall back to default configuration (according to the _mode_ chosen).
+
 ## Examples of using the digidoc4j utility
 
 In the following subsection, some examples are provided for using the utility.
@@ -75,7 +84,7 @@ In order to investigate possibilities one can use OpenSC tools, for example:
 pkcs11-tool -L --module /usr/local/lib/opensc-pkcs11.so
 ```
 
-Example how to create and sign ASiC-E container in testing environment: 
+Example how to create and sign ASiC-E container in testing environment:
 
 ```shell
 java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "test.asice" -add "test.pdf" "application/pdf" -pkcs11 "/usr/local/lib/opensc-pkcs11.so" "12345" "1"
@@ -92,6 +101,52 @@ java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -inputDir "<input_directory_p
 e-tokens which are bought from SK are initialized in FIPS 140-2 or EAL4+ CC v3.1 rez mode. Thanks to that PIN-code cannot be cached without adding PIN-caching to script. This means that you cannot use `-inputDir`, but can use only `-in` parameter with those tokens.
 
 More information about creating and signing multiple containers can be found from [this article](https://www.id.ee/artikkel/soovitame-id-kaardiga-massallkirjastamise-asemel-kasutada-voimalusel-e-templit/).
+
+#### Extending profile of signature(s)
+
+In order to extend the profile of a signature in an existing container, use option `-p` (or `-profile`) and specify target profile:
+
+```shell
+java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<file_name_and_path>" -p LTA
+```
+
+Container _should_ contain at least one signature, and it _can_ contain multiple signatures.
+Utility currently supports extension of signatures only for ASiC-E containers.
+
+Additionally, you can override timestamp digest algorithm (`-datst`), TSP source url (`-tspsource`) and TSP source url for archive timestamps (`-tspsourcearchive`):
+- in case of _extending to LT profile_, overridden value of TSP source url for signature timestamps (`-tspsource`) will take effect.
+- in case of _extending to LTA profile_, overridden values of timestamp digest algorithm (`-datst`) and TSP source url for archive timestamps (`-tspsourcearchive`) will take effect.
+
+When unset, utility will fall back to using parameters defined in the configuration.
+
+
+#### Creating a timestamped ASiCS container
+
+A valid ASiCS container contains only one document and is signed or timestamped. To create such a container the output file extension must be .asics or .scs. In order to create ASiCS container with timestamp the option -tst must be used:
+
+```shell
+java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -tst
+```
+
+It is possible to timestamp an ASiCS container more than once by running the command multiple times.
+
+Additionally, you can specify timestamp digest algorithm (`-datst`), reference digest algorithm (`-refdatst`) and TSP source url (`-tspsourcearchive`) to use.
+When unset, utility will fall back to using parameters defined in the configuration.
+
+Timestamping option - respective configuration parameter that is overridden by that option:
+
+* `-datst` - `ARCHIVE_TIMESTAMP_DIGEST_ALGORITHM`
+* `-refdatst` - `ARCHIVE_TIMESTAMP_REFERENCE_DIGEST_ALGORITHM`
+* `-tspsourcearchive` - `TSP_SOURCE_FOR_ARCHIVE_TIMESTAMPS`
+
+Usage example with all options specified:
+
+```shell
+java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -tst -datst SHA384 -refdatst SHA512 -tspsourcearchive http://tsa.demo.sk.ee/tsarsa
+```
+
+How to run utility using custom configuration is described in the section [Setting up the utility](#Setting-up-the-utility).
+
 
 #### Usage of AIA OCSP
 
