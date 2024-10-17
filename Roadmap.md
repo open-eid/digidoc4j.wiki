@@ -2,14 +2,31 @@
 
 This roadmap is for information purposes and can change without prior notice.
 
-## Planned releases 5.X.X (Master branch)
+## eID integraatorite koosolek 12.11.2024
 
-### 5.4.0 - September 2024
+Kutsume teid DD4j integraatorite koosolekule.
+
+Koosoleku päevakord:
+* DD4J-s LTA tugi (6.0.0.RC1)
+* Uued SK ahelad
+* Üleminek CDOC2-le
+* Uued ID-kaardid
+* Küsimused ja vastused
+
+Toimumisaeg 12.11.2024 kell 11:00 - 12:30
+
+Toimumiskoht: MS Teams konverents
+
+Koosolekul osalemiseks edasta oma registreerimissoov ja kontaktandmed (asutuse nimi, ees- ja perekonnanimi, e-posti aadress) help@ria.ee aadressile.
+
+Registreerimisel saad samuti teada anda, kas soovid liituda dd4j teavituslistiga (loe teavituslistist siit - https://www.id.ee/artikkel/liitu-dd4j-teegi-teavituslistiga/).
+
+**PS!** The integrators meeting is in Estonian.
+
+## Planned releases 6.X.X (Master branch)
+
+### 6.0.0.RC1 - November 2024
 * LTA support
-
-### 5.3.1 - June 2024
-* Fix DSS memory leak
-* Bouncy Castle update
 
 ## Past releases
 
