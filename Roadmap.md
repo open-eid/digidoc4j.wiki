@@ -7,7 +7,7 @@ This roadmap is for information purposes and can change without prior notice.
 Kutsume teid DD4j integraatorite koosolekule.
 
 Koosoleku päevakord:
-* DD4J-s LTA tugi (6.0.0.RC1)
+* DD4J-s LTA tugi (6.0.0-RC.1)
 * Uued SK ahelad
 * Üleminek CDOC2-le
 * Uued ID-kaardid
@@ -25,7 +25,7 @@ Registreerimisel saad samuti teada anda, kas soovid liituda dd4j teavituslistiga
 
 ## Planned releases 6.X.X (Master branch)
 
-### 6.0.0.RC1 - November 2024
+### 6.0.0-RC.1 - November 2024
 * LTA support
 
 ## Past releases
