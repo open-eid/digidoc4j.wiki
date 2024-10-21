@@ -19,7 +19,7 @@ Toimumiskoht: MS Teams konverents
 
 Koosolekul osalemiseks edasta oma registreerimissoov ja kontaktandmed (asutuse nimi, ees- ja perekonnanimi, e-posti aadress) help@ria.ee aadressile.
 
-Registreerimisel saad samuti teada anda, kas soovid liituda dd4j teavituslistiga (loe teavituslistist siit - https://www.id.ee/artikkel/liitu-dd4j-teegi-teavituslistiga/).
+Registreerimisel saad samuti teada anda, kas soovid liituda dd4j teavituslistiga (loe teavituslistist siit - https://www.id.ee/artikkel/liitu-teavituslistiga/).
 
 **PS!** The integrators meeting is in Estonian.
 
