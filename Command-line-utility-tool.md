@@ -120,15 +120,19 @@ Additionally, you can override timestamp digest algorithm (`-datst`), TSP source
 When unset, utility will fall back to using parameters defined in the configuration.
 
 
-#### Creating a timestamped ASiCS container
+#### Creating a timestamped ASiC-S container
 
-A valid ASiCS container contains only one document and is signed or timestamped. To create such a container the output file extension must be .asics or .scs. In order to create ASiCS container with timestamp the option -tst must be used:
+A valid ASiC-S container contains only one document and is signed or timestamped. 
 
+* To create timestamped ASiC-S container the `-tst` option must be used, and the output file extension must be `.asics` or `.scs`:
 ```shell
 java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -add "<input_file_name_and_path>" "<mime_type>" -tst
 ```
-
-It is possible to timestamp an ASiCS container more than once by running the command multiple times.
+* To timestamp an existing ASiC-S container (whether new or already timestamped), use the following command:
+```shell
+java -Ddigidoc4j.mode=TEST -jar digidoc4j-util.jar -in "<output_file_name_and_path>" -tst
+```
+It is possible to timestamp ASiC-S container more than once to maintain its long term availability and integrity.
 
 Additionally, you can specify timestamp digest algorithm (`-datst`), reference digest algorithm (`-refdatst`) and TSP source url (`-tspsourcearchive`) to use.
 When unset, utility will fall back to using parameters defined in the configuration.
