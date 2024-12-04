@@ -8,7 +8,7 @@ You can use the library as a Maven dependency from the Maven Central (http://mvn
 <dependency>
 	<groupId>org.digidoc4j</groupId>
 	<artifactId>digidoc4j</artifactId>
-	<version>5.x.x</version>
+	<version>6.x.x</version>
 </dependency>
 ```
 
@@ -88,6 +88,28 @@ container.addSignature(signature);
 container.saveAsFile("test-container.asice");
 ```
 
+## Simple ASiC-S container timestamping example
+
+It is possible to add timestamp tokens (time assertion files) to ASiC-S containers.
+An ASiC-S container can contain multiple time assertions, each covering the data file of the container and previous
+time assertions.
+
+```java
+// Create or load an ASiC-S container
+Container container = ...;
+
+// Create a timestamp token
+Timestamp timestamp = TimestampBuilder
+		.aTimestamp(container)
+		.invokeTimestamping();
+
+// Add the timestamp token to the container
+container.addTimestamp(timestamp);
+
+// Save the container as a .asics file
+container.saveAsFile("test-container.asics");
+```
+
 ## Validating a container
 It is possible to validate a container to see if the signatures are valid and the container is intact. Full container validation starts validating signatures in multiple threads so it's much faster than validating signatures one after another.
 
@@ -105,7 +127,7 @@ boolean isContainerValid = result.isValid();
 //Get the validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
-List<DigiDoc4JException> containerErrors = result.getContainerErrors();//Container format errors
+List<DigiDoc4JException> containerErrors = result.getContainerErrors();//Container format errors; do not affect the result of isValid()
 List<DigiDoc4JException> containerWarnings = result.getContainerWarnings();
 
 //See the validation report in XML (for debugging only - DO NOT BASE YOUR APPLICATION LOGIC ON IT)
@@ -200,7 +222,8 @@ Here we specify datafile digest algorithm to be SHA-256, signature digest algori
 The possible signature profiles are:
 * LT - Time-stamp and OCSP confirmation
 * LTA - Archive timestamp, same as XAdES LTA (Long Term Archive time-stamp)
-* B_BES - no profile
+* T - Time-stamp only
+* B_BES - Basic profile
 
 ```java
 // Signature certificate used in the signing process
@@ -262,6 +285,169 @@ Signature signature = SignatureBuilder
 		.invokeSigning();
 ```
 
+### Extending existing signatures in a container
+
+The most common reason to extend a signature is to maintain its long term availability and integrity.
+This can be done by [extending an existing `LT` signature to `LTA` profile, or by adding an additional `LTA` archive
+timestamp to an existing `LTA` signature](Questions-&-Answers#long-term-availability-and-integrity-by-signature-extension).
+
+Extending all signatures in an ASiC container to `LTA` profile can be done as follows:
+
+```java
+container.extendSignatureProfile(SignatureProfile.LTA);
+```
+
+When extending the whole container to `LTA` profile, the following must be taken into account:
+* All signatures are extended, including the ones that already have `LTA` profile (additional archive timestamp is taken).
+* Separate archive timestamp is taken for each individual signature.
+* Extension of any signature could fail for various reasons, disrupting the whole extension process.
+  - **NB:** It is advisable to validate signatures before trying to extend them, and only extend valid signatures!
+
+For extending specific signatures in a container with multiple signatures, `Container` method
+`extendSignatureProfile(SignatureProfile, List<Signature>)` can be used.
+
+New LTA archive timestamps use the digest algorithm configured in the `Configuration` of the `Container` (either via
+`setArchiveTimestampDigestAlgorithm` API method or via the `ARCHIVE_TIMESTAMP_DIGEST_ALGORITHM` YAML configuration file
+parameter).
+If not configured in the `Configuration`, SHA-512 is used by default.
+
+New LTA archive timestamps use the timestamp service URL configured in the `Configuration` of the container (either via
+`setTspSourceForArchiveTimestamps` API method or via the `TSP_SOURCE_FOR_ARCHIVE_TIMESTAMPS` YAML configuration file
+parameter).
+If not configured in the `Configuration`, defaults to the same URL that is used for signature timestamps (for more
+information, see [here](#using-configuration)).
+
+### Specifying technical parameters for ASiC-S container timestamping
+
+```java
+// Create a timestamp token
+Timestamp timestamp = TimestampBuilder
+		.aTimestamp(container)
+		.withReferenceDigestAlgorithm(DigestAlgorithm.SHA384) // Reference digest algorithm is SHA-384
+		.withTimestampDigestAlgorithm(DigestAlgorithm.SHA256) // Timestamp digest algorithm is SHA-256
+		.withTspSource("http://timestamp.service/ts") // Use the specified timestamp service URL
+		.invokeTimestamping(); // Creates a new timestamp token for the specified container
+
+// Add the timestamp token to the container
+container.addTimestamp(timestamp);
+```
+
+Starting from the second timestamp token, each time assertion file in a container is accompanied by an
+*ASiCArchiveManifest* file, which contains digests of previous time assertion files and their manifests, as well as the
+digest of the data file of the container.
+These digests are calculated using the reference digest algorithm.
+
+If not specified via the builder, **reference digest algorithm** defaults to the value configured in the `Configuration`
+of the container (either via `setArchiveTimestampReferenceDigestAlgorithm` API method or via the
+`ARCHIVE_TIMESTAMP_REFERENCE_DIGEST_ALGORITHM` YAML configuration file parameter).
+If not configured in the `Configuration`, the value of **timestamp digest algorithm** is used.
+
+If not specified via the builder, **timestamp digest algorithm** defaults to the value configured in the `Configuration`
+of the container (either via `setArchiveTimestampDigestAlgorithm` API method or via the
+`ARCHIVE_TIMESTAMP_DIGEST_ALGORITHM` YAML configuration file parameter).
+If not configured in the `Configuration`, SHA-512 is used by default.
+
+If not specified via the builder, **TSP source** defaults to the value configured in the `Configuration` of the
+container (either via `setTspSourceForArchiveTimestamps` API method or via the `TSP_SOURCE_FOR_ARCHIVE_TIMESTAMPS` YAML
+configuration file parameter).
+If not configured in the `Configuration`, defaults to the same URL that is used for signature timestamps (for more
+information, see [here](#using-configuration)).
+
+### Packaging an existing container inside a timestamped ASiC-S container
+
+In case it is not possible or feasible to [extend signatures](#extending-existing-signatures-in-a-container) of an
+existing container for the purpose of [maintaining their long term availability and integrity, the whole container can
+instead be wrapped into an ASiC-S container and timestamped](Questions-&-Answers#long-term-availability-and-integrity-by-timestamping).
+
+`CompositeContainerBuilder` allows to conveniently wrap and timestamp existing container objects:
+
+```java
+CompositeContainer nestingContainer = CompositeContainerBuilder
+		.fromContainer(containerToBeNested, "container-name.asice")
+		.buildTimestamped(timestampBuilder -> {});
+```
+
+... existing container files:
+
+```java
+CompositeContainer nestingContainer = CompositeContainerBuilder
+		.fromContainerFile("testFiles/container-name.asice")
+		.withConfiguration(configuration)
+		.buildTimestamped(timestampBuilder -> {});
+```
+
+... or otherwise serialized containers:
+
+```java
+CompositeContainer nestingContainer = CompositeContainerBuilder
+		.fromContainerStream(containerInputStream, "container-name.asice")
+		.withConfiguration(configuration)
+		.buildTimestamped(timestampBuilder -> {});
+```
+
+**NB:** When wrapping previously existing containers (containers which have already been serialized) without the need
+to modify them before wrapping, it is recommended to use either `fromContainerFile` or `fromContainerStream` method if
+byte-wise equivalence to the original serialized container needs to be preserved.
+The method `fromContainer` depends on the serialization mechanism of specific container implementations for producing
+the data file of the wrapping container - when parsing a serialized container into a `Container` object and then
+re-serializing it, the result might not be byte-wise identical to the original serialized form of the container.
+
+If needed, additional timestamping parameters can be specified as described
+[here](#specifying-technical-parameters-for-asic-s-container-timestamping):
+
+```java
+		.buildTimestamped(timestampBuilder -> timestampBuilder
+				.withReferenceDigestAlgorithm(DigestAlgorithm.SHA384)
+				.withTimestampDigestAlgorithm(DigestAlgorithm.SHA256)
+				.withTspSource("http://timestamp.service/ts")
+		);
+```
+
+`CompositeContainerBuilder` returns `CompositeContainer` which is an extension of regular `Container`, providing
+additional API methods for accessing the contents of its nested container.
+
+**NB:** After a container has been nested into another container, its contents cannot be changed anymore!
+
+#### Timestamped composite containers
+
+A timestamped composite container is an ASiC-S container that contains another container as its data file.
+DigiDoc4j recognizes an ASiC-S container as a composite container if all the following conditions are met:
+* The container does not contain any signatures.
+* The container contains at least one timestamp token (time assertion file).
+* The container contains exactly one data file.
+* The data file of the container is an ASiC, BDOC or DDOC container.
+
+When opening an ASiC-S container in DigiDoc4j, it will be automatically parsed as a composite container if it meets all
+the above conditions.
+When parsing a composite container, only one level of nesting is recognized.
+
+Implementations of composite containers implement
+[`CompositeContainer`](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/CompositeContainer.java)
+interface.
+
+```java
+// Open an existing container
+Container container = ContainerOpener.open(...);
+
+// In case of a composite container, cast it to access additional API methods
+if (container instanceof CompositeContainer) {
+	CompositeContainer compositeContainer = (CompositeContainer) container;
+
+	// Query the type of the nested container
+	String type = compositeContainer.getNestedContainerType();
+	// Query the data files of the nested container
+	List<DataFile> dataFiles = compositeContainer.getNestedContainerDataFiles();
+	// Query the signatures of the nested container
+	List<Signature> signatures = compositeContainer.getNestedContainerSignatures();
+	// Query the timestamp tokens of the nested container
+	List<Timestamp> timestamps = compositeContainer.getNestedContainerTimestamps();
+}
+```
+
+Validating a composite container, triggers validation of the nesting container as well as the nested container.
+The contents of the nested container will be validated against the creation time of the earliest valid timestamp token
+that covers the nested container.
+
 ### Validation details of a single signature
 It is possible to see validation details of a single signature in a container. It is best to do a full container validation before accessing signature validation details for better performance by invoking `container.validate()`. Full container validation starts validating signatures in multiple threads so it's much faster than validating signatures one after another.
 
@@ -278,6 +464,26 @@ boolean isSignatureValid = result.isValid();
 // See the signature validation errors and warnings
 List<DigiDoc4JException> validationErrors = result.getErrors();
 List<DigiDoc4JException> validationWarnings = result.getWarnings();
+```
+
+Starting from DigiDoc4j version **6.0.0-RC.1**, the validation results of individual signatures can also be accessed
+from the validation result of the whole container:
+
+```java
+// Validate the container and obtain its validation result
+ContainerValidationResult containerValidationResult = container.validate();
+
+// Acquire the unique ID of the signature of your choice
+String signatureUniqueId = container.getSignatures().get(0).getUniqueId();
+// Using the signature's unique ID, request the validation result of that specific signature
+ValidationResult signatureValidationResult = containerValidationResult.getValidationResult(signatureUniqueId);
+
+// Check if the signature is valid
+boolean isSignatureValid = signatureValidationResult.isValid();
+
+// See the signature validation errors and warnings
+List<DigiDoc4JException> validationErrors = signatureValidationResult.getErrors();
+List<DigiDoc4JException> validationWarnings = signatureValidationResult.getWarnings();
 ```
 
 ### Signature details
@@ -309,6 +515,24 @@ String signerIdCode = certificate.getSubjectName(SERIALNUMBER);
 String signerFirstName = certificate.getSubjectName(GIVENNAME);
 String signerLastName = certificate.getSubjectName(SURNAME);
 String signerCountryCode = certificate.getSubjectName(C);
+```
+
+### Timestamp token details
+
+It is possible to see details for individual timestamp tokens.
+
+```java
+// Obtain the timestamp token of your choice from a container
+Timestamp timestamp = container.getTimestamps().get(0);
+
+// Timestamp creation time
+Date creationTime = timestamp.getCreationTime();
+// Timestamp digest algorithm
+DigestAlgorithm digestAlgorithm = timestamp.getDigestAlgorithm();
+// The signing certificate of the timestamp, if available
+X509Cert certificate = timestamp.getCertificate();
+// TimeStampToken object encapsulating the CMS signed data of the timestamp token
+TimeStampToken timeStampToken = timestamp.getTimeStampToken();
 ```
 
 ### Using configuration

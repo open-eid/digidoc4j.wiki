@@ -1,5 +1,21 @@
 # Questions & Answers
 
+## Long term availability and integrity
+
+Automated validation of electronic signatures and seals can be performed as long as their validation material has not
+expired nor become compromised (all the relevant certificates remain valid, used algorithms remain cryptographically
+strong).
+
+In order to maintain long term availability and integrity of electronic signatures/seals and the documents they sign,
+such signatures/seals must be extended before they expire or become compromised.
+The same applies to timestamp tokens (time assertion files in ASiC-S containers) and the documents they cover.
+**NB:** Extension of signatures/seals and timestamp tokens is a repeated process as long as maintaining their long term
+availability and integrity is required!
+
+Read more about how this can be done in DigiDoc4j (since version **6.0.0-RC.1**):
+* [Long term availability and integrity by signature extension](#long-term-availability-and-integrity-by-signature-extension)
+* [Long term availability and integrity by timestamping](#long-term-availability-and-integrity-by-timestamping)
+
 ## Discontinuation of TimeMark signature creation
 
 In the second half of 2023, the
@@ -20,6 +36,16 @@ Read more from [here](#discontinuation-of-timemark-signature-creation).
 
 TimeMark-based signatures were only allowed for Estonian specific BDOC containers, the
 [creation of which has been discontinued](#discontinuation-of-timemark-signature-creation).
+
+## "The difference between the OCSP response time and the signature timestamp is too large" error on validation
+
+In case of Estonian signature's OCSP response, if the difference between signature's timestamp's production time
+(genTime field) and signer certificate's OCSP confirmation's production time (producedAt field) is more than 24 hours,
+then the signature is considered invalid.
+If the difference is more than 15 minutes and less than 24 hours, then a validation warning is returned.
+
+Since DigiDoc4j version **6.0.0-RC.1**, this rule applies only to Estonian signatures.
+In DigiDoc4j versions **5.X.X** and older, this rule applied to all signatures.
 
 ## Signer certificate for the EU List of eIDAS Trusted Lists (LOTL) was changed on **25.03.2021**. This results in failure to sign or validate signatures with DD4J version 4.1.0.
 It is needed to upgrade to Digidoc4j version 4.1.1 or specify the updated keystore location as shown [here.](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#how-to-add-trust-for-new-eu-tsl-signing-certificates) You can get the up to date keystore with needed certificates in [here](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/keystore/keystore.jks).
@@ -106,6 +132,28 @@ Known issues:
   fail when using the default Java TLS truststore.
   In order to be able to load the Lithuanian Trusted List, a [custom TLS truststore](#custom-tsl-ssl-truststore),
   containing the Lithuanian TLS certificate or its immediate CA, must be used.
+
+## Opening ASiC containers fails with IllegalContainerContentException
+
+Since DigiDoc4j version **6.0.0-RC.1**, the rules which the contents of **ASiC-S** containers must conform to,
+have become stricter.
+DigiDoc4j is no longer able to parse ASiC-S containers that contain illegal combinations of container entries or
+entries that DigiDoc4j is not able to process.
+
+DigiDoc4j is able to open ASiC-S containers that conform to the following rules:
+* Exactly one mimetype entry must be present and contain "`application/vnd.etsi.asic-s+zip`".
+* Signatures and timestamp tokens must not be present simultaneously.
+* No CAdES signature entries "`META-INF/*signature*.p7s`" must be present (comparison is case-insensitive).
+* No evidence record entries "`META-INF/evidencerecord.ers`" or "`META-INF/evidencerecord.xml`" must be present
+  (comparison is case-insensitive).
+* In case any signatures are present:
+  * Exactly one data file must be present.
+  * No timestamp token entries "`META-INF/*timestamp*.tst`" must be present (comparison is case-insensitive).
+* In case any timestamp tokens are present:
+  * Exactly one data file must be present.
+  * No XAdES signature entries "`META-INF/*signatures*.xml`" must be present (comparison  is case-insensitive).
+* In case neither signatures nor timestamps are present:
+  * No more than one data file can be present.
 
 ## Integrating with Web browsers
 See a working example: [DigiDoc4j with hwcrypto.js example demo Web application](https://github.com/open-eid/digidoc4j-hwcrypto-demo)
@@ -548,6 +596,20 @@ Configuring custom data loaders for fetching AIA certificates is still supported
 * a custom AIA data loader is applied only if no custom AIA source is configured; in case a custom AIA source is configured as well, the AIA source is prioritized over the data loader
 * in case only a custom AIA data loader is configured, it is wrapped into the [DefaultAIASource](https://github.com/open-eid/sd-dss/blob/dss-5.11.1.d4j.1/dss-spi/src/main/java/eu/europa/esig/dss/spi/x509/aia/DefaultAIASource.java) implementation
 
+## Custom OCSP sources (since version 6.0.0-RC.1)
+
+DigiDoc4j version **6.0.0-RC.1** introduced the possibility to provide custom functionality for processing OCSP requests
+initiated by the library.
+This can be achieved by implementing custom *OCSPSource*s and providing them to the library via
+[**OCSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/OCSPSourceFactory.java)
+interface whose implementations can be registered in the **Configuration** object via the following methods:
+* `setSigningOcspSourceFactory(OCSPSourceFactory)` for processing OCSP requests when creating new signatures.
+  If no custom OCSP source factory is configured, a default implementation of OCSP source is used.
+* `setExtendingOcspSourceFactory(OCSPSourceFactory)` for processing OCSP requests when
+  [extending existing signatures](Examples-of-using-it#extending-existing-signatures-in-a-container).
+  If no custom OCSP source factory is configured, **no OCSP source is used** (disabling OCSP requests for signature
+  extension process).
+
 ## How to configure Digidoc4j to use proxy servers
 Digidoc4j's default data loaders can be configured to use proxies either via digidoc4j.yaml:
 ```YAML
@@ -747,3 +809,71 @@ contents of the `<dependencies>` block of a simple Maven project):
 
 **NB:** Experience may vary depending on your application and the version of DigiDoc4j you are using, and additional
 tweaking might be needed!
+
+## Long term availability and integrity by signature extension
+
+In order to ensure long term availability and integrity of an electronic signature/seal (and the documents it signs),
+such a signature/seal must conform to **LTA** (Long Term Archival) profile.
+An **LTA** signature/seal has an additional archival timestamp (or multiple archival timestamps) that covers the
+signature/seal itself, as well as the signature timestamp, the signed documents, and all the validation material of the
+signature/seal: certificates, revocation data, etc.
+Such an archival timestamp **must be taken before** any of the validation material has expired or become compromised.
+
+**NB:** LTA archival timestamps are **recursive**!
+As long as long term availability and integrity needs to be maintained, LTA signatures/seals **must be extended** (by
+taking an additional archive timestamp on top of everything) before the previous archival timestamp expires or becomes
+compromised.
+
+* **Creation of new LTA signatures/seals.**
+  In case long term availability and integrity is needed, it is recommended to create new signatures/seals with **LTA**
+  profile.
+  This ensures that all the validation material of a new signature/seal is archived right away and can't expire as long
+  as the archive timestamp covering it maintains its validity.
+  Examples of how to create LTA signatures/seals in **ASiC-E** containers using DigiDoc4j can be found
+  [here](Examples-of-using-it#adding-technical-parameters-for-a-signature).
+* **Extension of existing LT signatures to LTA profile.**
+  In case long term availability and integrity needs to be maintained for an existing **LT** signature/seal, such a
+  signature/seal **must be extended to LTA profile before any of its validation material expires** (or it becomes
+  compromised).
+  Examples of how to extend the profile of signatures/seals in **ASiC** containers using DigiDoc4j can be found
+  [here](Examples-of-using-it#extending-existing-signatures-in-a-container) (support for signature extension has been
+  improved in DigiDoc4j version 6.0.0-RC.1).
+* **Re-extension of existing LTA signatures.**
+  In case long term availability and integrity needs to be maintained for an existing **LTA** signature/seal, such a
+  signature/seal **must be re-extended before its archive timestamp expires** (or it becomes compromised).
+  Examples of how to extend the profile of signatures/seals in **ASiC** containers using DigiDoc4j can be found
+  [here](Examples-of-using-it#extending-existing-signatures-in-a-container) (support for re-extending LTA
+  signatures/seals has been **introduced in DigiDoc4j version 6.0.0-RC.1**).
+
+**NB:** Extension to LTA profile is supported only for **XAdES** signatures in **ASiC** containers.
+Extension to LTA profile is **not supported** for **DDOC** signatures nor **TimeMark-based BDOC** signatures.
+
+## Long term availability and integrity by timestamping
+
+In order to maintain long term availability and integrity of a signed container that contains signatures/seals which
+cannot be extended to LTA profile (or extension is not feasible), such a container can be encapsulated inside an ASiC-S
+container and timestamped.
+Timestamp tokens (time assertion files) in ASiC-S containers act analogously to LTA archive timestamps:
+* A timestamp token proves the integrity of any documents it covers, as long as the timestamp token itself is valid.
+* In order to maintain long term integrity, a **timestamp token must be extended** (a new timestamp token, covering
+  any previous timestamp tokens and timestamped documents, must be taken) before it expires or becomes compromised.
+
+Since DigiDoc4j version **6.0.0-RC.1**, support for timestamped ASiC-S containers has been extensively refactored:
+* Timestamp tokens (time assertion files) of ASiC-S containers are now **created and validated via DSS**.
+* ASiC-S containers now support **multiple chained timestamp tokens** (examples of creating and adding timestamp tokens
+  to ASiC-S containers can be found [here](Examples-of-using-it#simple-asic-s-container-timestamping-example) and
+  [here](Examples-of-using-it#specifying-technical-parameters-for-asic-s-container-timestamping)).
+* DigiDoc4j recognizes nested **ASiC**, **BDOC** and **DDOC** containers wrapped inside timestamped ASiC-S containers
+  (examples for wrapping and timestamping existing containers can be found
+  [here](Examples-of-using-it#packaging-an-existing-container-inside-a-timestamped-asic-s-container)).
+
+In case DigiDoc4j recognizes a container as a [composite container](Examples-of-using-it#timestamped-composite-containers),
+validating such a container triggers validation for the contents of the nesting container as well as the contents of the
+nested container.
+The contents of the nested container will be validated against the creation time of the earliest valid timestamp token
+that covers the nested container.
+Validation results for both the contents of nesting and nested container are accessible from the aggregating validation
+result of a whole composite container.
+
+**NB:** Once a container has been wrapped into an ASiC-S container and timestamped, the wrapped container can no longer
+be modified!
