@@ -11,8 +11,6 @@ This roadmap is for information purposes and can change without prior notice.
 
 Past releases with descriptions can be found under [Releases](https://github.com/open-eid/digidoc4j/releases).
 
-#### Support for 4.x.x branch ended at December 2022
-#### Support for 3.x.x branch ended at December 2020
 
 ## Past events
 ### 12.11.2024 Digidoc4j integrators meeting
