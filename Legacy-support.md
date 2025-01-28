@@ -1,6 +1,8 @@
 # The 5.x.x branch
 
-For full LTA support, early adopters can try DigiDoc4j 6.0.0-RC.1 (**NB:** this is an RC version).
+It is recommended to migrate your systems over to DigiDoc4j 6.x.x.
+
+**Support for 5.x.x will end at the end of 2025, and no further updates are planned.**
 
 # The 4.x.x branch
 
