@@ -610,6 +610,19 @@ interface whose implementations can be registered in the **Configuration** objec
   If no custom OCSP source factory is configured, **no OCSP source is used** (disabling OCSP requests for signature
   extension process).
 
+## Custom TSP sources (since version 6.0.0)
+
+DigiDoc4j version **6.0.0** introduced the possibility to provide custom functionality for processing timestamp requests
+initiated by the library.
+This can be achieved by implementing custom *TSPSource*s and providing them to the library via
+[**TSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/TSPSourceFactory.java)
+interface whose implementations can be registered in the **Configuration** object via the following methods:
+* `setSignatureTspSourceFactory(TSPSourceFactory)` for requesting signature timestamps.
+  If no custom TSP source factory is configured, a default implementation of TSP source for signature timestamps is used.
+* `setArchiveTspSourceFactory(TSPSourceFactory)` for requesting archive timestamps: LTA archive timestamps and timestamp
+  tokens for ASiC-S containers.
+  If no custom TSP source factory is configured, a default implementation of TSP source for archive timestamps is used.
+
 ## How to configure Digidoc4j to use proxy servers
 Digidoc4j's default data loaders can be configured to use proxies either via digidoc4j.yaml:
 ```YAML
