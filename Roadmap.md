@@ -4,8 +4,11 @@ This roadmap is for information purposes and can change without prior notice.
 
 ## Planned releases 6.X.X (Master branch)
 
-### 6.0.0-RC.1 - December 2024
-* LTA support
+### 6.0.0 - February 2025
+* Option to check LT signatures suitability for augmentation
+* Option to configure custom TSP sources
+* Add container warnings section to Simple Report
+* All the changes included in 6.0.0-RC.1
 
 ## Past releases
 
