@@ -594,14 +594,14 @@ Providing custom AIA sources is done via [**AIASourceFactory**](https://github.c
 
 Configuring custom data loaders for fetching AIA certificates is still supported, but the following must be considered:
 * a custom AIA data loader is applied only if no custom AIA source is configured; in case a custom AIA source is configured as well, the AIA source is prioritized over the data loader
-* in case only a custom AIA data loader is configured, it is wrapped into the [DefaultAIASource](https://github.com/open-eid/sd-dss/blob/dss-5.11.1.d4j.1/dss-spi/src/main/java/eu/europa/esig/dss/spi/x509/aia/DefaultAIASource.java) implementation
+* in case only a custom AIA data loader is configured, it is wrapped into the [DefaultAIASource](https://github.com/open-eid/sd-dss/blob/dss-6.0.d4j.2/dss-spi/src/main/java/eu/europa/esig/dss/spi/x509/aia/DefaultAIASource.java) implementation
 
 ## Custom OCSP sources (since version 6.0.0-RC.1)
 
 DigiDoc4j version **6.0.0-RC.1** introduced the possibility to provide custom functionality for processing OCSP requests
 initiated by the library.
 This can be achieved by implementing custom *OCSPSource*s and providing them to the library via
-[**OCSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/OCSPSourceFactory.java)
+[**OCSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/OCSPSourceFactory.java)
 interface whose implementations can be registered in the **Configuration** object via the following methods:
 * `setSigningOcspSourceFactory(OCSPSourceFactory)` for processing OCSP requests when creating new signatures.
   If no custom OCSP source factory is configured, a default implementation of OCSP source is used.
@@ -666,7 +666,7 @@ Additionally, separate configuration for each supported connection type (**TSL**
 
 **NB: Starting from DigiDoc4j version 5.0.0, proxy user and password are separately configurable for HTTP and HTTPS! When migrating to version 5.0.0 from earlier versions and custom configuration for proxy user and password is used, then additional configuration for HTTPS needs to be added!** Prior to version 5.0.0, the user and password were not separately configurable for HTTP and HTTPS, and methods and configuration parameters with the HTTP prefix affected both HTTP and HTTPS proxy user and password.
 
-Proxying is **not supported** by the default data loader for accessing **AIA certificate sources!** In order to access AIA certificate sources via proxies, a custom data loader must be configured to be used for that. More information about using custom data loaders can be read from [above](#custom-data-loaders-since-version-400-rc1). As an example, DSS [CommonsDataLoader](https://github.com/open-eid/sd-dss/blob/master/dss-service/src/main/java/eu/europa/esig/dss/service/http/commons/CommonsDataLoader.java) can be used for more configurability options, including proxy usage. **NB:** different data loaders can affect performance differently!
+Proxying is **not supported** by the default data loader for accessing **AIA certificate sources!** In order to access AIA certificate sources via proxies, a custom data loader must be configured to be used for that. More information about using custom data loaders can be read from [above](#custom-data-loaders-since-version-400-rc1). As an example, DSS [CommonsDataLoader](https://github.com/open-eid/sd-dss/blob/dss-6.0.d4j.2/dss-service/src/main/java/eu/europa/esig/dss/service/http/commons/CommonsDataLoader.java) can be used for more configurability options, including proxy usage. **NB:** different data loaders can affect performance differently!
 
 ## Getting an ExceptionInInitializerError because of incompatible BouncyCastle version (since version 4.0.0-RC.1)
 Currently the underlying DSS library **does not support** BouncyCastle versions **1.64** and up. The DSS version used in Digidoc4J was itself developed against BouncyCastle 1.62, but 1.63 also seems to work.

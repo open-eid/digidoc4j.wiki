@@ -422,7 +422,7 @@ the above conditions.
 When parsing a composite container, only one level of nesting is recognized.
 
 Implementations of composite containers implement
-[`CompositeContainer`](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/CompositeContainer.java)
+[`CompositeContainer`](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/CompositeContainer.java)
 interface.
 
 ```java
