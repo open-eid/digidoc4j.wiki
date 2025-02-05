@@ -301,7 +301,8 @@ When extending the whole container to `LTA` profile, the following must be taken
 * All signatures are extended, including the ones that already have `LTA` profile (additional archive timestamp is taken).
 * Separate archive timestamp is taken for each individual signature.
 * Extension of any signature could fail for various reasons, disrupting the whole extension process.
-  - **NB:** It is advisable to validate signatures before trying to extend them, and only extend valid signatures!
+  - **NB:** It is advisable to [validate signatures before trying to extend them](#checking-the-extendability-of-the-signatures),
+  and only extend valid signatures!
 
 For extending specific signatures in a container with multiple signatures, `Container` method
 `extendSignatureProfile(SignatureProfile, List<Signature>)` can be used.
@@ -316,6 +317,69 @@ New LTA archive timestamps use the timestamp service URL configured in the `Conf
 parameter).
 If not configured in the `Configuration`, defaults to the same URL that is used for signature timestamps (for more
 information, see [here](#using-configuration)).
+
+#### Checking the extendability of the signatures
+
+As extending the signatures involves making (possibly paid) requests to external services, it is useful to validate
+whether the signatures can be extended at all before actually trying to extend them.
+
+This can be done for ASiC containers by using one of these two methods in `AsicContainer` class:
+- `public Map<String, DigiDoc4JException> getExtensionValidationErrors(SignatureProfile targetProfile)`
+- `public Map<String, DigiDoc4JException> getExtensionValidationErrors(SignatureProfile targetProfile, List<Signature> signaturesToExtend)`
+
+The first one checks all the signatures in the container and the second one can be used for checking only some
+specific signatures in the container.
+
+If the validation succeeds, the returned _Map_ is empty. Otherwise, there is an entry for each signature that failed
+the validation. _Map_'s _key_ is the unique ID of the signature (returned by `Signature.getUniqueId()` method) and
+_value_ contains the thrown exception. The exceptions that originate from DSS are wrapped inside `DigiDoc4JException`,
+while the exceptions thrown by DigiDoc4j itself are already of type `DigiDoc4JException` or any of its subtypes.
+
+Checking the extendability of all the signatures in the container and extending only the valid ones:
+```java
+List<Signature> signatures = container.getSignatures();
+List<Signature> extendableSignatures = new ArrayList<>();
+// Validate and save exceptions to map
+Map<String, DigiDoc4JException> validationErrors = ((AsicContainer) container)
+		.getExtensionValidationErrors(SignatureProfile.LTA, signatures);
+// Find the signatures that can be extended and save them into a separate List
+for (Signature signature : signatures) {
+	if (validationErrors.containsKey(signature.getUniqueId())) {
+		log.warn("Signature {} cannot be extended: {}",
+				signature.getUniqueId(),
+				validationErrors.get(signature.getUniqueId()).getMessage()
+		);
+	} else {
+		extendableSignatures.add(signature);
+	}
+}
+// Extend the signatures that passed the validation
+if (extendableSignatures.isEmpty()) {
+	throw new Exception("Error: None of the signatures can be extended");
+} else {
+	container.extendSignatureProfile(SignatureProfile.LTA, extendableSignatures);
+}
+```
+
+Checking the extendability of a specific signature in the container, known by its unique ID:
+```java
+// Find the specific signature from the container
+Signature signature = container
+        .getSignatures()
+        .stream()
+        .filter(signature -> "SPECIFIC-UNIQUE-ID".equals(signature.getUniqueId()))
+        .findFirst()
+        .get();
+// Validate and save exceptions to map
+Map<String, DigiDoc4JException> validationErrors = ((AsicContainer) container)
+		.getExtensionValidationErrors(SignatureProfile.LTA, Collections.singletonList(signature);
+// Check the validation result and extend the signature, if possible
+if (!validationErrors.isEmpty()) {
+	throw new Exception("Error: the following signatures cannot be extended:" + String.join(",", validationErrors.keySet()));
+} else {
+	container.extendSignatureProfile(SignatureProfile.LTA);
+}
+```
 
 ### Specifying technical parameters for ASiC-S container timestamping
 

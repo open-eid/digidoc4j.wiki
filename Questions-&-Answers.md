@@ -27,6 +27,18 @@ In the second half of 2023, the
 
 This does not affect the validation of existing TimeMark signatures or the validation of existing containers containing TimeMark signatures.
 
+## Extending signatures in ASiC containers fails with AlertException
+
+Any of the signatures in an ASiC container may fail to extend by throwing an `AlertException` with a message that may contain any of the following strings:
+- `Expired signature found`
+- `The signing certificate has expired and there is no POE during its validity range`
+
+This means that a signature is in a state that it is no longer extendable by DigiDoc4j.
+
+**NB:** When extending a set of multiple signatures and one of them fails with an exception, then the whole extension process is disrupted. But if some of the signatures succeeded prior to the failure, then this might have incurred expenses via paid requests to external services (e.g. timestamp request for LTA archive timestamp).
+
+To avoid unexpected signature extension failures when extending a set of multiple signatures, it is advisable to ensure, prior to extending, that all those signatures are extendable by DigiDoc4j. Examples of how this can be done is described on the [examples page](Examples-of-using-it#checking-the-extendability-of-the-signatures).
+
 ## "Not supported: Can't create LT_TM signatures" error when trying to create LT_TM profile signatures.
 
 Since DigiDoc4j version **5.2.0**, the support for creating TimeMark-based signatures was discontinued!
@@ -851,12 +863,16 @@ compromised.
   Examples of how to extend the profile of signatures/seals in **ASiC** containers using DigiDoc4j can be found
   [here](Examples-of-using-it#extending-existing-signatures-in-a-container) (support for signature extension has been
   improved in DigiDoc4j version 6.0.0-RC.1).
+  Examples of ensuring whether existing signatures/seals in ASiC containers are extendable using DigiDoc4j can be found
+  [here](Examples-of-using-it#checking-the-extendability-of-the-signatures) (introduced in DigiDoc4j version 6.0.0).
 * **Re-extension of existing LTA signatures.**
   In case long term availability and integrity needs to be maintained for an existing **LTA** signature/seal, such a
   signature/seal **must be re-extended before its archive timestamp expires** (or it becomes compromised).
   Examples of how to extend the profile of signatures/seals in **ASiC** containers using DigiDoc4j can be found
   [here](Examples-of-using-it#extending-existing-signatures-in-a-container) (support for re-extending LTA
   signatures/seals has been **introduced in DigiDoc4j version 6.0.0-RC.1**).
+  Examples of ensuring whether existing signatures/seals in ASiC containers are extendable using DigiDoc4j can be found
+  [here](Examples-of-using-it#checking-the-extendability-of-the-signatures) (introduced in DigiDoc4j version 6.0.0).
 
 **NB:** Extension to LTA profile is supported only for **XAdES** signatures in **ASiC** containers.
 Extension to LTA profile is **not supported** for **DDOC** signatures nor **TimeMark-based BDOC** signatures.
