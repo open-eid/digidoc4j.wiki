@@ -27,17 +27,25 @@ In the second half of 2023, the
 
 This does not affect the validation of existing TimeMark signatures or the validation of existing containers containing TimeMark signatures.
 
-## Extending signatures in ASiC containers fails with AlertException
+## Extending signatures in ASiC containers fails with AlertException or DSSException
 
-Any of the signatures in an ASiC container may fail to extend by throwing an `AlertException` with a message that may contain any of the following strings:
-- `Expired signature found`
-- `The signing certificate has expired and there is no POE during its validity range`
+Any of the signatures in an ASiC container may fail to extend for various reasons. In addition to DigiDoc4j, the underlying DSS library may also
+throw different exceptions. The following is a non-exhaustive list of possible outcomes when a signature fails to extend due to DSS validation:
+* An AlertException is thrown with a message that may contain any of the following strings:
+  * Expired signature found
+  * The signing certificate has expired and there is no POE during its validity range
+  * Broken timestamp(s) detected.
+* A DSSException is thrown with a message that may contain the following string:
+  * Cryptographic signature verification has failed / Signature verification failed against the best candidate.
 
 This means that a signature is in a state that it is no longer extendable by DigiDoc4j.
 
-**NB:** When extending a set of multiple signatures and one of them fails with an exception, then the whole extension process is disrupted. But if some of the signatures succeeded prior to the failure, then this might have incurred expenses via paid requests to external services (e.g. timestamp request for LTA archive timestamp).
+**NB:** When extending a set of multiple signatures and one of them fails with an exception, then the whole extension process is disrupted.
+But if some of the signatures succeeded prior to the failure, then this might have incurred expenses via paid requests to external services
+(e.g. timestamp request for LTA archive timestamp).
 
-To avoid unexpected signature extension failures when extending a set of multiple signatures, it is advisable to ensure, prior to extending, that all those signatures are extendable by DigiDoc4j. Examples of how this can be done is described on the [examples page](Examples-of-using-it#checking-the-extendability-of-the-signatures).
+To avoid unexpected signature extension failures when extending a set of multiple signatures, it is advisable to ensure, prior to extending,
+that all those signatures are extendable by DigiDoc4j. Examples of how this can be done is described on the [examples page](Examples-of-using-it#checking-the-extendability-of-the-signatures).
 
 ## "Not supported: Can't create LT_TM signatures" error when trying to create LT_TM profile signatures.
 
