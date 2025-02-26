@@ -635,7 +635,7 @@ interface whose implementations can be registered in the **Configuration** objec
 DigiDoc4j version **6.0.0** introduced the possibility to provide custom functionality for processing timestamp requests
 initiated by the library.
 This can be achieved by implementing custom *TSPSource*s and providing them to the library via
-[**TSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/develop/digidoc4j/src/main/java/org/digidoc4j/TSPSourceFactory.java)
+[**TSPSourceFactory**](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/TSPSourceFactory.java)
 interface whose implementations can be registered in the **Configuration** object via the following methods:
 * `setSignatureTspSourceFactory(TSPSourceFactory)` for requesting signature timestamps.
   If no custom TSP source factory is configured, a default implementation of TSP source for signature timestamps is used.
