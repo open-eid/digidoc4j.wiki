@@ -4,11 +4,11 @@ This roadmap is for information purposes and can change without prior notice.
 
 ## Planned releases 6.X.X (Master branch)
 
-### 6.0.0 - February 2025
-* Option to check LT signatures suitability for augmentation
-* Option to configure custom TSP sources
-* Add container warnings section to Simple Report
-* All the changes included in 6.0.0-RC.1
+### 6.1.0 - August 2025
+* Update DSS version to 6.2
+* Remove "The difference between the OCSP response time and the signature timestamp is too large" error on validation of Estonian signatures. 
+If the difference is more than 15 minutes, then a validation warning is returned.
+* In the validation report, display the date used for validation, not the date when validation was initiated.
 
 ## Past releases
 
