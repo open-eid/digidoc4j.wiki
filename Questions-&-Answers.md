@@ -1,5 +1,14 @@
 # Questions & Answers
 
+## EU Trust List version upgrade to TLv6
+
+EU and its member states are expected to transition to version 6 of the EU Trust List format in the second half of May 2025.
+
+* DigiDoc4j version 6.0.0 users must upgrade to DigiDoc4j version 6.0.1 before EU member states adopt EU Trust List version 6.
+* Separate info will be provided for older versions, though we strongly recommend upgrading to the latest version.
+
+If the upgrade is not done, it won't be possible to load EU Trust Lists, which results in failure on signature creation and validation.
+
 ## Long term availability and integrity
 
 Automated validation of electronic signatures and seals can be performed as long as their validation material has not
