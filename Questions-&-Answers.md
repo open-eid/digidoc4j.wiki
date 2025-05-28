@@ -3,7 +3,9 @@
 ## EU Trust List version upgrade to TLv6
 
 EU and its Member States are expected to transition to version 6 of the EU Trust List format.
-For detailed information on the changes and timeline, please refer to the official notice: [TLv6 is coming: Upgrade now to avoid signature validation failures](https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/TLv6+is+coming%3A+Upgrade+now+to+avoid+signature+validation+failures).
+For detailed information on the changes and timeline, please refer to the official notices: 
+* [Usaldusnimekirja versiooni 5 üleminek versioon 6-le](https://www.id.ee/artikkel/usaldusnimekirja-versiooni-5-uleminek-versioon-6-le/)
+* [TLv6 is coming: Upgrade now to avoid signature validation failures](https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/TLv6+is+coming%3A+Upgrade+now+to+avoid+signature+validation+failures)
 
 **Required DigiDoc4j Version Updates**
 
