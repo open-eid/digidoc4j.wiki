@@ -72,8 +72,27 @@ Read more from [here](#discontinuation-of-timemark-signature-creation).
 TimeMark-based signatures were only allowed for Estonian specific BDOC containers, the
 [creation of which has been discontinued](#discontinuation-of-timemark-signature-creation).
 
-## "The difference between the OCSP response time and the signature timestamp is too large" error on validation
+## OCSP response time and signature timestamp difference validation warnings and errors
 
+The difference between signature's timestamp's production time (genTime field) and signer certificate's OCSP
+confirmation's production time (producedAt field) exceeding certain thresholds can cause various validation warnings
+and errors in different DigiDoc4j versions.
+
+### "The time difference between the signature timestamp and the OCSP response exceeds 15 minutes, rendering the OCSP response not 'fresh'" warning on validation since DigiDoc4j 6.1.0
+
+In case of Estonian signature's OCSP response, if the difference between signature's timestamp's production time
+(genTime field) and signer certificate's OCSP confirmation's production time (producedAt field) is more than 15
+minutes, then a validation warning is returned.
+15 minutes is the default warning threshold.
+This can be changed by configuring a custom threshold either via `digidoc4j.yaml:`
+```yaml
+ALLOWED_TS_AND_OCSP_RESPONSE_DELTA_IN_MINUTES: 1234
+```
+Or programmatically through `Configuration` object:
+```java
+configuration.setAllowedTimestampAndOCSPResponseDeltaInMinutes(1234);
+```
+### "The difference between the OCSP response time and the signature timestamp is too large" error on validation in DigiDoc4j 6.0.1 and older
 In case of Estonian signature's OCSP response, if the difference between signature's timestamp's production time
 (genTime field) and signer certificate's OCSP confirmation's production time (producedAt field) is more than 24 hours,
 then the signature is considered invalid.
