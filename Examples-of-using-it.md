@@ -694,10 +694,10 @@ TRUSTED_TERRITORIES: EE, LV, FR
 
 ### Configuring custom OCSP responders (for other than Estonian certificates issued by SK ID Solutions AS)
 
-If you would like to create signatures using certificates which are not issued by any issuer recognized by the
-SK ID Solutions AS OCSP responder (http://ocsp.sk.ee/), which is used by default (when AIA OCSP usage is disabled or
-an OCSP URL is not present in the signing certificate), then you have to configure DigiDoc4j to use appropriate OCSP
-responders for such certificates.
+By default, when AIA OCSP usage is disabled or the signing certificate does not include an OCSP URL, 
+DigiDoc4j falls back to the SK OCSP responder (http://ocsp.sk.ee/), which supports only Estonian certificates issued by SK ID Solutions AS. 
+If you need to create signatures using certificates from other issuers—such as Zetes SA ([Thales ID cards](https://www.id.ee/artikkel/thales-id-kaart/))—
+you must configure DigiDoc4j to use the appropriate OCSP responder.
 
 The preferred method is to
 [enable AIA OCSP usage](Questions-&-Answers#usage-of-aia-ocsp-for-timestamp-based-asic-e-containers-since-release-310)

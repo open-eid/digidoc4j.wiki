@@ -243,6 +243,8 @@ then either:
     `setOCSPAccessCertificatePassword`, `setSignOCSPRequests` and `setOcspSource`.
   - Via `digidoc4j.yaml`, OCSP can be configured using the following parameters: `DIGIDOC_PKCS12_CONTAINER`,
     `DIGIDOC_PKCS12_PASSWD` and `SIGN_OCSP_REQUESTS`.
+* The default SK OCSP responder only supports certificates issued by SK ID Solutions and does
+  not work with other trust service provider certificates like Zetes SA ([Thales ID cards](https://www.id.ee/artikkel/thales-id-kaart/)).
 
 If you are using DigiDoc4j in test mode (configuration is in **TEST** mode), then you must take the following into
 consideration:
@@ -522,7 +524,8 @@ When the feature is turned on then:
   - the OCSP URL configured via the `setOcspSource(String)` method of the `Configuration` class or the `OCSP_SOURCE`
     configuration parameter in `digidoc4j.yaml`
   - or the default URL http://ocsp.sk.ee/ (or http://demo.sk.ee/ocsp for TEST mode) if no OCSP URL is explicitly
-    configured
+    configured. **NB!** The default SK OCSP responder only supports certificates issued by SK ID Solutions and does 
+    not work with other trust service provider certificates like Zetes SA ([Thales ID cards](https://www.id.ee/artikkel/thales-id-kaart/)).
 
 ## Enforcement of SSL certificates validation (since version 4.0.0-RC.1)
 Since version **4.0.0-RC.1**, validation of SSL certificates is enforced. This means that Digidoc4J can open secure connections to trusted servers only. If not explicitly configured, Java uses its own default truststore for secure connections. This can be overridden in Digidoc4J by configuring SSL truststore via `digidoc4j.yaml`:
