@@ -138,6 +138,9 @@ String validationReport = result.getReport();
 ### Creating a new container
 Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers. We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container. By default, ASiC-E container is created.
 
+When building a container, it’s important to ensure that data files are named correctly. File names cannot contain the following special characters: `\ <> : " / | ? *`.
+If any of these forbidden characters are used in a file name, an error will be thrown.
+
 NB! There is known issue on concurrent container handling with ContainerBuilder. For more details see [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#unexpected-behavior-on-creating-or-opening-different-type-of-containers-concurrently-since-version-200)
 
 ```java
