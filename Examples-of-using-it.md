@@ -141,7 +141,8 @@ Let's create a new container with some data files. We use `ContainerBuilder` for
 When building a container, it’s important to ensure that data files are named correctly. File names cannot contain the following special characters: `\ <> : " / | ? *`.
 If any of these forbidden characters are used in a file name, an error will be thrown.
 
-NB! There is known issue on concurrent container handling with ContainerBuilder. For more details see [here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#unexpected-behavior-on-creating-or-opening-different-type-of-containers-concurrently-since-version-200)
+NB! There was a known issue on concurrent container handling with ContainerBuilder (since 2.0.0, fixed in 4.3.0). For more details see
+[here](https://github.com/open-eid/digidoc4j/wiki/Questions-&-Answers#unexpected-behavior-on-creating-or-opening-different-types-of-containers-concurrently-since-version-200-fixed-in-version-430)
 
 ```java
 // We can provide configuration. "Configuration.Mode.TEST" should be used for testing.
