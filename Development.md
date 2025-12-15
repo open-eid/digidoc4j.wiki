@@ -32,7 +32,7 @@ Finally setup CheckStyle rules like so:
 2. Update the `project.version` number in the [pom.xml](https://github.com/open-eid/digidoc4j/blob/master/pom.xml) file
 3. Add a tag to the last commit (`public-*`) you want to release
 4. Make sure your `JAVA_HOME` environment variable points to **Java 8 JDK** installation
-5. Run `./mvnw clean package -P delivery` to build the artifacts to the `target` directory
+5. Run `./mvnw clean package` to build the artifacts to the `target` directory
 6. Push the changes
 7. [Draft a new release in GitHub](https://github.com/open-eid/digidoc4j/releases)
 8. Choose the correct tag for the release, write something useful and upload the built artifacts as assets of the current release
@@ -62,34 +62,39 @@ Javadoc for DigiDoc4j is available in [GitHub Pages](https://open-eid.github.io/
 4. Create a new Git feature branch, commit the modifications and create a pull request into `gh-pages` branch
 
 # Releasing in Maven Central Repository
-1. Make sure that you have account for Sonatype OSSRH (OSS Repository Hosting)
-    * If not, then 
-        - read http://central.sonatype.org/pages/ossrh-guide.html
-        - create [Jira](https://issues.sonatype.org/secure/Signup!default.jspa) account - the same account is used to access [Nexus Repository Manager](https://oss.sonatype.org)
-        - create Jira ticket and ask for permissions to upload artifacts
-2. Make sure that you have [GPG installed and keys generated](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
+1. Make sure that you have an account for [Maven Central Portal](https://central.sonatype.com/) (the same account that
+   was previously used for Sonatype OSS Repository Hosting) and you have rights to publish to **org.digidoc4j** namespace.
+   * If you do not have an account, follow the instructions in
+     [Central Portal registration documentation](https://central.sonatype.org/register/central-portal/)
+   * If you do not have publishing rights to **org.digidoc4j** namespace, ask a registered publisher to send a support
+     ticket to [Central Support](mailto:central-support@sonatype.com) to add your username to the namespace.
+     - The username must be already registered by following the instructions on the registration page.
+     - The email account that submits the support request must be a registered publisher on the namespace in question.
+2. Make sure that you have [GPG installed and keys generated](https://central.sonatype.org/publish/requirements/gpg/)
 3. Make sure that [your public key is published](https://futureboy.us/pgp.html#Publishing) in [MIT PGP Public Key Server](http://pgp.mit.edu:11371/) (it is one option)
 4. For deployment there are two possibilities:
-    * [Create and upload release bundle](http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html) OR
-    * Make sure your `JAVA_HOME` environment variable points to **Java 8 JDK** installation and run `./mvnw clean deploy -P delivery -P ossrh` with ossrh profile defined in your `.m2/settings.xml`; usually the structure of `settings.xml` is following:
-```
+   * [Create and upload release bundle](https://central.sonatype.org/publish/publish-portal-upload/) OR
+   * Make sure your `JAVA_HOME` environment variable points to **Java 8 JDK** installation and run
+     `./mvnw clean deploy -P delivery` with your [central publishing token credentials](https://central.sonatype.org/publish/generate-portal-token/)
+     and GPG profile defined in your `.m2/settings.xml` file; for example:
+```xml
 <settings>
   <servers>
     <server>
-      <id>ossrh</id>
-      <username>your_user_name</username>
-      <password>your_password_for_ossrh</password>
+      <id>central</id>
+      <username><!-- your token username --></username>
+      <password><!-- your token password --></password>
     </server>
   </servers>
   <profiles>
     <profile>
-      <id>ossrh</id>
+      <id>central</id>
       <activation>
         <activeByDefault>true</activeByDefault>
       </activation>
       <properties>
-        <gpg.executable>gpg</gpg.executable>
-        <gpg.passphrase>your_gpg_password</gpg.passphrase>
+        <gpg.executable><!-- /path/to/gpg --></gpg.executable>
+        <gpg.passphrase><!-- your signing key passphrase --></gpg.passphrase>
       </properties>
     </profile>
   </profiles>
