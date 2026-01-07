@@ -9,9 +9,9 @@ For detailed information on the changes and timeline, please refer to the offici
 
 **Required DigiDoc4j Version Updates**
 
-* DigiDoc4j version 6.0.0 users must upgrade to DigiDoc4j version 6.0.1 before EU member states adopt EU Trust List version 6.
-* DigiDoc4j version 5.x.x users must upgrade to DigiDoc4j version 5.3.2 or 6.0.1 before EU member states adopt EU Trust List version 6.
-* Older verions will **not** be supported and will **not work** with new Trust List version 6.
+* DigiDoc4j version 6.0.0 users must upgrade to DigiDoc4j version 6.0.1 or newer before EU member states adopt EU Trust List version 6.
+* DigiDoc4j version 5.x.x users must upgrade to DigiDoc4j version 5.3.2 or 6.0.1 (or newer) before EU member states adopt EU Trust List version 6.
+* Older versions will **not** be supported and will **not work** with new Trust List version 6.
 
 If the upgrade is not done, it won't be possible to load EU Trust Lists, which results in failure on signature creation and validation.
 
