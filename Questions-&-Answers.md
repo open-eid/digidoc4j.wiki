@@ -267,6 +267,49 @@ service which has issued the signer's certificate has been loaded properly.
 or you are requesting timestamps from an Estonian timestamping service, then ensure that loading Estonian Trusted List
 is enabled and it loads properly!
 
+### OCSP failure for responders using RSA certificate with key size less than 3000 (in versions 5.1.0 to 6.0.1)
+
+If signature creation fails with `OCSPRequestFailedException` (containing message `OCSP request failed`) and the
+following WARN message is logged:
+```
+The key size '2048' used to sign revocation token 'R-...' is smaller than minimal acceptable value '3000'!
+```
+then the OCSP failure is caused by a peculiarity in the underlying Digital Signature Service (DSS) library.
+In DSS versions used in DigiDoc4j since **5.1.0** until **6.0.1**, instead of using the validation policy defined by
+DigiDoc4j, DSS's own default validation policy (`constraint.xml` file) is used for OCSP conformance checking during
+signature creation.
+According to such default validation policy, the RSA encryption algorithms with key sizes less than **3000** bits are
+considered as expired since the beginning of the year **2026**.
+Since January 1, 2026, this causes signature creation failures in case OCSP responder uses an RSA key with less than
+3000 bits to sign the response.
+
+The recommended solution for getting rid of the OCSP failure on signature creation is to **update DigiDoc4j to version
+6.1.0** or newer.
+
+An alternative solution is to override the DSS's default `/policy/constraint.xml` file on the classpath with a modified
+version that accepts RSA certificates with key sizes 1900 and greater.
+1. Create a copy of the DSS's default `constraint.xml` file, depending on the DigiDoc4j version in use:
+   - For DigiDoc4j versions **5.3.2** and **6.0.1** → use
+     [constraint file from DSS 6.0.1](https://github.com/open-eid/sd-dss/blob/dss-6.0.1.d4j.1/dss-policy-jaxb/src/main/resources/policy/constraint.xml)
+     as donor.
+   - For DigiDoc4j versions **5.3.0**, **5.3.1** and **6.0.0** → use
+     [constraint file from DSS 6.0](https://github.com/open-eid/sd-dss/blob/dss-6.0.d4j.2/dss-policy-jaxb/src/main/resources/policy/constraint.xml)
+     as donor.
+   - For DigiDoc4j versions **5.1.0** and **5.2.0** → use
+     [constraint file from DSS 5.11.1](https://github.com/open-eid/sd-dss/blob/dss-5.11.1.d4j.1/dss-policy-jaxb/src/main/resources/policy/constraint.xml)
+     as donor.
+2. In the copied constraint file's `<Cryptographic>` block's `<AlgoExpirationDate>` sub-block
+   [at the line of RSA 1900 entry](https://github.com/open-eid/sd-dss/blob/dss-6.0.1.d4j.1/dss-policy-jaxb/src/main/resources/policy/constraint.xml#L540),
+   replace the value of `Date` with **2029**:
+   ```xml
+   <Algo Date="2029" Size="1900">RSA</Algo> <!-- ETSI 119 312 V1.5.1 -->
+   ```
+   According to [ETSI TS 119 312 V1.5.1](https://www.etsi.org/deliver/etsi_ts/119300_119399/119312/01.05.01_60/ts_119312v010501p.pdf)
+   (published at 2024-12), the recommended end date for RSA with key sizes ≥1900 and <3000 is the end of the year 2028.
+3. Place the modified constraint file on the classpath (of your application that integrates DigiDoc4j library) as
+   `/policy/constraint.xml`.
+   For example, in your application's source code, place it under `src/main/resources/policy/constraint.xml`.
+
 ## How to test with ID card?
 * If you want to test with your production ID card then you have to test in the production (PROD) mode.
 * If you want to test in the TEST mode, then you have to use test ID cards.
