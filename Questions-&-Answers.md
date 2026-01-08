@@ -1,5 +1,20 @@
 # Questions & Answers
 
+## OCSP failure on signature creation since January 1, 2026
+
+Starting from January 1, 2026, DigiDoc4j versions **5.1.0** to **6.0.1** stopped accepting OCSP responses signed by RSA
+keys smaller than 3000 bits.
+
+* On January 1, SK ID Solutions updated their live OCSP responders to use certificates with 4096-bit RSA keys.
+  Demo OCSP responders still use 2048-bit RSA keys.
+* OCSP responders of other service providers who still use RSA keys smaller than 3000-bits are also problematic in the
+  listed DigiDoc4j versions.
+
+**Exact symptoms, causes, and instructions about how DigiDoc4j integrators can mitigate the problem can be found
+[here](#ocsp-failure-for-responders-using-rsa-certificate-with-key-size-less-than-3000-in-versions-510-to-601)**.
+
+This chapter will be updated as new information becomes available.
+
 ## EU Trust List version upgrade to TLv6
 
 EU and its Member States are expected to transition to version 6 of the EU Trust List format.
