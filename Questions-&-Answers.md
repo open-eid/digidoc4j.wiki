@@ -13,7 +13,13 @@ keys smaller than 3000 bits.
 **Exact symptoms, causes, and instructions about how DigiDoc4j integrators can mitigate the problem can be found
 [here](#ocsp-failure-for-responders-using-rsa-certificate-with-key-size-less-than-3000-in-versions-510-to-601)**.
 
-This chapter will be updated as new information becomes available.
+> [!CAUTION]
+> SK ID Solutions is planning to **switch their OCSP responders back to using certificates with 2048-bit RSA keys** on
+> **February 4, 2026**.
+> This will cause signature creation failures in DigiDoc4j versions **5.1.0** to **6.0.1** unless DigiDoc4j is updated
+> to the latest version or the above-referenced workaround is applied in time!
+
+This chapter will be updated if any new information becomes available.
 
 ## EU Trust List version upgrade to TLv6
 
