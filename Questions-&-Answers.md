@@ -391,13 +391,11 @@ With pivot LOTL mechanism, only the initial set of LOTL signing certificates nee
      [Information related to data on Member States' trusted lists as notified under Commission Implementing Decision (EU) 2015/1505](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java)
    (or any other keystore editor of your choice) to generate a new truststore with the new certificates.
-3. Use the newly generated truststore with DigiDoc4j:
-   * **before version 5.0.0**: the default truststore location [keystore/keystore.jks](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/keystore/keystore.jks) and password can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setTslKeyStoreLocation(String)` and `setTslKeyStorePassword(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/4.x.x/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `TSL_KEYSTORE_LOCATION` and `TSL_KEYSTORE_PASSWORD` parameters.
-   * **since version 5.0.0**: the default truststore location [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/truststores/lotl-truststore.p12), password and keystore type can be modified:
-     - using [API](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
-     - via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
+3. Use the newly generated truststore with DigiDoc4j by overriding the truststore location (by default
+   [classpath:truststores/lotl-truststore.p12](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/truststores/lotl-truststore.p12)),
+   password and keystore type:
+   * using [API](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/Configuration.java) methods `setLotlTruststorePath(String)`, `setLotlTruststorePassword(String)` and `setLotlTruststoreType(String)`
+   * via [digidoc4j.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) configuration file, by using `LOTL_TRUSTSTORE_PATH`, `LOTL_TRUSTSTORE_PASSWORD` and `LOTL_TRUSTSTORE_TYPE` parameters.
 
 More information about configuring DigiDoc4j can be found [here](Examples-of-using-it#using-configuration).
 
