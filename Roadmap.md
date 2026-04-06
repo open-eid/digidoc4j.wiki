@@ -2,13 +2,35 @@
 
 This roadmap is for information purposes and can change without prior notice.
 
+## eID integraatorite koosolek 07.04.2026
+
+Kutsume teid DD4j integraatorite koosolekule.
+
+Koosoleku päevakord:
+* Euroopa usaldusnimekirja v6 üleminek
+* Smart-ID+ tugi (RSASSA-PSS allkirjastamisskeem ja SHA3 räsialgoritmid)
+* Digiallkirjade pikaajalise valideeritavuse säilitamine (LTA)
+* Euroopa Liidu digikukkur
+* CDOC2 krüpteerimislahenduse tulek
+* Küsimused javastused Trust List v6 kasutusele tulek ja mõju Digidoc4j teegi kasutajatele
+
+Toimumisaeg 07.04.2026 kell 14:00 - 15:30
+
+Toimumiskoht: MS Teams konverents
+
+Koosolekul osalemiseks edasta oma registreerimissoov ja kontaktandmed (asutuse nimi, ees- ja perekonnanimi, e-posti aadress) help@ria.ee aadressile.
+
+Registreerimisel saad samuti teada anda, kas soovid liituda Digidoc4j teavituslistiga (loe teavituslistist siit - https://www.id.ee/artikkel/liitu-teavituslistiga/ ).
+
+**PS!** The integrators meeting is in Estonian.
+
+
 ## Planned releases 6.X.X (Master branch)
 
-### 6.1.0 - August 2025
-* Update DSS version to 6.2
-* Remove "The difference between the OCSP response time and the signature timestamp is too large" error on validation of Estonian signatures. 
-If the difference is more than 15 minutes, then a validation warning is returned.
-* In the validation report, display the date used for validation, not the date when validation was initiated.
+### 6.2.0 - May 2026
+* Add support for RSASSA-PSS signature scheme
+* Add support for SHA3 algorithms SHA3-256, SHA3-384 and SHA3-512
+* Migration from JUnit 4 -> JUnit 5
 
 ## Past releases
 
