@@ -464,10 +464,14 @@ Since DigiDoc4j uses jDigidoc library for handling DDoc containers, then it has 
 
 
 ## Using a YAML file for configuration
-* It is possible to configure DigiDoc4j using digidoc4j.yaml file (in addition to setting parameters in the Configuration class). Always take version specific digidoc4j.yaml from Github as base, some parameters are mandatory by version.
-* "TEST" mode tries to find digidoc4j-test.yaml file first; if no such file is found, digidoc4j.yaml file is used
-* Default [digidoc4.yaml](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml) file contains the minimum required configuration. Note that the default configuration contains both production and test certificates for DDOC.
-* This [digidoc4j.yaml example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml) contains all the possible configuration parameters.
+
+* It is possible to configure DigiDoc4j using a `digidoc4j.yaml` file (in addition to applying configuration via the API of the `Configuration` class).
+  Always take a version-specific `digidoc4j.yaml` from GitHub as a base, some parameters are mandatory by version.
+* `TEST` mode tries to find `digidoc4j-test.yaml` file first; if no such file is found, `digidoc4j.yaml` file is used.
+* Default [`digidoc4.yaml`](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/resources/digidoc4j.yaml)
+  file contains the minimum required configuration. Note that the default configuration contains both production and test certificates for DDOC.
+* This [`digidoc4j.yaml` example](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/test/resources/testFiles/yaml-configurations/digidoc_test_all_optional_settings.yaml)
+  contains all the possible configuration parameters.
 
 ## How to configure logging?
 For logging, DigiDoc4j uses SLF4J ([Simple Logging Facade for Java](http://www.slf4j.org/)). Any dependencies of specific logging frameworks (namely **logback**) have been removed from the library since version 4.0.0. This means that in order to get DigiDoc4j to log anything, a binding to a specific logging framework of choice must end up in the classpath.
