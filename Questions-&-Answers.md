@@ -2,19 +2,19 @@
 
 ## Scheduled update of the EU LOTL signer certificates in April 2026
 
-A new notice is scheduled for publication in the Official Journal of the European Union on **April 14, 2026**, updating
+A new notice has been published in the Official Journal of the European Union on **April 15, 2026**, updating
 the set of signer certificates for the chain of pivot LOTLs.
 
 > [!CAUTION]
 > DigiDoc4j users who have pivot LOTL mechanism enabled (enabled by default since version **5.0.0**), either:
 > * **need to update their LOTL truststore** [as described here](#tsl-with-pivot-lotl-support-enabled-since-version-500)!
-> * **need to update DigiDoc4j** to version **6.1.1**! The exact release date will be announced as soon as all the
->   relevant information from the notice is available.
+> * **need to update DigiDoc4j** to version **6.1.1** or **5.3.3**! The exact release dates will be announced shortly.
 >
-> Failure to update **within 15 days** after the publication of the notice will make it impossible to load the European
-> LOTL and the trusted lists of the member states!
+> Failure to update before **April 29, 2026**, might make it impossible to load the European LOTL and the trusted lists
+> of the member states!
 
 This chapter will be updated as new information becomes available.
+Last update was made on **April 16, 2026**.
 
 ## OCSP failure on signature creation since January 1, 2026
 
