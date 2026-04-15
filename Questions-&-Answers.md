@@ -404,7 +404,7 @@ With pivot LOTL mechanism, only the initial set of LOTL signing certificates nee
      LOTL inside a `<SchemeInformationURI>` element, and obtaining the new set of LOTL signing certificate candidates
      from the referenced document.
    * At the time of writing, the source of these certificates was the annex of the
-     [Information related to data on Member States' trusted lists as notified under Commission Implementing Decision (EU) 2015/1505](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
+     [Information related to data on Member States’ trusted lists as notified under Commission Implementing Decision (EU) 2015/1505 as amended by Commission Implementing Decision (EU) 2025/2164](https://eur-lex.europa.eu/eli/C/2026/1944/oj).
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java)
    (or any other keystore editor of your choice) to generate a new truststore with the new certificates.
 3. Use the newly generated truststore with DigiDoc4j by overriding the truststore location (by default
