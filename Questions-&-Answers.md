@@ -9,14 +9,14 @@ the set of signer certificates for the chain of pivot LOTLs.
 > DigiDoc4j users who have pivot LOTL mechanism enabled (enabled by default since version **5.0.0**), either:
 > * **need to update their LOTL truststore** [as described here](#tsl-with-pivot-lotl-support-enabled-since-version-500)!
 > * **need to update DigiDoc4j** to version **6.1.1** or **5.3.3**!
->   - The expected release date of DigiDoc4j 6.1.1 is **April 20, 2026**.
+>   - The expected release date of DigiDoc4j 6.1.1 is **April 21, 2026**.
 >   - The expected release date of DigiDoc4j 5.3.3 will be announced shortly.
 >
 > Failure to update before **April 29, 2026**, might make it impossible to load the European LOTL and the trusted lists
 > of the member states!
 
 This chapter will be updated as new information becomes available.
-Last update was made on **April 16, 2026**.
+Last update was made on **April 20, 2026**.
 
 ## OCSP failure on signature creation since January 1, 2026
 
