@@ -2,19 +2,21 @@
 
 ## Scheduled update of the EU LOTL signer certificates in April 2026
 
-A new notice is scheduled for publication in the Official Journal of the European Union on **April 14, 2026**, updating
+A new notice has been published in the Official Journal of the European Union on **April 15, 2026**, updating
 the set of signer certificates for the chain of pivot LOTLs.
 
 > [!CAUTION]
 > DigiDoc4j users who have pivot LOTL mechanism enabled (enabled by default since version **5.0.0**), either:
 > * **need to update their LOTL truststore** [as described here](#tsl-with-pivot-lotl-support-enabled-since-version-500)!
-> * **need to update DigiDoc4j** to version **6.1.1**! The exact release date will be announced as soon as all the
->   relevant information from the notice is available.
+> * **need to update DigiDoc4j** to version **6.1.1** or **5.3.3**!
+>   - The expected release date of DigiDoc4j 6.1.1 is **April 21, 2026**.
+>   - The expected release date of DigiDoc4j 5.3.3 will be announced shortly.
 >
-> Failure to update **within 15 days** after the publication of the notice will make it impossible to load the European
-> LOTL and the trusted lists of the member states!
+> Failure to update before **April 29, 2026**, might make it impossible to load the European LOTL and the trusted lists
+> of the member states!
 
 This chapter will be updated as new information becomes available.
+Last update was made on **April 20, 2026**.
 
 ## OCSP failure on signature creation since January 1, 2026
 
@@ -404,7 +406,7 @@ With pivot LOTL mechanism, only the initial set of LOTL signing certificates nee
      LOTL inside a `<SchemeInformationURI>` element, and obtaining the new set of LOTL signing certificate candidates
      from the referenced document.
    * At the time of writing, the source of these certificates was the annex of the
-     [Information related to data on Member States' trusted lists as notified under Commission Implementing Decision (EU) 2015/1505](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=uriserv:OJ.C_.2019.276.01.0001.01.ENG).
+     [Information related to data on Member States’ trusted lists as notified under Commission Implementing Decision (EU) 2015/1505 as amended by Commission Implementing Decision (EU) 2025/2164](https://eur-lex.europa.eu/eli/C/2026/1944/oj).
 2. Use [KeystoreGenerator.java](https://github.com/open-eid/digidoc4j/blob/master/digidoc4j/src/main/java/org/digidoc4j/main/KeystoreGenerator.java)
    (or any other keystore editor of your choice) to generate a new truststore with the new certificates.
 3. Use the newly generated truststore with DigiDoc4j by overriding the truststore location (by default
