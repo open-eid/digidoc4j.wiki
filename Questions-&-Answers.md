@@ -3,7 +3,9 @@
 ## Scheduled update of the EU LOTL signer certificates in April 2026
 
 A new notice has been published in the Official Journal of the European Union on **April 15, 2026**, updating
-the set of signer certificates for the chain of pivot LOTLs.
+the set of signer certificates for LOTL.
+This marks the beginning of the transition period, ahead of the LOTL pivot-chain reset, concluding on
+**April 29, 2026**.
 
 > [!CAUTION]
 > DigiDoc4j users who have pivot LOTL mechanism enabled (enabled by default since version **5.0.0**), either:
@@ -16,7 +18,7 @@ the set of signer certificates for the chain of pivot LOTLs.
 > of the member states!
 
 This chapter will be updated as new information becomes available.
-Last update was made on **April 21, 2026**.
+Last update was made on **April 22, 2026**.
 
 ## OCSP failure on signature creation since January 1, 2026
 
