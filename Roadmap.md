@@ -4,11 +4,6 @@ This roadmap is for information purposes and can change without prior notice.
 
 ## Planned releases 6.X.X (Master branch)
 
-### 6.1.1 - April 2026
-* Update LOTL-signing certificates for PIVOT
-* Migration from JUnit 4 -> JUnit 5
-* Updated dependencies
- 
 ### 6.2.0 - May 2026
 * Add support for RSASSA-PSS signature scheme
 * Add support for SHA3 algorithms SHA3-256, SHA3-384 and SHA3-512
