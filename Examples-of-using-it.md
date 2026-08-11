@@ -250,6 +250,45 @@ Signature signature = signDataSomewhereRemotely(dataToSign);
 container.addSignature(signature);
 ```
 
+#### Creating RSA signatures using RSASSA-PSS signature scheme
+
+Starting from version **6.2.0**, DigiDoc4j supports creating RSA signatures using the following signature schemes:
+
+* Legacy **RSASSA-PKCS1-v1_5** that was available in all previous DigiDoc4j versions.
+* New **RSASSA-PSS** signature scheme.
+
+> [!IMPORTANT]
+> **RSASSA-PSS** signature scheme is only supported for *data-to-sign* signing flow.
+> Signature tokens (`PKCS11SignatureToken`, `PKCS12SignatureToken` and other implementations of `SignatureToken`) do not support **RSASSA-PSS** signature scheme!
+
+For **RSASSA-PSS**, the underlying DSS library uses:
+
+* The **MGF1** mask generation function.
+* The same digest algorithm for both the message hash function and the MGF1 hash function.
+* A salt length equal to the output length of the hash function.
+* A trailer field value of `0xBC`.
+
+Signature scheme can be configured via the `withEncryptionAlgorithm` method of the signature builder classes.
+**RSASSA-PSS** is identified by the new `EncryptionAlgorithm` enum field `RSASSA_PSS`.
+The default for signing certificates containing RSA public key is the legacy **RSASSA-PKCS1-v1_5**, identified by `EncryptionAlgorithm` enum field `RSA`.
+
+```java
+// Signer's certificate (containing an RSA public key) used in the signing process
+X509Certificate signingCertificate = getSigningCertificate();
+
+// Create data-to-sign
+DataToSign dataToSign = SignatureBuilder
+        .aSignature(container)
+        .withEncryptionAlgorithm(EncryptionAlgorithm.RSASSA_PSS) // Use RSASSA-PSS signature scheme with MGF1 mask generation function
+        .withSignatureDigestAlgorithm(DigestAlgorithm.SHA3_512) // Use SHA3-512 as both message digest algorithm and MGF1 digest algorithm
+        .withSigningCertificate(signingCertificate)
+        .buildDataToSign();
+
+// Use data-to-sign as per usual
+```
+
+Using [`DetachedXadesSignatureBuilder`](#detached-xades-containerless-signature-handling) is analogous.
+
 ### Invoking signing with signature token
 ```java
 //Using the private key stored in the "signout.p12" file with password "test"
