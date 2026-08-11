@@ -449,6 +449,18 @@ It is possible to sign with Mobile ID (MID) or Smart-ID (SID) by using two-step 
   6. Finalize the signature (`dataToSign.finalize(signatureValue)`)
   7. Add the signature to the container (`container.addSignature(signature)`)
 
+### Using Smart-ID+ (Smart-ID v3)
+
+Smart-ID v3 introduces new **SHA3** digest algorithms and **RSASSA-PSS** signature scheme,
+and deprecates the legacy **RSASSA-PKCS1-v1_5** signature scheme.
+
+Support for creating Smart-ID v3 signatures was introduced in DigiDoc4j version **6.2.0**:
+
+* Added support for creating **RSA** signatures using **RSASSA-PSS** signature scheme.
+* Added support for using **SHA3** digest algorithms: **SHA3-256**, **SHA3-384** and **SHA3-512**.
+
+More information about using **RSASSA-PSS** signature scheme can be found [here](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#creating-rsa-signatures-using-rsassa-pss-signature-scheme).
+
 ## How to test with Mobile-ID or Smart-ID
 * If you want to test with your production Mobile-ID or Smart-ID then you have to test in the production (PROD) mode.
 * If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO) or either [demo Smart-ID app](https://sk-eid.github.io/smart-id-documentation/demo.html) or [demo test numbers](https://sk-eid.github.io/smart-id-documentation/test_accounts.html) for Smart-ID.
