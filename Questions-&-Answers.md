@@ -434,24 +434,24 @@ Possible errors in log when LOTL is signed with new certificate that DigiDoc4J i
 
 
 ## How to sign with Estonian Mobile ID or Smart-ID?
-It is possible to sign with Mobile ID (MID) or Smart-ID (SID) by using two step external signing process.
+It is possible to sign with Mobile ID (MID) or Smart-ID (SID) by using two-step external signing process (*data-to-sign* signing flow).
 
 * You need to have a contract with SK ID Solutions AS to use Mobile-ID or Smart-ID services.
 * See [MID documentation](https://github.com/SK-EID/MID) for MID endpoints specifics.
 * See [Smart-ID documentation](https://github.com/SK-EID/smart-id-documentation) for SID endpoint specifics.
-* Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two step external signing
-
+* Here's an [example](https://github.com/open-eid/digidoc4j/wiki/Examples-of-using-it#simple-external-signing-example-eg-signing-in-web) of doing two-step external signing
 * MID/SID can be used with the following steps:
- 1. Get the signer certificate from MID/SID service
- 2. Create a container to be signed (using `ContainerBuilder`)
- 3. Calculate digest to be signed (from `dataToSign.getDataToSign()`)
- 4. Sign the digest with MID/SID
- 5. Finalize the signature (`dataToSign.finalize(signatureValue)`)
- 6. Add the signature to the container (`container.addSignature(signature)`)
+  1. Create a container to be signed (e.g. using `ContainerBuilder`)
+  2. Get the signer certificate from MID/SID service
+  3. Create data-to-sign (using `SignatureBuilder`'s `buildDataToSign()`)
+  4. Calculate digest to be signed (from `dataToSign.getDataToSign()`)
+  5. Sign the digest with MID/SID
+  6. Finalize the signature (`dataToSign.finalize(signatureValue)`)
+  7. Add the signature to the container (`container.addSignature(signature)`)
 
 ## How to test with Mobile-ID or Smart-ID
 * If you want to test with your production Mobile-ID or Smart-ID then you have to test in the production (PROD) mode.
-* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO) or either [demo Smart-ID app](https://github.com/SK-EID/smart-id-documentation/wiki/Smart-ID-demo) or [demo test numbers](https://github.com/SK-EID/smart-id-documentation/wiki/Environment-technical-parameters#test-accounts-for-automated-testing) for Smart-ID.
+* If you want to test in the TEST mode, then you have to use demo Mobile-ID numbers, which can be found [here](https://github.com/SK-EID/MID/wiki/Test-number-for-automated-testing-in-DEMO) or either [demo Smart-ID app](https://sk-eid.github.io/smart-id-documentation/demo.html) or [demo test numbers](https://sk-eid.github.io/smart-id-documentation/test_accounts.html) for Smart-ID.
 * It is **NOT** possible to test in the **TEST** mode using production Mobile-ID/Smart-ID (since version 3.1.0).
 
 
