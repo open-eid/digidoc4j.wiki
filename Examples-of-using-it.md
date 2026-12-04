@@ -134,6 +134,22 @@ List<DigiDoc4JException> containerWarnings = result.getContainerWarnings();
 String validationReport = result.getReport();
 ```
 
+> [!IMPORTANT]
+> Signatures are validated in a thread pool.
+> Unless a custom thread executor is set, one thread pool with as many threads as there are processors is shared by all
+> validations in the JVM.
+> Validating a signature may require downloading certificates over the network, so a container with many signatures can
+> keep all threads busy while other validations wait.
+> * A custom thread executor can be set via `Configuration#setThreadExecutor(ExecutorService)`.
+>   DigiDoc4j does not shut it down; the application must shut it down when it stops.
+> * For containers from untrusted sources, it is advisable to check the number of signatures
+>   (`container.getSignatures().size()`) before calling `validate()`.
+
+```java
+ExecutorService validationExecutor = Executors.newFixedThreadPool(4);
+configuration.setThreadExecutor(validationExecutor);
+```
+
 ## More detailed examples
 ### Creating a new container
 Let's create a new container with some data files. We use `ContainerBuilder` for creating new containers. We provide the container builder with all the necessary data and then invoke `build()` method on it that creates the container. By default, ASiC-E container is created.
