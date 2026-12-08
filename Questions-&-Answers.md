@@ -763,6 +763,11 @@ Providing custom AIA sources is done via [**AIASourceFactory**](https://github.c
 Configuring custom data loaders for fetching AIA certificates is still supported, but the following must be considered:
 * a custom AIA data loader is applied only if no custom AIA source is configured; in case a custom AIA source is configured as well, the AIA source is prioritized over the data loader
 * in case only a custom AIA data loader is configured, it is wrapped into the [DefaultAIASource](https://github.com/open-eid/sd-dss/blob/dss-6.2.d4j.1/dss-spi/src/main/java/eu/europa/esig/dss/spi/x509/aia/DefaultAIASource.java) implementation
+* since version **6.2.1**, the AIA limits of the `Configuration` (`AIA_*` parameters) do not apply to a custom AIA
+  source; limiting the AIA requests is the responsibility of the custom AIA source. With a custom AIA data loader, only
+  the limits of the number of CA issuers URLs, the chain length and the total time of CA issuers requests apply;
+  timeouts, the maximum response size and the restriction to HTTP and HTTPS URLs are the responsibility of the custom
+  data loader
 
 ## Custom OCSP sources (since version 6.0.0-RC.1)
 
